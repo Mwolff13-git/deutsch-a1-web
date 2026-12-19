@@ -59,7 +59,7 @@ try {
     throw Error('inhalte/module.json: Lektionsdatei mehrfach registriert');
   const lessons = await Promise.all(lessonFiles.map(rel => json('inhalte/' + rel)));
   const errors = validateContent({version: 1, lessons}, media);
-  if (errors.length) throw Error(errors.join('\n'));
+  if (errors.length) throw Error(errors.map(line => line.replace(/^lektion\[(\d+)\]/, (_m, i) => 'inhalte/' + lessonFiles[Number(i)])).join('\n'));
   for (const asset of Object.values(media.assets)) {
     if (!MEDIA_FILE.test(asset.path)) throw Error('Unsicherer Medienpfad');
     const bytes = await readFile(await localFile(asset.path));

@@ -111,3 +111,42 @@ test('progress is isolated, counted once per call, and resilient to unavailable 
   assert.equal(recordAnswer(storage,'constructor',true).saved,false);
 });
 
+
+const question = {de:'Wie lange?', zh:'多长时间？'};
+const options = [{de:'15 Minuten', zh:'15 分钟'}, {de:'eine Stunde', zh:'一小时'}];
+function generic(n = 1) {
+  const lesson = {id:'textquiz-'+n,time:null,de:'eine Stunde',zh:'一小时',
+    audio:{normal:'viertel-normal'},quiz:{question,options,correct:n % options.length}};
+  return structuredClone(lesson);
+}
+test('both pilot time lessons and twelve extension fixtures validate together',()=>{
+  const lessons=[...valid.lessons,...Array.from({length:12},(_,i)=>generic(i+1))];
+  assert.deepEqual(validateContent({version:1,lessons},manifest),[]);
+});
+test('text quiz rejects invalid discriminator, fields, duplicate options and answer indexes',()=>{
+  const bad = [
+    l=>{delete l.time;},
+    l=>{l.time='07:45';},
+    l=>{l.options=['07:45','07:30'];},
+    l=>{l.quiz=null;},
+    l=>{l.quiz.question={de:' ',zh:'多长时间？'};},
+    l=>{l.quiz.question.zh='English';},
+    l=>{l.quiz.options=[];},
+    l=>{l.quiz.options[0]=null;},
+    l=>{l.quiz.options[0].zh='15';},
+    l=>{l.quiz.options[0].de=' EINE   STUNDE ';},
+    l=>{l.quiz.options[0].zh=' 一小时 ';},
+    l=>{l.quiz.correct='1';},
+    l=>{l.quiz.correct=1.5;},
+    l=>{l.quiz.correct=-1;},
+    l=>{l.quiz.correct=l.quiz.options.length;},
+    l=>{l.audio.normal='missing';}
+  ];
+  for (const mutate of bad) {
+    const l=generic();
+    mutate(l);
+    assert.ok(validateContent({version:1,lessons:[l]},manifest).length, mutate.toString());
+  }
+  const duplicate=generic(); duplicate.id=valid.lessons[0].id;
+  assert.ok(validateContent({version:1,lessons:[...valid.lessons,duplicate]},manifest).length);
+});
