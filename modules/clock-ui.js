@@ -153,6 +153,9 @@ function render(move=true){
   if(mode==='learn'){
     const grid=group('learn-grid'), text=group();
     text.append(element('p',{text:lesson.time,className:'time'}),element('p',{text:lesson.de,className:'phrase'}),element('p',{text:lesson.zh,lang:'zh-Hans'}));
+    if(typeof lesson.rule?.de==='string'&&lesson.rule.de.trim()&&typeof lesson.rule.zh==='string'&&lesson.rule.zh.trim()){
+      text.append(dual('p',lesson.rule.de,lesson.rule.zh,'lesson-rule'));
+    }
     grid.append(analog(lesson.time),text);
     panel.append(grid,controls,status,dual('p','Hör zu und sprich dann laut nach. Deine Stimme wird nicht aufgenommen.','先听，再大声跟读。网页不会录音。','note'),
       button('Zum Hörquiz','进入听力测验',()=>setMode('quiz')));
