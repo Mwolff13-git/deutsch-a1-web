@@ -1,0 +1,24 @@
+{
+  "id": "uhr-sieben-neunzehn",
+  "title": {
+    "de": "Sieben oder neunzehn?",
+    "zh": "七点还是十九点？"
+  },
+  "time": "19:00",
+  "de": "Mein Termin ist um sieben abends.",
+  "zh": "我的预约是晚上七点。",
+  "rule": {
+    "de": "Sieben Uhr morgens ist 07:00. Sieben Uhr abends ist 19:00.",
+    "zh": "早上七点是 07:00，晚上七点是 19:00。"
+  },
+  "audio": {
+    "normal": "uhr-sieben-neunzehn-normal",
+    "slow": "uhr-sieben-neunzehn-normal",
+    "slowRate": 0.82
+  },
+  "options": [
+    "07:00",
+    "17:00",
+    "19:00"
+  ]
+}

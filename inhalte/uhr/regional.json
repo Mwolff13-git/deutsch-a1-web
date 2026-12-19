@@ -1,0 +1,24 @@
+{
+  "id": "uhr-regional",
+  "title": {
+    "de": "Regionale Uhrzeiten",
+    "zh": "地区说法"
+  },
+  "time": "07:45",
+  "de": "In meiner Familie sagt man dazu „dreiviertel acht morgens“.",
+  "zh": "我家人把这个时间说成“dreiviertel acht morgens”。也就是早上七点四十五分。",
+  "rule": {
+    "de": "Regional sagt man „dreiviertel acht“. Überregional ist „Viertel vor acht“ verständlich. Beides meint hier 07:45.",
+    "zh": "有些地区说 dreiviertel acht；Viertel vor acht 通常更容易被不同地区的人理解。这里两种说法都是 07:45。"
+  },
+  "audio": {
+    "normal": "uhr-regional-normal",
+    "slow": "uhr-regional-normal",
+    "slowRate": 0.82
+  },
+  "options": [
+    "07:45",
+    "08:45",
+    "07:15"
+  ]
+}

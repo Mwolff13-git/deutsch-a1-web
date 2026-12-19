@@ -10,6 +10,66 @@
       "path": "medien/uhr/viertel-vor-acht-morgens.wav",
       "bytes": 67724,
       "sha256": "779662e09c52d3673f2e4cd5d0c14410475e89fdfc7dfef5c9b217e1245f0dc9"
+    },
+    "uhr-volle-stunden-normal": {
+      "path": "medien/uhr/volle-stunden.wav",
+      "bytes": 41772,
+      "sha256": "3fd2c287abee22a82abf4cf38675c35519f3e7a9cbf2bd41aabba3f455f24705"
+    },
+    "uhr-stunden-minuten-normal": {
+      "path": "medien/uhr/stunden-minuten.wav",
+      "bytes": 93644,
+      "sha256": "e781a16624ec25dc11e665e6ba5080697c611eaac9c3dbbd0221ce689ce5ecfb"
+    },
+    "uhr-sieben-neunzehn-normal": {
+      "path": "medien/uhr/sieben-neunzehn.wav",
+      "bytes": 80684,
+      "sha256": "efb4ad5066a3c9e9aa5e72f7c1d71cc6e2daff5a8e04df44b86c296c6e73dc6e"
+    },
+    "uhr-vor-nach-normal": {
+      "path": "medien/uhr/vor-nach.wav",
+      "bytes": 61964,
+      "sha256": "7a0b676530c4016cd9d86816213e9f4c44b138cc4f1202a640e6952c96ae1d1d"
+    },
+    "uhr-rund-um-halb-normal": {
+      "path": "medien/uhr/rund-um-halb.wav",
+      "bytes": 89804,
+      "sha256": "8961fb4a9c125ba78df363c3b5af2071772148ee02aca1196d5a7486ef3771c5"
+    },
+    "uhr-tageszeiten-normal": {
+      "path": "medien/uhr/tageszeiten.wav",
+      "bytes": 102764,
+      "sha256": "645dd2d7166380bb6217eea7e90b0518791d619d47fbcebebe170d71c0b88005"
+    },
+    "uhr-zeit-im-satz-normal": {
+      "path": "medien/uhr/zeit-im-satz.wav",
+      "bytes": 115724,
+      "sha256": "6be8a5e176bac706f689b1dc932f83848ee813babfc83560b073dc316b1fe29e"
+    },
+    "uhr-ungefaehr-normal": {
+      "path": "medien/uhr/ungefaehr.wav",
+      "bytes": 111404,
+      "sha256": "857dc364073f933ca7072fe32de7e529bc9fc2d91e21cc7c55d36c98c9ab074e"
+    },
+    "uhr-zeitraeume-normal": {
+      "path": "medien/uhr/zeitraeume.wav",
+      "bytes": 86444,
+      "sha256": "ca452f8059aa703d49281dfde46bb5fd32c3a91edecf7ed8a7be2c9936501735"
+    },
+    "uhr-regional-normal": {
+      "path": "medien/uhr/regional.wav",
+      "bytes": 175244,
+      "sha256": "0af8baff8d216aa2afc01ab41aa36233097795751217b17fee0e9f35b4927476"
+    },
+    "uhr-unterwegs-normal": {
+      "path": "medien/uhr/unterwegs.wav",
+      "bytes": 93164,
+      "sha256": "0ac9b32e0d587ad799fdc08a0f36fac5503bcd8741819d16291a881abf921bef"
+    },
+    "uhr-wiederholung-normal": {
+      "path": "medien/uhr/wiederholung.wav",
+      "bytes": 111884,
+      "sha256": "a916cd1a1d8dc62433cdd536919425525cdda2948c146a2631c61e123cebe4ee"
     }
   }
 }

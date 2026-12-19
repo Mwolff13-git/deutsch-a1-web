@@ -1,0 +1,24 @@
+{
+  "id": "uhr-unterwegs",
+  "title": {
+    "de": "Unterwegs und im Alltag",
+    "zh": "外出和日常生活"
+  },
+  "time": "13:00",
+  "de": "Der nächste Bus fährt um dreizehn Uhr.",
+  "zh": "下一班公交车13:00发车。",
+  "rule": {
+    "de": "Bei Fahrplänen wird oft die 24-Stunden-Zeit verwendet: „dreizehn Uhr“ ist 13:00.",
+    "zh": "时刻表通常用 24 小时制：dreizehn Uhr 是 13:00。"
+  },
+  "audio": {
+    "normal": "uhr-unterwegs-normal",
+    "slow": "uhr-unterwegs-normal",
+    "slowRate": 0.82
+  },
+  "options": [
+    "15:00",
+    "13:00",
+    "13:30"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "voice": "de-de-concierge-4",
+  "sample": 27,
+  "sourceZipSha256": "3d1f8b7907fab5631493a55d54b556820414dea709072df3d7e1ef66ffa23b56",
+  "sourceUhrVerificationCommit": "85a6917b61ba34e2535922c69ef1a2f217fbf360",
+  "outputs": {
+    "uhr-volle-stunden-normal": {
+      "sourceId": "clock-v-0969",
+      "sourceEntry": "assets/modules/uhr/www/audio/clockVariants/clock-v-0969-normal.ogg",
+      "sourceBytes": 8731,
+      "sourceSha256": "10fa62cbe308c0be38adc65343189712edb0ddcf60c3f9cd8f76302a28056765",
+      "path": "medien/uhr/volle-stunden.wav",
+      "bytes": 41772,
+      "sha256": "3fd2c287abee22a82abf4cf38675c35519f3e7a9cbf2bd41aabba3f455f24705"
+    },
+    "uhr-stunden-minuten-normal": {
+      "sourceId": "uz-l02-s01",
+      "sourceEntry": "assets/modules/uhr/www/audio/uhr-73dd6bc817af0467246a9bea-normal.ogg",
+      "sourceBytes": 17981,
+      "sourceSha256": "45f844d53ca50852b04e0e509a4c83a5693ad83a183efce562a7666e34a67164",
+      "path": "medien/uhr/stunden-minuten.wav",
+      "bytes": 93644,
+      "sha256": "e781a16624ec25dc11e665e6ba5080697c611eaac9c3dbbd0221ce689ce5ecfb"
+    },
+    "uhr-sieben-neunzehn-normal": {
+      "sourceId": "uz-l03-s22",
+      "sourceEntry": "assets/modules/uhr/www/audio/uhr-c21a6a12d804a69ca3f6f348-normal.ogg",
+      "sourceBytes": 17862,
+      "sourceSha256": "a85e9df786f2710a04db03f8793e24f7dae7401fb9264c9ce881ea01f3cf50cb",
+      "path": "medien/uhr/sieben-neunzehn.wav",
+      "bytes": 80684,
+      "sha256": "efb4ad5066a3c9e9aa5e72f7c1d71cc6e2daff5a8e04df44b86c296c6e73dc6e"
+    },
+    "uhr-vor-nach-normal": {
+      "sourceId": "clock-v-1080",
+      "sourceEntry": "assets/modules/uhr/www/audio/clockVariants/clock-v-1080-normal.ogg",
+      "sourceBytes": 11336,
+      "sourceSha256": "be67e48e2375da7e65efd55351dbb88b8f65066e78ce75d38c63dd8a64ea38ca",
+      "path": "medien/uhr/vor-nach.wav",
+      "bytes": 61964,
+      "sha256": "7a0b676530c4016cd9d86816213e9f4c44b138cc4f1202a640e6952c96ae1d1d"
+    },
+    "uhr-rund-um-halb-normal": {
+      "sourceId": "clock-v-0899",
+      "sourceEntry": "assets/modules/uhr/www/audio/clockVariants/clock-v-0899-normal.ogg",
+      "sourceBytes": 14649,
+      "sourceSha256": "decebbe63d7c8e27ab317339caa53117a5b3fec540f129abc498d365249db6a4",
+      "path": "medien/uhr/rund-um-halb.wav",
+      "bytes": 89804,
+      "sha256": "8961fb4a9c125ba78df363c3b5af2071772148ee02aca1196d5a7486ef3771c5"
+    },
+    "uhr-tageszeiten-normal": {
+      "sourceId": "uz-l08-s16",
+      "sourceEntry": "assets/modules/uhr/www/audio/uhr-483f6c70c7f2a9cbd951b581-normal.ogg",
+      "sourceBytes": 21209,
+      "sourceSha256": "58fd16aeec6817468c735ac3adc82fa6bc5e5b7dc5ebc673342dfb83dbda5145",
+      "path": "medien/uhr/tageszeiten.wav",
+      "bytes": 102764,
+      "sha256": "645dd2d7166380bb6217eea7e90b0518791d619d47fbcebebe170d71c0b88005"
+    },
+    "uhr-zeit-im-satz-normal": {
+      "sourceId": "uz-l09-s23",
+      "sourceEntry": "assets/modules/uhr/www/audio/uhr-302369062b310211fce61e58-normal.ogg",
+      "sourceBytes": 22992,
+      "sourceSha256": "37f9af79ad117c24c3e8d7db3b76b249fecbdcbe428beef27fa24ba0bc6117bc",
+      "path": "medien/uhr/zeit-im-satz.wav",
+      "bytes": 115724,
+      "sha256": "6be8a5e176bac706f689b1dc932f83848ee813babfc83560b073dc316b1fe29e"
+    },
+    "uhr-ungefaehr-normal": {
+      "sourceId": "uz-l10-s20",
+      "sourceEntry": "assets/modules/uhr/www/audio/uhr-4b99742f8ab3f5e7ef9e485f-normal.ogg",
+      "sourceBytes": 22443,
+      "sourceSha256": "2a6e73f534a0c4dc3f2eedeba0a87bc21f9b62794df343accb38dc30060b412e",
+      "path": "medien/uhr/ungefaehr.wav",
+      "bytes": 111404,
+      "sha256": "857dc364073f933ca7072fe32de7e529bc9fc2d91e21cc7c55d36c98c9ab074e"
+    },
+    "uhr-zeitraeume-normal": {
+      "sourceId": "uz-l11-s14",
+      "sourceEntry": "assets/modules/uhr/www/audio/uhr-8d935cd611ef0b34b2c868d8-normal.ogg",
+      "sourceBytes": 17899,
+      "sourceSha256": "25c20d8c2e836042a76b2ca6591eeb4dc7432427ea3c801f0695b532b15be423",
+      "path": "medien/uhr/zeitraeume.wav",
+      "bytes": 86444,
+      "sha256": "ca452f8059aa703d49281dfde46bb5fd32c3a91edecf7ed8a7be2c9936501735"
+    },
+    "uhr-regional-normal": {
+      "sourceId": "uz-l12-s22",
+      "sourceEntry": "assets/modules/uhr/www/audio/uhr-b2b26cbfc9cdd8c402b2fc8c-normal.ogg",
+      "sourceBytes": 32856,
+      "sourceSha256": "221e25d8ace30af245d2ce5765de83db1c23b9cf73b1d781b67bc7b9d2708c64",
+      "path": "medien/uhr/regional.wav",
+      "bytes": 175244,
+      "sha256": "0af8baff8d216aa2afc01ab41aa36233097795751217b17fee0e9f35b4927476"
+    },
+    "uhr-unterwegs-normal": {
+      "sourceId": "uz-l13-listen-1300",
+      "sourceEntry": "assets/modules/uhr/www/audio/uhr-41c779a7c5e31e02188b12d3-normal.ogg",
+      "sourceBytes": 19500,
+      "sourceSha256": "8bacbfc899a8385278df05aebe298b3ccc8a36303928a8bf14e20f8eb9c62e09",
+      "path": "medien/uhr/unterwegs.wav",
+      "bytes": 93164,
+      "sha256": "0ac9b32e0d587ad799fdc08a0f36fac5503bcd8741819d16291a881abf921bef"
+    },
+    "uhr-wiederholung-normal": {
+      "sourceId": "uz-l14-listen-2359",
+      "sourceEntry": "assets/modules/uhr/www/audio/uhr-0c1449661d567f37c889b9f9-normal.ogg",
+      "sourceBytes": 22296,
+      "sourceSha256": "4f32724f97158c91b01d0b13985081d5ed893b61c468b39bff58fb55cf145ad4",
+      "path": "medien/uhr/wiederholung.wav",
+      "bytes": 111884,
+      "sha256": "a916cd1a1d8dc62433cdd536919425525cdda2948c146a2631c61e123cebe4ee"
+    }
+  }
+}

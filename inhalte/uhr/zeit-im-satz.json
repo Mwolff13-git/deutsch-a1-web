@@ -1,0 +1,24 @@
+{
+  "id": "uhr-zeit-im-satz",
+  "title": {
+    "de": "Zeit im Satz",
+    "zh": "句子里的时间"
+  },
+  "time": "14:30",
+  "de": "Das Treffen ist um halb drei nachmittags.",
+  "zh": "见面的时间是下午二点半。",
+  "rule": {
+    "de": "Mit „um“ sagst du, wann etwas stattfindet. „Halb drei nachmittags“ bedeutet 14:30.",
+    "zh": "um 引出事情发生的时间；下午的 halb drei 指 14:30。"
+  },
+  "audio": {
+    "normal": "uhr-zeit-im-satz-normal",
+    "slow": "uhr-zeit-im-satz-normal",
+    "slowRate": 0.82
+  },
+  "options": [
+    "14:30",
+    "15:30",
+    "02:30"
+  ]
+}

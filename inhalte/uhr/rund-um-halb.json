@@ -1,0 +1,24 @@
+{
+  "id": "uhr-rund-um-halb",
+  "title": {
+    "de": "Rund um halb",
+    "zh": "半点前后"
+  },
+  "time": "07:25",
+  "de": "fünf vor halb acht morgens",
+  "zh": "早上七点半前五分钟",
+  "rule": {
+    "de": "„Halb acht“ ist 07:30 am Morgen. „Fünf vor halb acht“ ist fünf Minuten früher.",
+    "zh": "早上的 halb acht 是 07:30；fünf vor halb acht 是比七点半早五分钟。"
+  },
+  "audio": {
+    "normal": "uhr-rund-um-halb-normal",
+    "slow": "uhr-rund-um-halb-normal",
+    "slowRate": 0.82
+  },
+  "options": [
+    "07:35",
+    "07:25",
+    "08:25"
+  ]
+}

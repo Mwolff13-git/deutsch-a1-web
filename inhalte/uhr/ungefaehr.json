@@ -1,0 +1,40 @@
+{
+  "id": "uhr-ungefaehr",
+  "title": {
+    "de": "Ungefähr und kurz vor",
+    "zh": "大约和快到"
+  },
+  "time": null,
+  "de": "Wir treffen uns etwa um neunzehn Uhr.",
+  "zh": "我们大约十九点见面。",
+  "rule": {
+    "de": "„Etwa um“ und „gegen“ geben eine ungefähre Zeit an. „Kurz vor“ bedeutet: ein bisschen früher als die genannte Zeit.",
+    "zh": "etwa um 和 gegen 表示大约几点；kurz vor 表示比说出的时间稍早一点。"
+  },
+  "audio": {
+    "normal": "uhr-ungefaehr-normal",
+    "slow": "uhr-ungefaehr-normal",
+    "slowRate": 0.82
+  },
+  "quiz": {
+    "question": {
+      "de": "Was bedeutet „etwa“ hier?",
+      "zh": "这里的 etwa 是什么意思？"
+    },
+    "options": [
+      {
+        "de": "Genau um 19:00.",
+        "zh": "正好 19:00。"
+      },
+      {
+        "de": "Ungefähr um 19:00.",
+        "zh": "大约 19:00。"
+      },
+      {
+        "de": "Sicher nach 19:00.",
+        "zh": "肯定在 19:00 之后。"
+      }
+    ],
+    "correct": 1
+  }
+}

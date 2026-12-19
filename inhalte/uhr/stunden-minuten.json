@@ -1,0 +1,24 @@
+{
+  "id": "uhr-stunden-minuten",
+  "title": {
+    "de": "Stunden und Minuten",
+    "zh": "时与分"
+  },
+  "time": "07:05",
+  "de": "Die Uhr zeigt sieben Uhr fünf.",
+  "zh": "钟上显示七点五分。",
+  "rule": {
+    "de": "Erst kommt die Stunde, dann „Uhr“, dann die Minuten.",
+    "zh": "先说小时数，再说 Uhr，最后说分钟数。"
+  },
+  "audio": {
+    "normal": "uhr-stunden-minuten-normal",
+    "slow": "uhr-stunden-minuten-normal",
+    "slowRate": 0.82
+  },
+  "options": [
+    "07:50",
+    "07:05",
+    "05:07"
+  ]
+}

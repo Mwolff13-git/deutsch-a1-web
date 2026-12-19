@@ -1,0 +1,24 @@
+{
+  "id": "uhr-tageszeiten",
+  "title": {
+    "de": "Tageszeiten",
+    "zh": "一天中的时段"
+  },
+  "time": "22:00",
+  "de": "Der Dienst beginnt um zehn nachts.",
+  "zh": "值班从夜里十点开始。",
+  "rule": {
+    "de": "„Nachts“ bedeutet hier spät am Abend: zehn nachts ist 22:00, zehn vormittags ist 10:00.",
+    "zh": "这里 nachts 表示夜里：夜里十点是 22:00，上午十点是 10:00。"
+  },
+  "audio": {
+    "normal": "uhr-tageszeiten-normal",
+    "slow": "uhr-tageszeiten-normal",
+    "slowRate": 0.82
+  },
+  "options": [
+    "10:00",
+    "20:00",
+    "22:00"
+  ]
+}

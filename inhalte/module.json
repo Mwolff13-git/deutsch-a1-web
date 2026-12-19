@@ -6,8 +6,20 @@
       "de": "Uhrzeit",
       "zh": "时间表达",
       "lessons": [
+        "uhr/volle-stunden.json",
+        "uhr/stunden-minuten.json",
+        "uhr/sieben-neunzehn.json",
+        "uhr/vor-nach.json",
         "uhr/halb.json",
-        "uhr/viertel-vor.json"
+        "uhr/viertel-vor.json",
+        "uhr/rund-um-halb.json",
+        "uhr/tageszeiten.json",
+        "uhr/zeit-im-satz.json",
+        "uhr/ungefaehr.json",
+        "uhr/zeitraeume.json",
+        "uhr/regional.json",
+        "uhr/unterwegs.json",
+        "uhr/wiederholung.json"
       ]
     }
   ]

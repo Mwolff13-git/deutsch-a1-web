@@ -1,0 +1,40 @@
+{
+  "id": "uhr-zeitraeume",
+  "title": {
+    "de": "Zeiträume und Dauer",
+    "zh": "时间段和时长"
+  },
+  "time": null,
+  "de": "Der Bus kommt in zehn Minuten.",
+  "zh": "公共汽车10分钟后到。",
+  "rule": {
+    "de": "„In zehn Minuten“ zählt ab jetzt. „Von … bis …“ nennt dagegen Anfang und Ende eines Zeitraums.",
+    "zh": "in zehn Minuten 指从现在起十分钟后；von … bis … 则指出一段时间的开始和结束。"
+  },
+  "audio": {
+    "normal": "uhr-zeitraeume-normal",
+    "slow": "uhr-zeitraeume-normal",
+    "slowRate": 0.82
+  },
+  "quiz": {
+    "question": {
+      "de": "In wie vielen Minuten kommt der Bus?",
+      "zh": "公交车多少分钟后到？"
+    },
+    "options": [
+      {
+        "de": "In fünf Minuten.",
+        "zh": "五分钟后。"
+      },
+      {
+        "de": "In zwanzig Minuten.",
+        "zh": "二十分钟后。"
+      },
+      {
+        "de": "In zehn Minuten.",
+        "zh": "十分钟后。"
+      }
+    ],
+    "correct": 2
+  }
+}

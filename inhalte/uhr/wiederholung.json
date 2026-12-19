@@ -1,0 +1,24 @@
+{
+  "id": "uhr-wiederholung",
+  "title": {
+    "de": "Alles im Blick",
+    "zh": "综合复习和测试"
+  },
+  "time": "23:59",
+  "de": "Es ist dreiundzwanzig Uhr neunundfünfzig.",
+  "zh": "现在是23:59。",
+  "rule": {
+    "de": "23:59 ist eine Minute vor Mitternacht. Danach beginnt der neue Tag um 00:00.",
+    "zh": "23:59 离午夜还有一分钟；下一分钟就是新一天的 00:00。"
+  },
+  "audio": {
+    "normal": "uhr-wiederholung-normal",
+    "slow": "uhr-wiederholung-normal",
+    "slowRate": 0.82
+  },
+  "options": [
+    "22:59",
+    "00:00",
+    "23:59"
+  ]
+}

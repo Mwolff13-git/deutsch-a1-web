@@ -1,0 +1,24 @@
+{
+  "id": "uhr-volle-stunden",
+  "title": {
+    "de": "Volle Stunden",
+    "zh": "整点与简短回答"
+  },
+  "time": "08:00",
+  "de": "acht Uhr morgens",
+  "zh": "早上八点",
+  "rule": {
+    "de": "Bei vollen Stunden steht „Uhr“ nach der Stundenzahl; „morgens“ unterscheidet 08:00 von 20:00.",
+    "zh": "整点说法是在小时数后加 Uhr；morgens 表示早上，这里是 08:00，不是 20:00。"
+  },
+  "audio": {
+    "normal": "uhr-volle-stunden-normal",
+    "slow": "uhr-volle-stunden-normal",
+    "slowRate": 0.82
+  },
+  "options": [
+    "08:00",
+    "07:00",
+    "08:30"
+  ]
+}
