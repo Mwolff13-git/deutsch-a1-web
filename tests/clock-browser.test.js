@@ -8,6 +8,9 @@ import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const prefix = '/deutsch-a1-web/';
+const moduleIndex=JSON.parse(await readFile(resolve(root,'inhalte/module.json'),'utf8'));
+const allLessons=await Promise.all(moduleIndex.modules[0].lessons.map(async x=>JSON.parse(await readFile(resolve(root,'inhalte',x),'utf8'))));
+const half=allLessons.findIndex(x=>x.id==='halb-acht'), quarter=allLessons.findIndex(x=>x.id==='viertel-vor-acht');
 const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8',
   '.json':'application/json; charset=utf-8','.ogg':'audio/ogg','.wav':'audio/wav','.mp3':'audio/mpeg',
   '.m4a':'audio/mp4','.svg':'image/svg+xml'};
@@ -73,7 +76,7 @@ async function completeAudio(p,de,rate){
   return actual.src;
 }
 
-test('mobile clock pilot: both bilingual lessons, sound gating, repeat, saved quiz progress and no microphone',async()=>{
+test('mobile clock pilot: all 14 bilingual lessons, both rates, sound gating, generic quizzes and no microphone',async()=>{
   await open();
   const local='http://127.0.0.1:'+server.address().port+prefix;
   const url=process.env.CLOCK_APP_LIVE||local;
@@ -91,6 +94,8 @@ test('mobile clock pilot: both bilingual lessons, sound gating, repeat, saved qu
   p.on('pageerror',error=>errors.push(error.message));
   try {
     await p.goto(url);
+    await p.locator('.lesson-bar').waitFor();
+    await lesson(p,half).tap();
     assert.equal(await p.locator('.learn-grid .time').innerText(),'07:30');
     assert.match(await p.locator('.learn-grid .phrase').innerText(),/halb acht/u);
     assert.match(await p.locator('.learn-grid p[lang="zh-Hans"]').innerText(),/[\p{Script=Han}]/u);
@@ -101,13 +106,13 @@ test('mobile clock pilot: both bilingual lessons, sound gating, repeat, saved qu
     await value(p,'Jetzt sprich laut nach.');
     assert.equal(await completeAudio(p,'Langsamer anhören',.82),normal);
     await value(p,'Jetzt sprich laut nach.');
-    await lesson(p,1).tap();
+    await lesson(p,quarter).tap();
     assert.equal(await p.locator('.learn-grid .time').innerText(),'07:45');
     assert.match(await p.locator('.learn-grid .phrase').innerText(),/viertel vor acht/iu);
     const normal2=await completeAudio(p,'Normal anhören',1);
     assert.notEqual(normal2,normal);
     assert.equal(await completeAudio(p,'Langsamer anhören',.82),normal2);
-    await lesson(p,0).tap();
+    await lesson(p,half).tap();
     await quiz(p).tap();
     assert.equal(await p.locator('.learn-grid, .phrase, .clock, .lesson-rule').count(),0);
     assert.ok(!(await p.locator('.panel').innerText()).includes('halb acht'));
@@ -128,14 +133,14 @@ test('mobile clock pilot: both bilingual lessons, sound gating, repeat, saved qu
     await completeAudio(p,'Anhören',1);await choice(p,'07:30').tap();
     assert.equal(await p.locator('.feedback').getAttribute('data-correct'),'true');
     assert.match(await prior(p).innerText(),/1 von 2 Hörfragen richtig/);
-    await lesson(p,1).tap();await allChoicesLocked(p);
+    await lesson(p,quarter).tap();await allChoicesLocked(p);
     assert.match(await prior(p).innerText(),/0 von 0 Hörfragen richtig/);
     await completeAudio(p,'Anhören',1);await choice(p,'07:45').tap();
     assert.equal(await p.locator('.feedback').getAttribute('data-correct'),'true');
     assert.match(await prior(p).innerText(),/1 von 1 Hörfragen richtig/);
-    await p.reload();await p.locator('.learn-grid').waitFor();await quiz(p).tap();
+    await p.reload();await p.locator('.learn-grid').waitFor();await lesson(p,half).tap();await quiz(p).tap();
     assert.match(await prior(p).innerText(),/1 von 2 Hörfragen richtig/);
-    await lesson(p,1).tap();assert.match(await prior(p).innerText(),/1 von 1 Hörfragen richtig/);
+    await lesson(p,quarter).tap();assert.match(await prior(p).innerText(),/1 von 1 Hörfragen richtig/);
     await allChoicesLocked(p);
     const width=await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2);
     assert.equal(width,true);
@@ -145,6 +150,22 @@ test('mobile clock pilot: both bilingual lessons, sound gating, repeat, saved qu
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
     assert.equal(await p.evaluate(()=>window.probes.microphone),0);
     assert.equal(mediaRequests.size,2);
+    assert.equal(allLessons.length,14);
+    for(const [i,data] of allLessons.entries()){
+      await learn(p).tap(); await lesson(p,i).tap();
+      assert.equal(await p.locator('.panel .phrase').innerText(),data.de);
+      assert.ok((await p.locator('.lesson-rule').innerText()).includes(data.rule.de));
+      const a=await completeAudio(p,'Normal anhören',1);
+      assert.equal(await completeAudio(p,'Langsamer anhören',.82),a);
+      await quiz(p).tap(); await allChoicesLocked(p);
+      assert.equal(await p.locator('.learn-grid, .phrase, .clock, .lesson-rule').count(),0);
+      assert.equal(await completeAudio(p,'Anhören',1),a);
+      const correct=data.quiz?data.quiz.options[data.quiz.correct].de:data.time;
+      const opts=p.locator('.choices button');
+      if(data.quiz)await opts.getByText(correct,{exact:true}).tap();else await choice(p,correct).tap();
+      assert.equal(await p.locator('.feedback').getAttribute('data-correct'),'true',data.id);
+    }
+    assert.equal(mediaRequests.size,14);
     assert.deepEqual(errors,[]);
     assert.deepEqual(failed,[]);
     assert.deepEqual(outside,[]);
