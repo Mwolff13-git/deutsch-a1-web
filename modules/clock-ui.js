@@ -1,3 +1,4 @@
+import {renderFreeClock} from './free-clock-ui.js';
 
 import {validateContent,createListeningGate,readProgress,recordAnswer} from './clock-model.js';
 
@@ -8,6 +9,7 @@ const pathOK = /^[a-z0-9-]+\/[a-z0-9-]+\.json$/u;
 const mediaOK = /^medien\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:ogg|wav|mp3|m4a|mp4)$/iu;
 
 let catalogue = [], media, mode = 'learn', lessonIndex = 0, screen = null;
+const freeTime={hour:9,minute:0};
 let storage;
 try { storage = window.localStorage; } catch { storage = null; }
 
@@ -65,7 +67,7 @@ function analog(time) {
   return svg;
 }
 function setMode(next) {
-  if (!catalogue.length || next===mode) return;
+  if ((next!=='free'&&!catalogue.length) || next===mode) return;
   mode=next; render();
 }
 function permute(options) {
@@ -79,6 +81,12 @@ function render(move=true){
   for(const item of modeButtons){
     if(item.dataset.mode===mode) item.setAttribute('aria-current','page');
     else item.removeAttribute('aria-current');
+  }
+  if(mode==='free'){
+    const {panel,heading}=renderFreeClock(freeTime,analog);
+    page.replaceChildren(panel);
+    if(move)focused(heading);
+    return;
   }
   const lesson=catalogue[lessonIndex], counting=readProgress(storage).lessons[lesson.id]||{attempts:0,correct:0};
   const generic=lesson.quiz;
@@ -130,7 +138,7 @@ function render(move=true){
       a.addEventListener('ended',()=>{
         if(!alive())return;
         stopButton.disabled=true;
-        if(mode==='learn')writeDual(status,'Jetzt sprich laut nach.','现在请大声跟读。');
+        if(mode==='learn')writeDual(status,'Audio vollständig abgespielt.','音频播放完毕。');
         else if(!available)writeDual(status,'Bitte hör die Aufnahme noch einmal vollständig.','请重新完整地听一遍。');
       });
       function failed(){
@@ -159,7 +167,7 @@ function render(move=true){
       text.append(dual('p',lesson.rule.de,lesson.rule.zh,'lesson-rule'));
     }
     if(!generic)grid.append(analog(lesson.time),text);
-    panel.append(generic?text:grid,controls,status,dual('p','Hör zu und sprich dann laut nach. Deine Stimme wird nicht aufgenommen.','先听，再大声跟读。网页不会录音。','note'),
+    panel.append(generic?text:grid,controls,status,dual('p','Höre dir die Uhrzeit an.','听一听这个时间。','note'),
       button('Zum Hörquiz','进入听力测验',()=>setMode('quiz')));
   }else{
     const question=generic?.question ?? {de:'Welche Uhrzeit hörst du?',zh:'你听到的是几点？'};
@@ -205,7 +213,7 @@ function render(move=true){
   if(move) focused(heading);
 }
 
-for(const item of modeButtons) {item.disabled=true;item.addEventListener('click',()=>setMode(item.dataset.mode));}
+for(const item of modeButtons) {item.disabled=item.dataset.mode!=='free';item.addEventListener('click',()=>setMode(item.dataset.mode));}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)screen?.interrupt?.();});
 window.addEventListener('pagehide',()=>screen?.interrupt?.());
 async function start(){
@@ -222,8 +230,9 @@ async function start(){
     for(const x of lessons){safeAudio(library.assets[x.audio.normal]);if(x.audio.slow)safeAudio(library.assets[x.audio.slow]);}
     catalogue=lessons; media=library;
     for(const item of modeButtons)item.disabled=false;
-    render(false);
+    if(mode!=='free')render(false);
   }catch{
+    if(mode==='free')return;
     const msg=dual('p','Die Uhr konnte nicht geladen werden. Lade die Seite bitte neu.','无法载入时间练习，请刷新页面。');
     msg.setAttribute('role','alert');page.replaceChildren(msg);
   }

@@ -12,5 +12,5 @@ jobs:
         with:
           persist-credentials: false
       - run: node tools/validate-content.mjs
-      - run: node --test tests/clock-model.test.js
+      - run: node --test tests/clock-model.test.js tests/free-clock.test.js
 
