@@ -1,0 +1,20 @@
+{
+  "id": "halb-acht",
+  "time": "07:30",
+  "de": "halb acht",
+  "zh": "七点半（早上）",
+  "rule": {
+    "de": "Bei „halb“ nennst du die nächste volle Stunde. 07:30 heißt deshalb „halb acht“.",
+    "zh": "德语的 halb 后面说的是下一个整点。07:30 是 halb acht，也就是七点半。"
+  },
+  "audio": {
+    "normal": "uhr-0730-normal",
+    "slow": "uhr-0730-normal",
+    "slowRate": 0.82
+  },
+  "options": [
+    "07:00",
+    "08:30",
+    "07:30"
+  ]
+}

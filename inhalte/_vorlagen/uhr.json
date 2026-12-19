@@ -1,0 +1,20 @@
+{
+  "id": "naechste-lektion",
+  "time": "07:30",
+  "de": "halb acht",
+  "zh": "七点半（早上）",
+  "rule": {
+    "de": "Nächste volle Stunde nennen.",
+    "zh": "说下一个整点。"
+  },
+  "audio": {
+    "normal": "uhr-0730-normal",
+    "slow": "uhr-0730-normal",
+    "slowRate": 0.82
+  },
+  "options": [
+    "07:00",
+    "08:30",
+    "07:30"
+  ]
+}

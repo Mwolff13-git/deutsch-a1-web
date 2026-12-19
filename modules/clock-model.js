@@ -1,0 +1,162 @@
+const VERSION = 1;
+export const PROGRESS_KEY = 'deutsch-a1-web.clock.v1';
+const ID = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
+const MEDIA_PATH = /^medien\/(?:[a-z0-9][a-z0-9_-]*\/)*[a-z0-9][a-z0-9_-]*\.(?:ogg|mp3|wav|m4a)$/;
+const TIME = /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/;
+const HAN = /\p{Script=Han}/u;
+const MAX_COUNT = 1000000;
+const blocked = new Set(['constructor','prototype','to-string']);
+const record = v => v && typeof v === 'object' && !Array.isArray(v);
+const validId = s => typeof s === 'string' && s.length <= 70 && ID.test(s) && !blocked.has(s);
+const label = s => typeof s === 'string' && s.trim().length > 0 && s.length <= 300 && !/[\u0000-\u001f]/u.test(s);
+const err = (out, path, message) => out.push(path + ': ' + message);
+
+/** Pure validator: returns human-readable errors, no external I/O. */
+export function validateContent(content, media) {
+  const errors = [];
+  const assets = record(media?.assets) ? media.assets : {};
+  if (media?.version !== VERSION || !record(media?.assets))
+    err(errors, 'medien', 'version 1 und assets erforderlich');
+  const paths = new Set();
+  for (const [id, asset] of Object.entries(assets)) {
+    const p = 'medien.' + id;
+    if (!validId(id)) err(errors, p, 'ungültige Audio-ID');
+    if (!record(asset) || typeof asset.path !== 'string' || !MEDIA_PATH.test(asset.path))
+      err(errors, p, 'relativer, kleingeschriebener Medienpfad erforderlich');
+    else if (asset.bytes !== undefined && (!Number.isSafeInteger(asset.bytes) || asset.bytes <= 0))
+      err(errors, p, 'Dateigröße muss eine positive Ganzzahl sein');
+    else if (asset.sha256 !== undefined && (typeof asset.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(asset.sha256)))
+      err(errors, p, 'SHA-256 muss ein kleingeschriebener Hexwert sein');
+    else if (paths.has(asset.path)) err(errors, p, 'Pfad bereits registriert; gleiche Audio-ID wiederverwenden');
+    else paths.add(asset.path);
+  }
+  if (content?.version !== VERSION || !Array.isArray(content?.lessons) || !content.lessons.length)
+    return [...errors, 'inhalte: version 1 und mindestens eine Lektion erforderlich'];
+  const ids = new Set();
+  for (const [i, v] of content.lessons.entries()) {
+    const p = 'lektion[' + i + ']';
+    if (!record(v)) { err(errors, p, 'Objekt erforderlich'); continue; }
+    if (!validId(v.id) || ids.has(v.id)) err(errors, p, 'fehlende, ungültige oder doppelte ID');
+    ids.add(v.id);
+    if (typeof v.time !== 'string' || !TIME.test(v.time)) err(errors, p, 'Uhrzeit als HH:MM erforderlich');
+    if (!label(v.de)) err(errors, p, 'deutscher Text erforderlich');
+    if (!label(v.zh) || !HAN.test(v.zh)) err(errors, p, 'chinesischer Text erforderlich');
+    if (!Array.isArray(v.options) || v.options.length < 2 || v.options.length > 5 ||
+        v.options.some(o => typeof o !== 'string' || !TIME.test(o)) ||
+        new Set(v.options).size !== v.options.length || !v.options.includes(v.time))
+      err(errors, p, 'zwei bis fünf eindeutige Uhrzeiten mit Lösung erforderlich');
+    if (!record(v.audio)) err(errors, p, 'Audio-IDs erforderlich');
+    else {
+      for (const speed of ['normal', 'slow']) {
+        const id = v.audio[speed];
+        if (speed === 'slow' && id == null) continue;
+        if (!validId(id) || !Object.hasOwn(assets, id)) err(errors, p, 'unbekanntes ' + speed + '-Audio');
+      }
+      const rate = v.audio.slowRate;
+      if (rate != null && (!Number.isFinite(rate) || rate < 0.60 || rate > 0.95 || !v.audio.slow))
+        err(errors, p, 'slowRate braucht eine Langsam-ID und einen Wert zwischen 0.60 und 0.95');
+      if (v.audio.normal != null && v.audio.normal === v.audio.slow && rate == null)
+        err(errors, p, 'gleiche Aufnahme als Langsamversion braucht eine slowRate');
+    }
+  }
+  return errors;
+}
+
+/** Allow the answer only after the current, visible, uninterrupted native playback reached its end. */
+export function createListeningGate(audio, {
+  document: doc = globalThis.document,
+  isCurrent = () => true,
+  onChange = () => {},
+  now = () => globalThis.performance.now()
+} = {}) {
+  let unlocked = false, session = null, disposed = false;
+  const listeners = [];
+  const latest = () => !disposed && !doc?.hidden && (!doc?.visibilityState || doc.visibilityState === 'visible') && isCurrent();
+  const notify = value => { if (unlocked !== value) { unlocked = value; onChange(value); } };
+  const invalidate = () => { session = null; notify(false); };
+  const ready = () => latest() && audio.playbackRate === 1 && !audio.loop && !audio.seeking;
+  const active = () => ready() && typeof audio.currentSrc === 'string' && audio.currentSrc !== '';
+  const limit = 0.10;
+  function on(target, name, task) {
+    if (!target?.addEventListener) return;
+    target.addEventListener(name, task);
+    listeners.push([target, name, task]);
+  }
+  on(audio, 'play', ev => {
+    invalidate();
+    if (ev.isTrusted && ready() && Number.isFinite(audio.currentTime) &&
+        audio.currentTime >= 0 && audio.currentTime <= limit)
+      session = {src: audio.currentSrc, started: now(), playing: false, progress: audio.currentTime};
+  });
+  on(audio, 'playing', ev => {
+    if (!ev.isTrusted || !session) return;
+    if (!active() || (session.src && session.src !== audio.currentSrc) ||
+        (!session.playing && audio.currentTime > limit)) { invalidate(); return; }
+    session.src = audio.currentSrc;
+    session.playing = true;
+  });
+  on(audio, 'timeupdate', ev => {
+    if (!ev.isTrusted || !session?.playing) return;
+    const pos = audio.currentTime;
+    if (!active() || session.src !== audio.currentSrc || !Number.isFinite(pos) || pos + 0.03 < session.progress) {
+      invalidate();
+      return;
+    }
+    session.progress = pos;
+  });
+  const guardEvents = ['seeking','seeked','ratechange','emptied','abort','error'];
+  for (const event of guardEvents) on(audio, event, invalidate);
+  on(audio, 'loadstart', () => { if (session?.playing || (session?.src && session.src !== audio.currentSrc)) invalidate(); });
+  on(audio, 'waiting', () => { if (session?.playing) invalidate(); });
+  on(audio, 'pause', () => { if (!audio.ended) invalidate(); });
+  on(doc, 'visibilitychange', () => { if (!latest()) invalidate(); });
+  on(doc?.defaultView, 'pagehide', invalidate);
+  on(audio, 'ended', ev => {
+    const run = session;
+    session = null;
+    const duration = audio.duration;
+    const tolerance = Math.min(0.085, duration * 0.10);
+    if (ev.isTrusted && run?.playing && active() && run.src === audio.currentSrc &&
+        audio.ended && audio.paused && Number.isFinite(duration) && duration > 0.14 &&
+        audio.currentTime >= duration - tolerance &&
+        (now() - run.started) / 1000 >= duration - tolerance) notify(true);
+    else notify(false);
+  });
+  return Object.freeze({
+    invalidate,
+    isUnlocked: () => unlocked && latest(),
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      invalidate();
+      for (const [target, name, task] of listeners) target.removeEventListener(name, task);
+      listeners.length = 0;
+    }
+  });
+}
+
+const count = x => Number.isInteger(x) && x >= 0 && x <= MAX_COUNT;
+export function readProgress(storage) {
+  const clean = {version: VERSION, lessons: Object.create(null)};
+  try {
+    const value = JSON.parse(storage?.getItem(PROGRESS_KEY));
+    if (value?.version !== VERSION || !record(value.lessons)) return clean;
+    for (const [id, x] of Object.entries(value.lessons)) if (validId(id) && count(x?.attempts) &&
+        count(x?.correct) && x.correct <= x.attempts) clean.lessons[id] = {attempts:x.attempts, correct:x.correct};
+  } catch {}
+  return clean;
+}
+
+export function recordAnswer(storage, id, correct) {
+  const out = readProgress(storage);
+  if (!validId(id) || typeof correct !== 'boolean') return {progress:out, saved:false};
+  const prev = out.lessons[id] ?? {attempts: 0, correct: 0};
+  out.lessons[id] = prev.attempts === MAX_COUNT ? prev :
+    {attempts:prev.attempts + 1, correct:prev.correct + Number(correct)};
+  try {
+    if (!storage?.setItem) return {progress:out, saved:false};
+    storage.setItem(PROGRESS_KEY, JSON.stringify(out));
+    return {progress:out, saved:true};
+  } catch { return {progress:out, saved:false}; }
+}
+

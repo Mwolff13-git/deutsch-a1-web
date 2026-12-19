@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "uhr",
+      "de": "Uhrzeit",
+      "zh": "时间表达",
+      "lessons": [
+        "uhr/halb.json",
+        "uhr/viertel-vor.json"
+      ]
+    }
+  ]
+}

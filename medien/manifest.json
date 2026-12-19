@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "assets": {
+    "uhr-0730-normal": {
+      "path": "medien/uhr/halb-acht-morgens.wav",
+      "bytes": 51884,
+      "sha256": "1d13dad80f5a44af7e7fe314301d2f7186ee53d9ce8780f767777a9f916594e8"
+    },
+    "uhr-0745-normal": {
+      "path": "medien/uhr/viertel-vor-acht-morgens.wav",
+      "bytes": 67724,
+      "sha256": "779662e09c52d3673f2e4cd5d0c14410475e89fdfc7dfef5c9b217e1245f0dc9"
+    }
+  }
+}
