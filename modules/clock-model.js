@@ -41,6 +41,8 @@ export function validateContent(content, media) {
     if (typeof v.time !== 'string' || !TIME.test(v.time)) err(errors, p, 'Uhrzeit als HH:MM erforderlich');
     if (!label(v.de)) err(errors, p, 'deutscher Text erforderlich');
     if (!label(v.zh) || !HAN.test(v.zh)) err(errors, p, 'chinesischer Text erforderlich');
+    if (v.rule != null && (!record(v.rule) || !label(v.rule.de) || !label(v.rule.zh) || !HAN.test(v.rule.zh)))
+      err(errors, p, 'Regelerklärung braucht verständliche deutsche und chinesische Felder');
     if (!Array.isArray(v.options) || v.options.length < 2 || v.options.length > 5 ||
         v.options.some(o => typeof o !== 'string' || !TIME.test(o)) ||
         new Set(v.options).size !== v.options.length || !v.options.includes(v.time))
