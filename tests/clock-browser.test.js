@@ -162,7 +162,7 @@ test('mobile clock pilot: all 14 bilingual lessons, both rates, sound gating, ge
       assert.equal(await completeAudio(p,'Anhören',1),a);
       const correct=data.quiz?data.quiz.options[data.quiz.correct].de:data.time;
       const opts=p.locator('.choices button');
-      if(data.quiz)await opts.getByText(correct,{exact:true}).tap();else await choice(p,correct).tap();
+      if(data.quiz)await opts.filter({hasText:correct}).tap();else await choice(p,correct).tap();
       assert.equal(await p.locator('.feedback').getAttribute('data-correct'),'true',data.id);
     }
     assert.equal(mediaRequests.size,14);
