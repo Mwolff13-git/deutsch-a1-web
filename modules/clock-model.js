@@ -9,7 +9,9 @@ const blocked = new Set(['constructor','prototype','to-string']);
 const record = v => v && typeof v === 'object' && !Array.isArray(v);
 const validId = s => typeof s === 'string' && s.length <= 70 && ID.test(s) && !blocked.has(s);
 const label = s => typeof s === 'string' && s.trim().length > 0 && s.length <= 300 && !/[\u0000-\u001f]/u.test(s);
-const err = (out, path, message) => out.push(path + ': ' + message);
+const bilingual = v => record(v) && label(v.de) && label(v.zh) && HAN.test(v.zh);
+const optionKey = text => text.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase();
+const err =  (out, path, message) => out.push(path + ': ' + message);
 
 /** Pure validator: returns human-readable errors, no external I/O. */
 export function validateContent(content, media) {
@@ -38,15 +40,33 @@ export function validateContent(content, media) {
     if (!record(v)) { err(errors, p, 'Objekt erforderlich'); continue; }
     if (!validId(v.id) || ids.has(v.id)) err(errors, p, 'fehlende, ungültige oder doppelte ID');
     ids.add(v.id);
-    if (typeof v.time !== 'string' || !TIME.test(v.time)) err(errors, p, 'Uhrzeit als HH:MM erforderlich');
     if (!label(v.de)) err(errors, p, 'deutscher Text erforderlich');
     if (!label(v.zh) || !HAN.test(v.zh)) err(errors, p, 'chinesischer Text erforderlich');
-    if (v.rule != null && (!record(v.rule) || !label(v.rule.de) || !label(v.rule.zh) || !HAN.test(v.rule.zh)))
+    if (v.rule != null && !bilingual(v.rule))
       err(errors, p, 'Regelerklärung braucht verständliche deutsche und chinesische Felder');
-    if (!Array.isArray(v.options) || v.options.length < 2 || v.options.length > 5 ||
-        v.options.some(o => typeof o !== 'string' || !TIME.test(o)) ||
-        new Set(v.options).size !== v.options.length || !v.options.includes(v.time))
-      err(errors, p, 'zwei bis fünf eindeutige Uhrzeiten mit Lösung erforderlich');
+    if (Object.hasOwn(v, 'quiz')) {
+      if (v.time !== null || Object.hasOwn(v, 'options'))
+        err(errors, p, 'Textquiz braucht time:null ohne separate Uhrzeitoptionen');
+      const q = v.quiz;
+      if (!record(q)) err(errors, p, 'Textquiz muss ein Objekt sein');
+      else {
+        if (!bilingual(q.question))
+          err(errors, p, 'Textquiz braucht eine zweisprachige Frage');
+        if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 5 ||
+            !q.options.every(bilingual) ||
+            ['de', 'zh'].some(lang => new Set(q.options.map(o => optionKey(o[lang]))).size !== q.options.length))
+          err(errors, p, 'Textquiz braucht zwei bis fünf eindeutige zweisprachige Optionen');
+        if (!Array.isArray(q.options) || !Number.isInteger(q.correct) ||
+            q.correct < 0 || q.correct >= q.options.length)
+          err(errors, p, 'Textquiz braucht einen gültigen nullbasierten Lösungsindex');
+      }
+    } else {
+      if (typeof v.time !== 'string' || !TIME.test(v.time)) err(errors, p, 'Uhrzeit als HH:MM erforderlich');
+      if (!Array.isArray(v.options) || v.options.length < 2 || v.options.length > 5 ||
+          v.options.some(o => typeof o !== 'string' || !TIME.test(o)) ||
+          new Set(v.options).size !== v.options.length || !v.options.includes(v.time))
+        err(errors, p, 'zwei bis fünf eindeutige Uhrzeiten mit Lösung erforderlich');
+    }
     if (!record(v.audio)) err(errors, p, 'Audio-IDs erforderlich');
     else {
       for (const speed of ['normal', 'slow']) {

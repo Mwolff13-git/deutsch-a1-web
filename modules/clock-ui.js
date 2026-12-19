@@ -81,6 +81,7 @@ function render(move=true){
     else item.removeAttribute('aria-current');
   }
   const lesson=catalogue[lessonIndex], counting=readProgress(storage).lessons[lesson.id]||{attempts:0,correct:0};
+  const generic=lesson.quiz;
   const panel=element('section',{className:'panel'});
   const heading=mode==='learn'?dual('h2','Uhrzeit lernen','学习时间表达'):dual('h2','Hörquiz','听力测验');
   panel.append(heading);
@@ -152,28 +153,34 @@ function render(move=true){
   controls.append(stopButton);
   if(mode==='learn'){
     const grid=group('learn-grid'), text=group();
-    text.append(element('p',{text:lesson.time,className:'time'}),element('p',{text:lesson.de,className:'phrase'}),element('p',{text:lesson.zh,lang:'zh-Hans'}));
+    if(!generic)text.append(element('p',{text:lesson.time,className:'time'}));
+    text.append(element('p',{text:lesson.de,className:'phrase'}),element('p',{text:lesson.zh,lang:'zh-Hans'}));
     if(typeof lesson.rule?.de==='string'&&lesson.rule.de.trim()&&typeof lesson.rule.zh==='string'&&lesson.rule.zh.trim()){
       text.append(dual('p',lesson.rule.de,lesson.rule.zh,'lesson-rule'));
     }
-    grid.append(analog(lesson.time),text);
-    panel.append(grid,controls,status,dual('p','Hör zu und sprich dann laut nach. Deine Stimme wird nicht aufgenommen.','先听，再大声跟读。网页不会录音。','note'),
+    if(!generic)grid.append(analog(lesson.time),text);
+    panel.append(generic?text:grid,controls,status,dual('p','Hör zu und sprich dann laut nach. Deine Stimme wird nicht aufgenommen.','先听，再大声跟读。网页不会录音。','note'),
       button('Zum Hörquiz','进入听力测验',()=>setMode('quiz')));
   }else{
-    panel.append(dual('p','Welche Uhrzeit hörst du?','你听到的是几点？'),controls,status,choices,feedback,progress);
+    const question=generic?.question ?? {de:'Welche Uhrzeit hörst du?',zh:'你听到的是几点？'};
+    panel.append(dual('p',question.de,question.zh),controls,status,choices,feedback,progress);
     writeDual(status,'Hör zuerst die ganze Aufnahme.','请先完整听完录音。');
-    for(const option of permute(lesson.options)){
-      const choose=element('button',{text:option}); choose.type='button';
+    const options=generic?.options ?? lesson.options;
+    for(const {option,index} of permute(options.map((option,index)=>({option,index})))){
+      const choose=generic?dual('button',option.de,option.zh):element('button',{text:option});
+      choose.type='button';
       choose.addEventListener('click',()=>{
         if(answered||!available||!gate?.isUnlocked())return;
         answered=true; stop(); sync();
         for(const c of controls.querySelectorAll('button')) c.disabled=true;
-        const correct=option===lesson.time;
+        const correct=generic?index===generic.correct:option===lesson.time;
         const updated=recordAnswer(storage,lesson.id,correct);
         const result=updated.progress.lessons[lesson.id]||counting;
         feedback.hidden=false; feedback.dataset.correct=String(correct);
-        writeDual(feedback,correct?'Richtig: '+lesson.de+' = '+lesson.time:'Richtig ist: '+lesson.de+' = '+lesson.time,
-          (correct?'答对了：':'正确答案是：')+lesson.zh+'（'+lesson.time+'）');
+        const solutionDe=generic?options[generic.correct].de:lesson.de+' = '+lesson.time;
+        const solutionZh=generic?options[generic.correct].zh:lesson.zh+'（'+lesson.time+'）';
+        writeDual(feedback,(correct?'Richtig: ':'Richtig ist: ')+solutionDe,
+          (correct?'答对了：':'正确答案是：')+solutionZh);
         writeDual(progress,result.correct+' von '+result.attempts+' Hörfragen richtig' + (updated.saved?'':' (nicht gespeichert)'),
           result.attempts+' 次练习，答对 '+result.correct+' 次'+(updated.saved?'':'（未保存）'));
         writeDual(status,'Frage abgeschlossen.','本题已完成。');
@@ -188,8 +195,9 @@ function render(move=true){
   const lessonBar=group('lesson-bar');
   lessonBar.setAttribute('role','group');
   lessonBar.setAttribute('aria-label','Lektion wechseln · 更换课程');
-  catalogue.forEach((_,index)=>{
-    const btn=button('Lektion '+(index+1),'第 '+(index+1)+' 课',()=>{if(index===lessonIndex)return;lessonIndex=index;render();});
+  catalogue.forEach((entry,index)=>{
+    const title=mode==='learn'&&typeof entry.title?.de==='string'&&entry.title.de.trim()&&typeof entry.title?.zh==='string'&&entry.title.zh.trim()?entry.title:null;
+    const btn=button(title?.de||'Lektion '+(index+1),title?.zh||'第 '+(index+1)+' 课',()=>{if(index===lessonIndex)return;lessonIndex=index;render();});
     if(index===lessonIndex)btn.setAttribute('aria-current','true');
     lessonBar.append(btn);
   });
