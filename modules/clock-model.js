@@ -84,7 +84,7 @@ export function validateContent(content, media) {
   return errors;
 }
 
-/** Allow the answer only after the current, visible, uninterrupted native playback reached its end. */
+/** Allow the answer only after complete, visible native playback; network buffering may resume in place. */
 export function createListeningGate(audio, {
   document: doc = globalThis.document,
   isCurrent = () => true,
@@ -99,6 +99,18 @@ export function createListeningGate(audio, {
   const ready = () => latest() && audio.playbackRate === 1 && !audio.loop && !audio.seeking;
   const active = () => ready() && typeof audio.currentSrc === 'string' && audio.currentSrc !== '';
   const limit = 0.10;
+  const positionOK = pos => Number.isFinite(pos) && pos >= 0;
+  const sameSource = () => active() && session.src === audio.currentSrc;
+  // Only visible playback time counts. A stalled clock is not listening time.
+  const elapsedPlayback = (run, time) =>
+    (time - run.started - run.bufferedMs - (run.wait ? time - run.wait.at : 0)) / 1000;
+  const trackPosition = (pos, time) => {
+    if (!sameSource() || !positionOK(pos) || pos + 0.03 < session.progress) return false;
+    if (session.wait) return Math.abs(pos - session.wait.pos) <= limit;
+    if (pos - session.startPosition > elapsedPlayback(session, time) + limit) return false;
+    session.progress = Math.max(session.progress, pos);
+    return true;
+  };
   function on(target, name, task) {
     if (!target?.addEventListener) return;
     target.addEventListener(name, task);
@@ -108,28 +120,40 @@ export function createListeningGate(audio, {
     invalidate();
     if (ev.isTrusted && ready() && Number.isFinite(audio.currentTime) &&
         audio.currentTime >= 0 && audio.currentTime <= limit)
-      session = {src: audio.currentSrc, started: now(), playing: false, progress: audio.currentTime};
+      session = {src: audio.currentSrc, started: now(), startPosition: audio.currentTime,
+        playing: false, progress: audio.currentTime, bufferedMs: 0, wait: null};
   });
   on(audio, 'playing', ev => {
     if (!ev.isTrusted || !session) return;
-    if (!active() || (session.src && session.src !== audio.currentSrc) ||
-        (!session.playing && audio.currentTime > limit)) { invalidate(); return; }
+    const pos = audio.currentTime, time = now();
+    if (!active() || audio.paused || (session.src && session.src !== audio.currentSrc) || !positionOK(pos) ||
+        (!session.playing && pos > limit)) { invalidate(); return; }
     session.src = audio.currentSrc;
-    session.playing = true;
+    if (!session.playing) {
+      // Initial loading can also pause; it counts from the first real 'playing'.
+      session.started = time;
+      session.startPosition = session.progress = pos;
+      session.playing = true;
+    } else if (session.wait) {
+      if (!trackPosition(pos, time)) { invalidate(); return; }
+      session.bufferedMs += time - session.wait.at;
+      session.wait = null;
+      session.progress = Math.max(session.progress, pos);
+    } else if (!trackPosition(pos, time)) invalidate();
   });
   on(audio, 'timeupdate', ev => {
     if (!ev.isTrusted || !session?.playing) return;
-    const pos = audio.currentTime;
-    if (!active() || session.src !== audio.currentSrc || !Number.isFinite(pos) || pos + 0.03 < session.progress) {
-      invalidate();
-      return;
-    }
-    session.progress = pos;
+    if (!trackPosition(audio.currentTime, now())) invalidate();
   });
   const guardEvents = ['seeking','seeked','ratechange','emptied','abort','error'];
   for (const event of guardEvents) on(audio, event, invalidate);
   on(audio, 'loadstart', () => { if (session?.playing || (session?.src && session.src !== audio.currentSrc)) invalidate(); });
-  on(audio, 'waiting', () => { if (session?.playing) invalidate(); });
+  on(audio, 'waiting', ev => {
+    if (!session?.playing || audio.ended) return;
+    const pos = audio.currentTime, time = now();
+    if (!ev.isTrusted || audio.paused || !trackPosition(pos, time)) { invalidate(); return; }
+    session.wait ??= {at: time, pos};
+  });
   on(audio, 'pause', () => { if (!audio.ended) invalidate(); });
   on(doc, 'visibilitychange', () => { if (!latest()) invalidate(); });
   on(doc?.defaultView, 'pagehide', invalidate);
@@ -138,10 +162,10 @@ export function createListeningGate(audio, {
     session = null;
     const duration = audio.duration;
     const tolerance = Math.min(0.085, duration * 0.10);
-    if (ev.isTrusted && run?.playing && active() && run.src === audio.currentSrc &&
+    if (ev.isTrusted && run?.playing && !run.wait && active() && run.src === audio.currentSrc &&
         audio.ended && audio.paused && Number.isFinite(duration) && duration > 0.14 &&
-        audio.currentTime >= duration - tolerance &&
-        (now() - run.started) / 1000 >= duration - tolerance) notify(true);
+        audio.currentTime >= duration - tolerance && audio.currentTime + 0.03 >= run.progress &&
+        elapsedPlayback(run, now()) >= duration - run.startPosition - tolerance) notify(true);
     else notify(false);
   });
   return Object.freeze({
