@@ -1,0 +1,53 @@
+name: Materialize verified free clock release once
+on:
+  push:
+    branches: [dot/freie-uhr-medien-staging]
+    paths: ['.github/workflows/import-freie-uhr-rc10-once.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    if: >-
+      ${{ github.repository == 'Mwolff13-git/deutsch-a1-web' && github.actor_id == '366293763'
+          && github.run_attempt == 1 && github.event.after == github.sha }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify curated media and publish a review branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse origin/main)" == 'c4850b8a572db96fdba7f8d3b47a43bad8c05750' ]]
+          [[ -z "$(git ls-remote origin refs/heads/dot/uhr-frei-sprechweisen-audio)" ]]
+          mkdir -m 700 /tmp/uhr-import
+          cp uhr-rc10-web-0{1,2,3}.zip /tmp/uhr-import/
+          git switch --detach 'c4850b8a572db96fdba7f8d3b47a43bad8c05750'
+          python3 -I -B - <<'PY'
+          import hashlib, pathlib, re, zipfile
+          entry_paths={"README.md","index.html","modules/clock-ui.js","modules/free-clock-model.js","modules/free-clock-ui.js","modules/free-clock-audio.js","modules/free-clock-dial.js","package.json","styles.css","tests/free-clock.test.js","tools/check-free-clock-audio.mjs","medien/freie-uhr/index.json"}
+          sources=[{"name":"uhr-rc10-web-01.zip","bytes":11090610,"sha256":"2b4cbfe9a73a7ed9f4efb5d7b8bfc6bb15757a42ba493d35d1b0b9e75cc61910"},{"name":"uhr-rc10-web-02.zip","bytes":11114564,"sha256":"16bb27ec48bd4d153623c0331fad96102a995244a2ec6e5db3b3572242f6937d"},{"name":"uhr-rc10-web-03.zip","bytes":11013694,"sha256":"faa11fbcbcbdcd9727b236f27683866689bac93231c226566c51729f549b7019"}]
+          seen=set()
+          for item in sources:
+              p=pathlib.Path("/tmp/uhr-import")/item["name"]
+              assert p.stat().st_size==item["bytes"]
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==item["sha256"]
+              with zipfile.ZipFile(p) as z:
+                  for row in z.infolist():
+                      f=row.filename
+                      assert f not in seen and (f in entry_paths or re.fullmatch(r"medien/freie-uhr/clock(?:-v|-alt)?-\d+\.mp3",f)) and 0<row.file_size<=300000
+                      dst=pathlib.Path(f);dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes(z.read(row))
+                      seen.add(f)
+          assert len(seen)==3686 and entry_paths<=seen
+          PY
+          npm run check
+          npm test
+          git add -A
+          [[ "$(git write-tree)" == '83659a95239de04ccf9ed52338f93a5448fe3417' ]]
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add interactive free clock and verified recordings from the Android originals'
+          git push origin HEAD:refs/heads/dot/uhr-frei-sprechweisen-audio
