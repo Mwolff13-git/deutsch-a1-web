@@ -30,3 +30,37 @@ export function describeTime(hour,minute){
   else if(minute===45)informal='Viertel vor '+next+' ('+period.de+')';
   return {time,formal,period,informal:informal??null};
 }
+
+// These register rules mirror the original rc10 Android clock.
+export function clockExpressions(hour,minute){
+ const {formal}=describeTime(hour,minute);
+ const m=hour*60+minute;
+ const period=m<240||m>=1320?'nachts':m<600?'morgens':m<720?'vormittags':m<810?'mittags':m<1080?'nachmittags':'abends';
+ const on=hour%12||12,after=(hour+1)%12||12;
+ const n=word(on),next=word(after);
+ let c;
+ if(!minute)c=n;
+ else if(minute===15)c='Viertel nach '+n;
+ else if(minute===30)c='halb '+next;
+ else if(minute===45)c='Viertel vor '+next;
+ else if(minute===25)c='fünf vor halb '+next;
+ else if(minute===35)c='fünf nach halb '+next;
+ else if(minute<30)c=(minute===1?'eine Minute':word(minute))+' nach '+n;
+ else c=(minute===59?'eine Minute':word(60-minute))+' vor '+next;
+ const entries=[[formal,'official'],[c,'conversation'],[c+' '+period,'contextual']];
+ if(minute===20)entries.push(['zehn vor halb '+next,'conversation']);
+ if(minute===40)entries.push(['zehn nach halb '+next,'conversation']);
+ if(minute===0)entries.push([(on===1?'ein':n)+' Uhr '+period,'contextual']);
+ if(minute===15||minute===45)entries.push([(minute===15?'Viertel ':'dreiviertel ')+next,'regional']);
+ if(m===0)entries.push(['Mitternacht','conversation'],['vierundzwanzig Uhr','dayEnd']);
+ return [...new Map(entries.map(([text,register])=>[text,{text,register}])).values()];
+}
+
+export function setClockAngle(hour,minute,hand,degrees){
+ assertTime(hour,minute);
+ if(!Number.isFinite(degrees)||!['hour','minute'].includes(hand))throw RangeError('invalid clock angle');
+ const normalized=((degrees%360)+360)%360;
+ if(hand==='minute')return {hour,minute:Math.round(normalized/6)%60};
+ // The dial is 12-hour: retain the selected AM/PM half and existing minutes.
+ return {hour:(hour>=12?12:0)+Math.round(normalized/30+12)%12,minute};
+}

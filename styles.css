@@ -50,3 +50,27 @@ footer{margin-top:1.2rem;font-size:.85rem}
 .clock circle:last-of-type{fill:var(--accent)}
 .clock line[stroke-linecap="round"]{stroke:currentColor}
 .clock line[stroke-linecap="round"]:last-of-type{stroke:var(--accent)}
+
+/* The free mode follows the original app: dial at the top, settings below. */
+.dial-readout{text-align:center;display:grid;gap:.15rem}
+.dial-readout .time{font-size:clamp(1.8rem,10vw,2.65rem);font-weight:800;color:var(--accent)}
+.free-clock-face{display:block;width:min(100%,22rem);aspect-ratio:1;touch-action:none;user-select:none;cursor:crosshair}
+.dial-rim{fill:var(--surface);stroke:currentColor;stroke-width:1.5}
+.dial-numeral{fill:currentColor;text-anchor:middle;dominant-baseline:central;font:700 6.5px system-ui;pointer-events:none}
+.dial-major,.dial-minor{stroke:currentColor;stroke-width:.75;pointer-events:none}
+.dial-minor{opacity:.44;stroke-width:.4}
+.dial-hand{stroke:currentColor;stroke-width:3.4;stroke-linecap:round;pointer-events:none}
+.dial-hand.dial-minute{stroke:var(--accent);stroke-width:2.3}
+.dial-hand-hit{stroke:transparent;stroke-width:10;cursor:grab;touch-action:none}
+.dial-center{fill:var(--accent);pointer-events:none}
+.dial-hand-mode,.free-clock-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.dial-hand-mode [aria-pressed="true"]{border-color:var(--course-blue,#75b4ff);background:#192a4b}
+.free-audio-tools,.free-expression{display:flex;align-items:center;justify-content:space-between;gap:.45rem .7rem;flex-wrap:wrap}
+.free-expression-list{display:grid;gap:.55rem}
+.free-expression{border:1px solid var(--border);border-radius:.7rem;padding:.58rem .65rem}
+.free-expression>div{flex:1 1 10rem;min-width:0;display:grid;gap:.12rem}
+.free-expression strong{font-size:1.1rem;overflow-wrap:anywhere}
+.free-expression button{flex:none}
+.free-slow{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;cursor:pointer}
+.free-audio-status:empty{display:none}
+@media(max-width:20rem){.free-clock-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}

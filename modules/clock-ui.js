@@ -1,4 +1,4 @@
-import {renderFreeClock} from './free-clock-ui.js';
+import {renderFreeClock} from './free-clock-ui.js?v=app-clock-v1';
 
 import {validateContent,createListeningGate,readProgress,recordAnswer} from './clock-model.js?v=rebuffer1';
 
@@ -83,7 +83,8 @@ function render(move=true){
     else item.removeAttribute('aria-current');
   }
   if(mode==='free'){
-    const {panel,heading}=renderFreeClock(freeTime,analog);
+    const {panel,heading,dispose,interrupt}=renderFreeClock(freeTime);
+    current.dispose=dispose;current.interrupt=interrupt;
     page.replaceChildren(panel);
     if(move)focused(heading);
     return;
