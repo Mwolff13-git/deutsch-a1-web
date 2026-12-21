@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {adjustTime,describeTime} from '../modules/free-clock-model.js';
+import {adjustTime,describeTime,clockExpressions,setClockAngle} from '../modules/free-clock-model.js';
 test('all 1440 selections produce unique correctly formatted digital times',()=>{
   const times=new Set();
   for(let h=0;h<24;h++)for(let m=0;m<60;m++){
@@ -28,4 +28,23 @@ test('correct German spellings and next-hour references',()=>{
 test('model rejects invalid, coercive and fractional input',()=>{
   for(const [h,m] of [[24,0],[0,60],[-1,5],[NaN,0],['3',0],[5,8.5]])assert.throws(()=>describeTime(h,m),RangeError);
   assert.throws(()=>adjustTime(1,0,0.1),RangeError);
+});
+
+test('matches the original app registers and the selected example',()=>{
+ assert.deepEqual(clockExpressions(8,8).map(x=>x.text),
+  ['acht Uhr acht','acht nach acht','acht nach acht morgens']);
+ assert.deepEqual(clockExpressions(20,8).map(x=>x.text),
+  ['zwanzig Uhr acht','acht nach acht','acht nach acht abends']);
+ for(const [h,m,phrase] of [[8,20,'zehn vor halb neun'],[8,25,'fünf vor halb neun'],
+  [8,35,'fünf nach halb neun'],[8,40,'zehn nach halb neun'],[23,59,'eine Minute vor zwölf'],
+  [8,15,'Viertel neun'],[8,45,'dreiviertel neun'],[0,0,'vierundzwanzig Uhr']]){
+  assert.ok(clockExpressions(h,m).some(x=>x.text===phrase));
+ }
+ assert.ok(!clockExpressions(0,1).some(x=>x.register==='dayEnd'));
+});
+test('turning or tapping the dial preserves the other hand and keeps the day half',()=>{
+ assert.deepEqual(setClockAngle(20,48,'hour',270),{hour:21,minute:48});
+ assert.deepEqual(setClockAngle(20,48,'hour',0),{hour:12,minute:48});
+ assert.deepEqual(setClockAngle(8,5,'minute',48),{hour:8,minute:8});
+ assert.deepEqual(setClockAngle(8,5,'minute',-6),{hour:8,minute:59});
 });
