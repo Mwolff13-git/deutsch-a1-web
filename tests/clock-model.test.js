@@ -75,11 +75,47 @@ test('first loadstart before playing does not reject a correctly loaded clip',()
   end(x);
   assert.equal(x.gate.isUnlocked(),true);
 });
-test('no answer release after explicit stop, seek, rate change, error, abort, or post-start stall',()=>{
+test('no answer release after explicit stop, seek, rate change, error, abort, or an unresumed stall',()=>{
   for(const interruption of ['pause','seeking','seeked','ratechange','error','abort','waiting','emptied']){
     const x=prep();start(x);x.advance(500);x.a.currentTime=.5;
     x.a.fire('timeupdate');x.a.fire(interruption);
     end(x,1000);assert.equal(x.gate.isUnlocked(),false,interruption);
+  }
+});
+function update(x, pos, ms) {
+  x.advance(ms); x.a.currentTime=pos; x.a.fire('timeupdate');
+}
+test('an initial delay and two native rebuffering pauses resume and unlock only after all audio',()=>{
+  const x=prep();x.a.paused=false;x.a.fire('play');
+  x.advance(600);x.a.fire('waiting');x.a.fire('playing');
+  update(x,.5,500);x.a.fire('waiting');
+  update(x,.5,600);x.a.fire('waiting'); // repeated stalled notifications
+  x.a.fire('playing');
+  update(x,.95,450);x.a.fire('waiting');
+  x.advance(700);x.a.fire('playing');
+  assert.equal(x.gate.isUnlocked(),false);
+  end(x,550);
+  assert.equal(x.gate.isUnlocked(),true);
+  assert.deepEqual(x.changes,[true]);
+});
+test('buffering time must not unlock if the remaining media is skipped or jumps during the stall',()=>{
+  for(const cause of ['skim','ahead','behind','fake-wait','fake-resume']){
+    const x=prep();start(x);update(x,.5,500);
+    x.a.fire('waiting',cause!=='fake-wait');
+    update(x,cause==='ahead'?1.1:cause==='behind'?.25:.5,1100);
+    x.a.fire('playing',cause!=='fake-resume');
+    end(x,cause==='skim'?40:1000);
+    assert.equal(x.gate.isUnlocked(),false,cause);
+  }
+});
+test('actual interruptions still invalidate during buffering even if full duration passes afterward',()=>{
+  for(const cause of ['pause','seeking','ratechange','emptied','visibilitychange','pagehide']){
+    const x=prep();start(x);update(x,.5,500);x.a.fire('waiting');x.advance(1200);
+    if(cause==='visibilitychange'){x.doc.hidden=true;x.doc.fire(cause);x.doc.hidden=false;}
+    else if(cause==='pagehide')x.doc.defaultView.fire(cause);
+    else x.a.fire(cause);
+    x.a.fire('playing');end(x,1000);
+    assert.equal(x.gate.isUnlocked(),false,cause);
   }
 });
 test('no answer release after hiding, route switch, loading a different clip, artificial end or prematurely short run',()=>{

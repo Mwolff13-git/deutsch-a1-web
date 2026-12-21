@@ -1,6 +1,6 @@
 import {renderFreeClock} from './free-clock-ui.js';
 
-import {validateContent,createListeningGate,readProgress,recordAnswer} from './clock-model.js';
+import {validateContent,createListeningGate,readProgress,recordAnswer} from './clock-model.js?v=rebuffer1';
 
 const base = new URL('../', import.meta.url);
 const page = document.querySelector('#inhalt');
@@ -135,6 +135,13 @@ function render(move=true){
           if(deeplyHeard)writeDual(status,'Jetzt kannst du antworten.','现在可以回答。');
         }});
       }
+      a.addEventListener('waiting',ev=>{
+        if(ev.isTrusted&&alive()&&!a.ended&&!available)
+          writeDual(status,'Audio lädt nach …','音频正在缓冲……');
+      });
+      a.addEventListener('playing',ev=>{
+        if(ev.isTrusted&&alive()&&!available)writeDual(status,'Audio läuft …','正在播放……');
+      });
       a.addEventListener('ended',()=>{
         if(!alive())return;
         stopButton.disabled=true;
