@@ -88,7 +88,9 @@ export function makeClockDial({readTime,readHand,chooseHand,change}){
  function clear(){pointer=null;start=null;dragHand=null;dragging=false;}
  svg.addEventListener('pointerup',e=>{
   if(e.pointerId!==pointer||!start)return;
-  if(!dragging&&!drag(e)){
+  // The release event is the last sampled pointer position as well.
+  // A pointermove is not guaranteed to precede pointerup at that position.
+  if(!drag(e)){
    const rect=svg.getBoundingClientRect();
    const x=(e.clientX-(rect.left+rect.width/2))/rect.width;
    const y=(e.clientY-(rect.top+rect.height/2))/rect.height;
