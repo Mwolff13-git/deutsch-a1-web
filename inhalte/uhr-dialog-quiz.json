@@ -1,0 +1,1191 @@
+{
+  "schema": 1,
+  "stimuli": [
+    {
+      "id": "m03-l02-listen",
+      "kind": "dialogue",
+      "level": 2,
+      "title": {
+        "de": "Ein Gespräch vor der Arbeit",
+        "zh": "上班前的对话"
+      },
+      "source": {
+        "type": "course",
+        "reference": "a1-m03-l02/m03-l02-listen"
+      },
+      "transcript": {
+        "de": "Fängst du heute um acht an, Ben?\nNein, heute arbeite ich erst ab neun. Ich stehe um sieben auf.\nFrühstücken wir um halb acht zusammen?\nGern, dann habe ich noch Zeit.",
+        "zh": "本，你今天八点开始上班吗？\n不，今天我九点才开始工作。我七点起床。\n我们七点半一起吃早饭好吗？\n好呀，那我还有时间。"
+      },
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/d009a6a9020551ad0160e20ea2559aac72e27e45fb41ec9ccb24ea13a4d238dd.wav",
+          "sha256": "d009a6a9020551ad0160e20ea2559aac72e27e45fb41ec9ccb24ea13a4d238dd",
+          "bytes": 461324
+        },
+        "slow": {
+          "url": "medien/lernen/5683d9cc21d4b96d94010d28f14ff6909c8f90f79e66bbcf7487e28546a3a423.wav",
+          "sha256": "5683d9cc21d4b96d94010d28f14ff6909c8f90f79e66bbcf7487e28546a3a423",
+          "bytes": 794924
+        }
+      },
+      "questions": [
+        {
+          "id": "m03-l02-listen-get-up",
+          "prompt": {
+            "de": "Wann steht Ben auf?",
+            "zh": "本几点起床？"
+          },
+          "options": [
+            {
+              "de": "08:00 Uhr",
+              "zh": "8点"
+            },
+            {
+              "de": "07:00 Uhr",
+              "zh": "7点"
+            },
+            {
+              "de": "09:00 Uhr",
+              "zh": "9点"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "de": "Ben sagt: „Ich stehe um sieben auf.“",
+            "zh": "本说：“我七点起床。”"
+          },
+          "factRole": "get-up"
+        },
+        {
+          "id": "m03-l02-listen-breakfast",
+          "prompt": {
+            "de": "Wann frühstücken die beiden?",
+            "zh": "两人几点吃早饭？"
+          },
+          "options": [
+            {
+              "de": "07:30 Uhr",
+              "zh": "7点30分"
+            },
+            {
+              "de": "08:30 Uhr",
+              "zh": "8点30分"
+            },
+            {
+              "de": "07:00 Uhr",
+              "zh": "7点"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "de": "„Halb acht“ ist 7:30 Uhr. Ben stimmt zu.",
+            "zh": "“halb acht” 是七点半，本同意了。"
+          },
+          "factRole": "breakfast"
+        },
+        {
+          "id": "m03-l02-listen-work",
+          "prompt": {
+            "de": "Wann beginnt Ben tatsächlich zu arbeiten?",
+            "zh": "本实际几点开始工作？"
+          },
+          "options": [
+            {
+              "de": "08:00 Uhr",
+              "zh": "8点"
+            },
+            {
+              "de": "07:00 Uhr",
+              "zh": "7点"
+            },
+            {
+              "de": "09:00 Uhr",
+              "zh": "9点"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "de": "Ben lehnt acht Uhr ab; er arbeitet erst ab neun.",
+            "zh": "本否定了八点，九点才开始工作。"
+          },
+          "factRole": "work"
+        }
+      ]
+    },
+    {
+      "id": "m10-l03-listen",
+      "kind": "dialogue",
+      "level": 3,
+      "title": {
+        "de": "Ein Gespräch im Bürgerbüro",
+        "zh": "市民服务中心的对话"
+      },
+      "source": {
+        "type": "course",
+        "reference": "a1-m10-l03/m10-l03-listen"
+      },
+      "transcript": {
+        "de": "Ich möchte meinen Termin verschieben. Donnerstag kann ich nicht.\nFreitag um elf ist noch frei.\nAm Vormittag arbeite ich. Geht es auch um drei?\nJa. Ihr neuer Termin ist Freitag um fünfzehn Uhr.",
+        "zh": "我想改一下预约时间。星期四我没空。\n星期五十一点还有空位。\n我上午上班。三点也可以吗？\n可以。您的新预约是星期五十五点。"
+      },
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/f1fd8f19bcc2151be1dea71293473224daaf7d217bace7c6577d37c6a64f1006.wav",
+          "sha256": "f1fd8f19bcc2151be1dea71293473224daaf7d217bace7c6577d37c6a64f1006",
+          "bytes": 560204
+        },
+        "slow": {
+          "url": "medien/lernen/4341f9e1755f1cf553ea2ca61455eb4364b56dd2a8c4496e657f73bdedc80360.wav",
+          "sha256": "4341f9e1755f1cf553ea2ca61455eb4364b56dd2a8c4496e657f73bdedc80360",
+          "bytes": 889964
+        }
+      },
+      "questions": [
+        {
+          "id": "m10-l03-listen-offered",
+          "prompt": {
+            "de": "Welche Uhrzeit wird zuerst für Freitag angeboten?",
+            "zh": "星期五最初提出的时间是几点？"
+          },
+          "options": [
+            {
+              "de": "11:00 Uhr",
+              "zh": "11点"
+            },
+            {
+              "de": "15:00 Uhr",
+              "zh": "15点"
+            },
+            {
+              "de": "10:00 Uhr",
+              "zh": "10点"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "de": "Zuerst wird Freitag um elf angeboten.",
+            "zh": "最初提出星期五十一点。"
+          },
+          "factRole": "offered"
+        },
+        {
+          "id": "m10-l03-listen-confirmed",
+          "prompt": {
+            "de": "Wann findet der neue Termin statt?",
+            "zh": "新预约确定在几点？"
+          },
+          "options": [
+            {
+              "de": "11:00 Uhr",
+              "zh": "11点"
+            },
+            {
+              "de": "15:00 Uhr",
+              "zh": "15点"
+            },
+            {
+              "de": "03:00 Uhr",
+              "zh": "3点"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "de": "Am Ende wird ausdrücklich Freitag um fünfzehn Uhr bestätigt.",
+            "zh": "最后明确确认了星期五十五点。"
+          },
+          "factRole": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "m11-l03-listen",
+      "kind": "dialogue",
+      "level": 2,
+      "title": {
+        "de": "Ein Gespräch am Kino",
+        "zh": "电影院的对话"
+      },
+      "source": {
+        "type": "course",
+        "reference": "a1-m11-l03/m11-l03-listen"
+      },
+      "transcript": {
+        "de": "Fängt der Film um halb acht an?\nJa, um neunzehn Uhr dreißig. Treffen wir uns um sieben an der Kasse?\nSuper, dann haben wir genug Zeit.",
+        "zh": "电影七点半开始吗？\n是的，十九点三十分。我们七点在售票处见面好吗？\n太好了，这样时间就够了。"
+      },
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/2a1c365e10eec5fc11091076862ca485a83774c719d5a6b12b52a05c6f1077f2.wav",
+          "sha256": "2a1c365e10eec5fc11091076862ca485a83774c719d5a6b12b52a05c6f1077f2",
+          "bytes": 382604
+        },
+        "slow": {
+          "url": "medien/lernen/1b50f8b4f0138021207c034ae4b8c75ea4322f70a194ba29f8288ce70faf7ddb.wav",
+          "sha256": "1b50f8b4f0138021207c034ae4b8c75ea4322f70a194ba29f8288ce70faf7ddb",
+          "bytes": 586604
+        }
+      },
+      "questions": [
+        {
+          "id": "m11-l03-listen-meet",
+          "prompt": {
+            "de": "Wann treffen sie sich an der Kasse?",
+            "zh": "他们几点在售票处见面？"
+          },
+          "options": [
+            {
+              "de": "19:30 Uhr",
+              "zh": "19点30分"
+            },
+            {
+              "de": "18:30 Uhr",
+              "zh": "18点30分"
+            },
+            {
+              "de": "19:00 Uhr",
+              "zh": "19点"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "de": "Der Film beginnt um 19:30; sie treffen sich vorher um sieben, also 19:00.",
+            "zh": "电影十九点半开始，他们之前七点（十九点）见面。"
+          },
+          "factRole": "meet"
+        },
+        {
+          "id": "m11-l03-listen-film",
+          "prompt": {
+            "de": "Wann beginnt der Film?",
+            "zh": "电影几点开始？"
+          },
+          "options": [
+            {
+              "de": "19:30 Uhr",
+              "zh": "19点30分"
+            },
+            {
+              "de": "19:00 Uhr",
+              "zh": "19点"
+            },
+            {
+              "de": "18:30 Uhr",
+              "zh": "18点30分"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "de": "„Neunzehn Uhr dreißig“ bestätigt halb acht am Abend.",
+            "zh": "“neunzehn Uhr dreißig” 确认是晚上七点半。"
+          },
+          "factRole": "film"
+        }
+      ]
+    },
+    {
+      "id": "m08-l04-listen",
+      "kind": "dialogue",
+      "level": 2,
+      "title": {
+        "de": "Ein Ausflug",
+        "zh": "一次出游"
+      },
+      "source": {
+        "type": "course",
+        "reference": "a1-m08-l04/m08-l04-listen"
+      },
+      "transcript": {
+        "de": "Hast du am Sonntag Zeit? Wir wollen eine Bootsfahrt machen.\nGern! Wann startet das Boot?\nUm elf Uhr. Treffen wir uns um halb elf am See vor dem Café?\nJa, das passt. Soll ich etwas mitbringen?\nBring bitte etwas zu trinken mit.\nGut, bis Sonntag!",
+        "zh": "你星期天有空吗？我们想坐船出游。\n好呀！船几点出发？\n十一点。我们十点半在湖边咖啡馆前见面好吗？\n好，没问题。我需要带什么吗？\n请带点喝的。\n好，星期天见！"
+      },
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/5b95bc5493ace87983b3b161bb67a8f9d7114dd88f35e77e78b5a129aea07d6b.wav",
+          "sha256": "5b95bc5493ace87983b3b161bb67a8f9d7114dd88f35e77e78b5a129aea07d6b",
+          "bytes": 723884
+        },
+        "slow": {
+          "url": "medien/lernen/6f394164fe228bf1c630eecca901110cbf14c8a6e37405f57e345e72aa247c4f.wav",
+          "sha256": "6f394164fe228bf1c630eecca901110cbf14c8a6e37405f57e345e72aa247c4f",
+          "bytes": 1149644
+        }
+      },
+      "questions": [
+        {
+          "id": "m08-l04-listen-meet",
+          "prompt": {
+            "de": "Wann treffen sie sich am See? (12-Stunden-Uhr)",
+            "zh": "他们几点在湖边见面？（12小时制）"
+          },
+          "options": [
+            {
+              "de": "11:00 Uhr",
+              "zh": "11点"
+            },
+            {
+              "de": "10:30 Uhr",
+              "zh": "10点30分"
+            },
+            {
+              "de": "11:30 Uhr",
+              "zh": "11点30分"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "de": "„Halb elf“ bedeutet zehn Uhr dreißig; der Tagesabschnitt wird nicht gesagt.",
+            "zh": "“halb elf” 是十点半；对话没有说明上午或晚上。"
+          },
+          "factRole": "meet"
+        },
+        {
+          "id": "m08-l04-listen-departure",
+          "prompt": {
+            "de": "Wann startet das Boot? (12-Stunden-Uhr)",
+            "zh": "船几点出发？（12小时制）"
+          },
+          "options": [
+            {
+              "de": "10:30 Uhr",
+              "zh": "10点30分"
+            },
+            {
+              "de": "11:30 Uhr",
+              "zh": "11点30分"
+            },
+            {
+              "de": "11:00 Uhr",
+              "zh": "11点"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "de": "Die Antwort auf die Frage nach dem Boot lautet „Um elf Uhr“.",
+            "zh": "问船何时出发时，回答是十一点。"
+          },
+          "factRole": "departure"
+        }
+      ]
+    },
+    {
+      "id": "m03-l04-listen",
+      "kind": "dialogue",
+      "level": 2,
+      "title": {
+        "de": "Ein Wochenendplan",
+        "zh": "周末安排"
+      },
+      "source": {
+        "type": "course",
+        "reference": "a1-m03-l04/m03-l04-listen"
+      },
+      "transcript": {
+        "de": "Hast du am Samstag Lust aufs Kino?\nSamstag besuche ich meine Eltern. Geht Sonntag auch?\nJa. Der Film beginnt um vier. Treffen wir uns um halb vier vor dem Kino?\nGut, bis Sonntag!",
+        "zh": "星期六想去看电影吗？\n星期六我要去看父母。星期天也行吗？\n行。电影四点开始。我们三点半在电影院前见面好吗？\n好，星期天见！"
+      },
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/b6e9300df57b343c6608ce993383c07fb507eedafab731772331c667fc1a4c57.wav",
+          "sha256": "b6e9300df57b343c6608ce993383c07fb507eedafab731772331c667fc1a4c57",
+          "bytes": 532844
+        },
+        "slow": {
+          "url": "medien/lernen/1effd45a251d435f0dffafb482486739caea7a46b4100fe1245952b7df77d872.wav",
+          "sha256": "1effd45a251d435f0dffafb482486739caea7a46b4100fe1245952b7df77d872",
+          "bytes": 815084
+        }
+      },
+      "questions": [
+        {
+          "id": "m03-l04-listen-meet",
+          "prompt": {
+            "de": "Wann treffen sie sich am Sonntag? (12-Stunden-Uhr)",
+            "zh": "他们星期天几点见面？（12小时制）"
+          },
+          "options": [
+            {
+              "de": "03:30 Uhr",
+              "zh": "3点30分"
+            },
+            {
+              "de": "04:30 Uhr",
+              "zh": "4点30分"
+            },
+            {
+              "de": "04:00 Uhr",
+              "zh": "4点"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "de": "„Halb vier“ ist 3:30; die Tageshälfte bleibt offen.",
+            "zh": "“halb vier” 是三点半；未说明是凌晨还是下午。"
+          },
+          "factRole": "meet"
+        },
+        {
+          "id": "m03-l04-listen-film",
+          "prompt": {
+            "de": "Wann beginnt der Film am Sonntag? (12-Stunden-Uhr)",
+            "zh": "星期天电影几点开始？（12小时制）"
+          },
+          "options": [
+            {
+              "de": "03:30 Uhr",
+              "zh": "3点30分"
+            },
+            {
+              "de": "04:00 Uhr",
+              "zh": "4点"
+            },
+            {
+              "de": "04:30 Uhr",
+              "zh": "4点30分"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "de": "Der Film beginnt um vier; das Treffen ist eine halbe Stunde früher.",
+            "zh": "电影四点开始，见面提前半小时。"
+          },
+          "factRole": "film"
+        }
+      ]
+    },
+    {
+      "id": "m08-l02-listen",
+      "kind": "dialogue",
+      "level": 1,
+      "title": {
+        "de": "An der Hotelrezeption",
+        "zh": "酒店前台"
+      },
+      "source": {
+        "type": "course",
+        "reference": "a1-m08-l02/m08-l02-listen"
+      },
+      "transcript": {
+        "de": "Guten Abend! Willkommen im Hotel Am Tor.\nGuten Abend, ich habe ein Doppelzimmer auf den Namen Li reserviert.\nJa, für zwei Nächte. Hier ist Ihre Zimmerkarte. Ihr Zimmer ist im zweiten Stock.\nDanke. Wann gibt es Frühstück?\nVon sieben bis zehn Uhr im Erdgeschoss.\nPrima, vielen Dank!",
+        "zh": "晚上好！欢迎来到 Am Tor 酒店。\n晚上好，我用李的名字预订了一间双人房。\n是的，住两晚。这是您的房卡。您的房间在德国楼层编号的二楼（地面层以上两层）。\n谢谢。早餐几点供应？\n早上七点到十点，在底层。\n太好了，谢谢！"
+      },
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/31b57bc0cd988a3a86bb51ea1be135125c7f7e68ba5cb579a920c0952c7d9f72.wav",
+          "sha256": "31b57bc0cd988a3a86bb51ea1be135125c7f7e68ba5cb579a920c0952c7d9f72",
+          "bytes": 829964
+        },
+        "slow": {
+          "url": "medien/lernen/3c4bc676b820b79c9a5bee5fc87b7697c0c78d2ee50887b0a435228e100860cd.wav",
+          "sha256": "3c4bc676b820b79c9a5bee5fc87b7697c0c78d2ee50887b0a435228e100860cd",
+          "bytes": 1226924
+        }
+      },
+      "questions": [
+        {
+          "id": "m08-l02-listen-breakfast-start",
+          "prompt": {
+            "de": "Ab wann gibt es Frühstück?",
+            "zh": "早餐从几点开始供应？"
+          },
+          "options": [
+            {
+              "de": "10:00 Uhr",
+              "zh": "10点"
+            },
+            {
+              "de": "07:00 Uhr",
+              "zh": "7点"
+            },
+            {
+              "de": "02:00 Uhr",
+              "zh": "2点"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "de": "Das Frühstück beginnt um sieben Uhr morgens; zwei Nächte ist keine Uhrzeit.",
+            "zh": "早餐早上七点开始；住两晚不是钟点时间。"
+          },
+          "factRole": "breakfast-start"
+        },
+        {
+          "id": "m08-l02-listen-breakfast-end",
+          "prompt": {
+            "de": "Bis wann gibt es Frühstück?",
+            "zh": "早餐供应到几点？"
+          },
+          "options": [
+            {
+              "de": "07:00 Uhr",
+              "zh": "7点"
+            },
+            {
+              "de": "09:00 Uhr",
+              "zh": "9点"
+            },
+            {
+              "de": "10:00 Uhr",
+              "zh": "10点"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "de": "„Von sieben bis zehn“ bedeutet: bis 10 Uhr morgens.",
+            "zh": "“von sieben bis zehn” 表示到上午十点。"
+          },
+          "factRole": "breakfast-end"
+        }
+      ]
+    },
+    {
+      "id": "m11-l03-lh2",
+      "kind": "dialogue",
+      "level": 1,
+      "title": {
+        "de": "Ein kurzer Treffpunkt-Dialog",
+        "zh": "简短见面对话"
+      },
+      "source": {
+        "type": "course",
+        "reference": "a1-m11-l03/m11-l03-lh2"
+      },
+      "transcript": {
+        "de": "Ich komme um sieben mit dem Bus an. Treffen wir uns um halb acht vor der Kasse?\nJa, um halb acht ist gut.",
+        "zh": "我七点坐公交车到。我们七点半在售票处前见面好吗？\n好，七点半可以。"
+      },
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/240eb9d82f2375875398e75445d0cf9f0f89c7e57aa928820e6e4d9ceaf07566.wav",
+          "sha256": "240eb9d82f2375875398e75445d0cf9f0f89c7e57aa928820e6e4d9ceaf07566",
+          "bytes": 249164
+        },
+        "slow": {
+          "url": "medien/lernen/4eef42205fdfcae06c2f470578cdd7df4bb43e50c2424116a77c4b45307500fe.wav",
+          "sha256": "4eef42205fdfcae06c2f470578cdd7df4bb43e50c2424116a77c4b45307500fe",
+          "bytes": 436844
+        }
+      },
+      "questions": [
+        {
+          "id": "m11-l03-lh2-arrival",
+          "prompt": {
+            "de": "Wann kommt der Bus an? (12-Stunden-Uhr)",
+            "zh": "公交车几点到？（12小时制）"
+          },
+          "options": [
+            {
+              "de": "07:30 Uhr",
+              "zh": "7点30分"
+            },
+            {
+              "de": "06:30 Uhr",
+              "zh": "6点30分"
+            },
+            {
+              "de": "07:00 Uhr",
+              "zh": "7点"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "de": "Die Ankunft ist um sieben; halb acht ist das Treffen.",
+            "zh": "七点到达；七点半是见面时间。"
+          },
+          "factRole": "arrival"
+        },
+        {
+          "id": "m11-l03-lh2-meet",
+          "prompt": {
+            "de": "Wann treffen sich die beiden? (12-Stunden-Uhr)",
+            "zh": "两人几点见面？（12小时制）"
+          },
+          "options": [
+            {
+              "de": "07:30 Uhr",
+              "zh": "7点30分"
+            },
+            {
+              "de": "07:00 Uhr",
+              "zh": "7点"
+            },
+            {
+              "de": "08:30 Uhr",
+              "zh": "8点30分"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "de": "Beide einigen sich auf halb acht, also sieben Uhr dreißig.",
+            "zh": "两人约定“halb acht”，即七点半。"
+          },
+          "factRole": "meet"
+        }
+      ]
+    },
+    {
+      "id": "m02-l02-listen",
+      "kind": "notice",
+      "level": 1,
+      "title": {
+        "de": "Eine Kursansage",
+        "zh": "课程通知"
+      },
+      "source": {
+        "type": "course",
+        "reference": "a1-m02-l02/m02-l02-listen"
+      },
+      "transcript": {
+        "de": "Guten Morgen! Der Kurs beginnt heute um halb zehn. Um elf Uhr machen wir eine Pause. Die Pause dauert zehn Minuten.",
+        "zh": "早上好！今天课程九点半开始。十一点我们休息。休息十分钟。"
+      },
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/27df4e1abaac9b676a2aa46c59136bc1e9e39c40f3624c5c5f95b33c46b20bc6.wav",
+          "sha256": "27df4e1abaac9b676a2aa46c59136bc1e9e39c40f3624c5c5f95b33c46b20bc6",
+          "bytes": 349484
+        },
+        "slow": {
+          "url": "medien/lernen/1c35bc9aefe8d153fb3a3ea8d86577f220fcabadac299d98610628b85be4fa03.wav",
+          "sha256": "1c35bc9aefe8d153fb3a3ea8d86577f220fcabadac299d98610628b85be4fa03",
+          "bytes": 606284
+        }
+      },
+      "questions": [
+        {
+          "id": "m02-l02-listen-course",
+          "prompt": {
+            "de": "Wann beginnt der Kurs?",
+            "zh": "课程几点开始？"
+          },
+          "options": [
+            {
+              "de": "09:30 Uhr",
+              "zh": "9点30分"
+            },
+            {
+              "de": "10:30 Uhr",
+              "zh": "10点30分"
+            },
+            {
+              "de": "11:00 Uhr",
+              "zh": "11点"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "de": "„Halb zehn“ ist neun Uhr dreißig.",
+            "zh": "“halb zehn” 是九点半。"
+          },
+          "factRole": "course"
+        },
+        {
+          "id": "m02-l02-listen-break",
+          "prompt": {
+            "de": "Wann beginnt die Pause?",
+            "zh": "休息几点开始？"
+          },
+          "options": [
+            {
+              "de": "09:30 Uhr",
+              "zh": "9点30分"
+            },
+            {
+              "de": "11:00 Uhr",
+              "zh": "11点"
+            },
+            {
+              "de": "11:10 Uhr",
+              "zh": "11点10分"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "de": "Die Pause beginnt um elf Uhr und dauert zehn Minuten.",
+            "zh": "十一点开始休息，持续十分钟。"
+          },
+          "factRole": "break"
+        }
+      ]
+    },
+    {
+      "id": "m02-l03-listen",
+      "kind": "notice",
+      "level": 3,
+      "title": {
+        "de": "Eine Nachricht aus der Praxis",
+        "zh": "诊所留言"
+      },
+      "source": {
+        "type": "course",
+        "reference": "a1-m02-l03/m02-l03-listen"
+      },
+      "transcript": {
+        "de": "Guten Tag, Frau Chen. Hier ist die Praxis am Markt. Ihr Termin am Dienstag um neun Uhr fällt aus. Wir haben am selben Dienstag um elf Uhr Zeit für Sie. Bitte rufen Sie uns zurück.",
+        "zh": "陈女士，您好。这里是市场旁的诊所。您星期二九点的预约取消了。我们同一天十一点有时间为您服务。请给我们回电话。"
+      },
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/eafc567a1d3876dc6680e02d48b014cc538dbbb6205e7e4a12c0db39fb7c9b37.wav",
+          "sha256": "eafc567a1d3876dc6680e02d48b014cc538dbbb6205e7e4a12c0db39fb7c9b37",
+          "bytes": 486284
+        },
+        "slow": {
+          "url": "medien/lernen/c77cae91e11bf348814c86777326b124a35aaa9739288b1b903b99356e993c78.wav",
+          "sha256": "c77cae91e11bf348814c86777326b124a35aaa9739288b1b903b99356e993c78",
+          "bytes": 668204
+        }
+      },
+      "questions": [
+        {
+          "id": "m02-l03-listen-cancelled",
+          "prompt": {
+            "de": "Welche Uhrzeit fällt aus? (12-Stunden-Uhr)",
+            "zh": "哪个时间的预约取消了？（12小时制）"
+          },
+          "options": [
+            {
+              "de": "11:00 Uhr",
+              "zh": "11点"
+            },
+            {
+              "de": "09:00 Uhr",
+              "zh": "9点"
+            },
+            {
+              "de": "10:00 Uhr",
+              "zh": "10点"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "de": "Der Termin um neun fällt aus.",
+            "zh": "九点的预约取消了。"
+          },
+          "factRole": "cancelled"
+        },
+        {
+          "id": "m02-l03-listen-offered",
+          "prompt": {
+            "de": "Welche Ersatzzeit bietet die Praxis an? (12-Stunden-Uhr)",
+            "zh": "诊所提出哪个备选时间？（12小时制）"
+          },
+          "options": [
+            {
+              "de": "09:00 Uhr",
+              "zh": "9点"
+            },
+            {
+              "de": "10:00 Uhr",
+              "zh": "10点"
+            },
+            {
+              "de": "11:00 Uhr",
+              "zh": "11点"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "de": "Elf Uhr wird angeboten; die Bitte um Rückruf bestätigt noch keinen neuen Termin.",
+            "zh": "提出十一点；要求回电意味着尚未确认新预约。"
+          },
+          "factRole": "offered"
+        }
+      ]
+    },
+    {
+      "id": "m09-l02-listen",
+      "kind": "notice",
+      "level": 3,
+      "title": {
+        "de": "Eine Nachricht zur Arbeit",
+        "zh": "工作留言"
+      },
+      "source": {
+        "type": "course",
+        "reference": "a1-m09-l02/m09-l02-listen"
+      },
+      "transcript": {
+        "de": "Hallo Rita, hier ist Tom. Am Freitag fängst du doch erst um zehn an. Bitte komm nicht schon um acht. Deine Pause ist um zwölf. Bis dann!",
+        "zh": "丽塔你好，我是汤姆。星期五你十点才开始上班。请不要八点就来。你十二点休息。回头见！"
+      },
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/bf6d830f4d2f2813cc9ff9bec01471370f3dc632917333bccab4e2bb0ced0bb4.wav",
+          "sha256": "bf6d830f4d2f2813cc9ff9bec01471370f3dc632917333bccab4e2bb0ced0bb4",
+          "bytes": 379724
+        },
+        "slow": {
+          "url": "medien/lernen/793e0c038ea01ebb47b8d518e62801abc63660fa094ee0e2a7be454d899c01e4.wav",
+          "sha256": "793e0c038ea01ebb47b8d518e62801abc63660fa094ee0e2a7be454d899c01e4",
+          "bytes": 624044
+        }
+      },
+      "questions": [
+        {
+          "id": "m09-l02-listen-shift",
+          "prompt": {
+            "de": "Wann beginnt Ritas Arbeit? (12-Stunden-Uhr)",
+            "zh": "丽塔几点开始工作？（12小时制）"
+          },
+          "options": [
+            {
+              "de": "10:00 Uhr",
+              "zh": "10点"
+            },
+            {
+              "de": "08:00 Uhr",
+              "zh": "8点"
+            },
+            {
+              "de": "12:00 Uhr",
+              "zh": "12点"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "de": "„Erst um zehn“ nennt den Arbeitsbeginn.",
+            "zh": "“erst um zehn” 表示十点才开始上班。"
+          },
+          "factRole": "shift"
+        },
+        {
+          "id": "m09-l02-listen-too-early",
+          "prompt": {
+            "de": "Zu welcher Uhrzeit soll Rita nicht schon kommen? (12-Stunden-Uhr)",
+            "zh": "汤姆让丽塔不要几点就来？（12小时制）"
+          },
+          "options": [
+            {
+              "de": "10:00 Uhr",
+              "zh": "10点"
+            },
+            {
+              "de": "12:00 Uhr",
+              "zh": "12点"
+            },
+            {
+              "de": "08:00 Uhr",
+              "zh": "8点"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "de": "„Bitte komm nicht schon um acht.“",
+            "zh": "“请不要八点就来。”"
+          },
+          "factRole": "too-early"
+        },
+        {
+          "id": "m09-l02-listen-break",
+          "prompt": {
+            "de": "Wann hat Rita Pause? (12-Stunden-Uhr)",
+            "zh": "丽塔几点休息？（12小时制）"
+          },
+          "options": [
+            {
+              "de": "10:00 Uhr",
+              "zh": "10点"
+            },
+            {
+              "de": "12:00 Uhr",
+              "zh": "12点"
+            },
+            {
+              "de": "08:00 Uhr",
+              "zh": "8点"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "de": "Die Pause ist um zwölf; Mittag oder Mitternacht ist nicht ausdrücklich genannt.",
+            "zh": "十二点休息；未明确是中午还是午夜。"
+          },
+          "factRole": "break"
+        }
+      ]
+    },
+    {
+      "id": "m12-l01-listen",
+      "kind": "notice",
+      "level": 2,
+      "title": {
+        "de": "Eine Ansage im Schwimmbad",
+        "zh": "游泳馆广播"
+      },
+      "source": {
+        "type": "course",
+        "reference": "a1-m12-l01/m12-l01-listen"
+      },
+      "transcript": {
+        "de": "Liebe Gäste im Stadtbad, das große Becken schließt heute um fünf. Das kleine Becken bleibt bis sechs offen. Ihre Sachen können Sie bis halb sieben abholen.",
+        "zh": "各位市立游泳馆的客人，大泳池今天五点关闭。小泳池开放到六点。您的物品可以在六点半前领取。"
+      },
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/2317719e3f314f61c750b6c0b4f33fd4cf118186f673523db6d12159ddb0ad00.wav",
+          "sha256": "2317719e3f314f61c750b6c0b4f33fd4cf118186f673523db6d12159ddb0ad00",
+          "bytes": 458924
+        },
+        "slow": {
+          "url": "medien/lernen/2c5878d11fb4f8db24b7b8f318d98602a218773056e7463d88b92e0b82f2222a.wav",
+          "sha256": "2c5878d11fb4f8db24b7b8f318d98602a218773056e7463d88b92e0b82f2222a",
+          "bytes": 599564
+        }
+      },
+      "questions": [
+        {
+          "id": "m12-l01-listen-large",
+          "prompt": {
+            "de": "Wann schließt das große Becken? (12-Stunden-Uhr)",
+            "zh": "大泳池几点关闭？（12小时制）"
+          },
+          "options": [
+            {
+              "de": "06:00 Uhr",
+              "zh": "6点"
+            },
+            {
+              "de": "05:00 Uhr",
+              "zh": "5点"
+            },
+            {
+              "de": "06:30 Uhr",
+              "zh": "6点30分"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "de": "Das große Becken schließt um fünf.",
+            "zh": "大泳池五点关闭。"
+          },
+          "factRole": "large"
+        },
+        {
+          "id": "m12-l01-listen-small",
+          "prompt": {
+            "de": "Bis wann bleibt das kleine Becken offen? (12-Stunden-Uhr)",
+            "zh": "小泳池开放到几点？（12小时制）"
+          },
+          "options": [
+            {
+              "de": "06:00 Uhr",
+              "zh": "6点"
+            },
+            {
+              "de": "05:00 Uhr",
+              "zh": "5点"
+            },
+            {
+              "de": "06:30 Uhr",
+              "zh": "6点30分"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "de": "Das kleine Becken bleibt bis sechs offen.",
+            "zh": "小泳池开放到六点。"
+          },
+          "factRole": "small"
+        },
+        {
+          "id": "m12-l01-listen-pickup",
+          "prompt": {
+            "de": "Bis wann können die Sachen abgeholt werden? (12-Stunden-Uhr)",
+            "zh": "最晚几点可以领取物品？（12小时制）"
+          },
+          "options": [
+            {
+              "de": "05:30 Uhr",
+              "zh": "5点30分"
+            },
+            {
+              "de": "06:00 Uhr",
+              "zh": "6点"
+            },
+            {
+              "de": "06:30 Uhr",
+              "zh": "6点30分"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "de": "„Bis halb sieben“ heißt bis sechs Uhr dreißig.",
+            "zh": "“bis halb sieben” 表示到六点半。"
+          },
+          "factRole": "pickup"
+        }
+      ]
+    },
+    {
+      "id": "m08-l04-lh1",
+      "kind": "notice",
+      "level": 1,
+      "title": {
+        "de": "Eine Ausflugsansage",
+        "zh": "出游通知"
+      },
+      "source": {
+        "type": "course",
+        "reference": "a1-m08-l04/m08-l04-lh1"
+      },
+      "transcript": {
+        "de": "Für den Ausflug treffen wir uns um halb zehn am Bahnhof. Der Bus fährt erst um zehn. Komm bitte um halb zehn.",
+        "zh": "这次出游我们九点半在火车站见面。公交车十点才出发。请九点半来。"
+      },
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/ffa4aaffecb39df17f88bc4a84b3e4922764a7d59bbe24f8cc35c0c0150aa137.wav",
+          "sha256": "ffa4aaffecb39df17f88bc4a84b3e4922764a7d59bbe24f8cc35c0c0150aa137",
+          "bytes": 309644
+        },
+        "slow": {
+          "url": "medien/lernen/700c5a777676f415acdab73158998d9038c8126eeb7739762874e1f4366bd9c1.wav",
+          "sha256": "700c5a777676f415acdab73158998d9038c8126eeb7739762874e1f4366bd9c1",
+          "bytes": 502604
+        }
+      },
+      "questions": [
+        {
+          "id": "m08-l04-lh1-meet",
+          "prompt": {
+            "de": "Wann ist das Treffen am Bahnhof? (12-Stunden-Uhr)",
+            "zh": "几点在火车站集合？（12小时制）"
+          },
+          "options": [
+            {
+              "de": "09:30 Uhr",
+              "zh": "9点30分"
+            },
+            {
+              "de": "10:00 Uhr",
+              "zh": "10点"
+            },
+            {
+              "de": "10:30 Uhr",
+              "zh": "10点30分"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "de": "Das Treffen ist um halb zehn, also 9:30.",
+            "zh": "“halb zehn” 即九点半集合。"
+          },
+          "factRole": "meet"
+        },
+        {
+          "id": "m08-l04-lh1-departure",
+          "prompt": {
+            "de": "Wann fährt der Bus? (12-Stunden-Uhr)",
+            "zh": "公交车几点出发？（12小时制）"
+          },
+          "options": [
+            {
+              "de": "09:30 Uhr",
+              "zh": "9点30分"
+            },
+            {
+              "de": "10:00 Uhr",
+              "zh": "10点"
+            },
+            {
+              "de": "10:30 Uhr",
+              "zh": "10点30分"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "de": "Der Bus fährt erst um zehn.",
+            "zh": "公交车十点才出发。"
+          },
+          "factRole": "departure"
+        }
+      ]
+    },
+    {
+      "id": "m10-l03-lh2",
+      "kind": "notice",
+      "level": 3,
+      "title": {
+        "de": "Eine Nachricht vom Bürgerbüro",
+        "zh": "市民服务中心留言"
+      },
+      "source": {
+        "type": "course",
+        "reference": "a1-m10-l03/m10-l03-lh2"
+      },
+      "transcript": {
+        "de": "Hier ist das Bürgerbüro. Sie hatten einen Termin am Montag um zehn. Kommen Sie stattdessen Dienstag um elf Uhr.",
+        "zh": "这里是市民服务中心。您原本星期一十点有预约。请改为星期二十一点来。"
+      },
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/6356a294236a05d2c2023ef15d06548d7f07d8b9df8bbbba80c5de63ce867b9d.wav",
+          "sha256": "6356a294236a05d2c2023ef15d06548d7f07d8b9df8bbbba80c5de63ce867b9d",
+          "bytes": 332684
+        },
+        "slow": {
+          "url": "medien/lernen/3378a9d93cc2d54d590fba6273417232780e00715f7fc55331fcecfa5780cdac.wav",
+          "sha256": "3378a9d93cc2d54d590fba6273417232780e00715f7fc55331fcecfa5780cdac",
+          "bytes": 490604
+        }
+      },
+      "questions": [
+        {
+          "id": "m10-l03-lh2-previous",
+          "prompt": {
+            "de": "Um wie viel Uhr war der ursprüngliche Termin? (12-Stunden-Uhr)",
+            "zh": "原预约是几点？（12小时制）"
+          },
+          "options": [
+            {
+              "de": "11:00 Uhr",
+              "zh": "11点"
+            },
+            {
+              "de": "10:00 Uhr",
+              "zh": "10点"
+            },
+            {
+              "de": "09:00 Uhr",
+              "zh": "9点"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "de": "Ursprünglich war der Termin Montag um zehn.",
+            "zh": "原预约是星期一十点。"
+          },
+          "factRole": "previous"
+        },
+        {
+          "id": "m10-l03-lh2-replacement",
+          "prompt": {
+            "de": "Wann soll man stattdessen kommen? (12-Stunden-Uhr)",
+            "zh": "改为几点来？（12小时制）"
+          },
+          "options": [
+            {
+              "de": "09:00 Uhr",
+              "zh": "9点"
+            },
+            {
+              "de": "10:00 Uhr",
+              "zh": "10点"
+            },
+            {
+              "de": "11:00 Uhr",
+              "zh": "11点"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "de": "„Stattdessen Dienstag um elf“ ersetzt Montag um zehn.",
+            "zh": "改为星期二十一点来，替代原来的星期一十点。"
+          },
+          "factRole": "replacement"
+        }
+      ]
+    }
+  ]
+}

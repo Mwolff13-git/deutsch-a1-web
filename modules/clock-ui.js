@@ -1,4 +1,6 @@
 import {readClockJSON} from './clock-fetch.js?v=app-clock-v2';
+import {renderClockPractice,renderClockPracticeMenu} from './clock-practice-ui.js';
+import {renderClockPackages,getLessonOrder} from './clock-packages.js';
 import {renderFreeClock} from './free-clock-ui.js?v=app-clock-v2';
 
 import {validateContent,createListeningGate,readProgress,recordAnswer} from './clock-model.js?v=rebuffer1';
@@ -81,7 +83,7 @@ function render(move=true){
   screen?.dispose();
   const current={dispose(){}}; screen=current;
   for(const item of modeButtons){
-    if(item.dataset.mode===mode) item.setAttribute('aria-current','page');
+    if(item.dataset.mode===mode||item.dataset.mode==='practice'&&['quiz','listen-set','time-expression','dialogue'].includes(mode)) item.setAttribute('aria-current','page');
     else item.removeAttribute('aria-current');
   }
   if(mode==='free'){
@@ -90,6 +92,11 @@ function render(move=true){
     page.replaceChildren(panel);syncCatalogueStatus();
     if(move)focused(heading);
     return;
+  }
+  if(mode==='practice'||['listen-set','time-expression','dialogue'].includes(mode)){
+    const rendered=mode==='practice'?renderClockPracticeMenu({onChoose:setMode}):renderClockPractice({mode,signal:controller.signal,base,onBack:()=>setMode('practice')});
+    current.dispose=rendered.dispose;current.interrupt=rendered.interrupt;
+    page.replaceChildren(rendered.panel);if(move)focused(rendered.heading);return;
   }
   const lesson=catalogue[lessonIndex], counting=readProgress(storage).lessons[lesson.id]||{attempts:0,correct:0};
   const generic=lesson.quiz;
@@ -210,6 +217,16 @@ function render(move=true){
     }
     sync();
   }
+  if(mode==='learn'){
+    const order=getLessonOrder(catalogue),position=order.indexOf(lessonIndex);
+    const nav=group('controls');
+    const prev=button('Zurück','上一课',()=>{lessonIndex=order[position-1];render();});
+    const next=button('Weiter','下一课',()=>{lessonIndex=order[position+1];render();});
+    prev.disabled=position<=0;next.disabled=position>=order.length-1;nav.append(prev,next);
+    panel.append(nav,renderClockPackages({catalogue,lessonIndex,progress:readProgress(storage),onChoose:index=>{lessonIndex=index;render();}}));
+    page.replaceChildren(panel);if(move)focused(heading);return;
+  }
+  panel.append(button('Zurück zu Üben','返回练习',()=>setMode('practice')));
   const lessonBar=group('lesson-bar');
   lessonBar.setAttribute('role','group');
   lessonBar.setAttribute('aria-label','Lektion wechseln · 更换课程');
@@ -245,13 +262,13 @@ window.addEventListener('pagehide',()=>{
   screen?.interrupt?.();
   // Free panel's in-flight index request must not survive a page exit.
   controller.abort();
-  if(mode==='free'){screen?.dispose();screen=null;}
+  if(mode==='free'||['listen-set','time-expression','dialogue'].includes(mode)){screen?.dispose();screen=null;}
 });
 window.addEventListener('pageshow',event=>{
   if(!event.persisted)return;
   controller=new AbortController();
   cataloguePending=false;
-  if(mode==='free')render(false);
+  if(mode==='free'||['listen-set','time-expression','dialogue'].includes(mode))render(false);
   if(catalogueState!=='ready')void start();
 });
 async function start(){

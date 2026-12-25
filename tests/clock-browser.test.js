@@ -62,9 +62,9 @@ async function allChoicesLocked(p){
   assert.ok(state.length>=2);assert.ok(state.every(Boolean));
 }
 const learn=p=>p.locator('[data-mode=learn]');
-const quiz=p=>p.locator('[data-mode=quiz]');
+const quiz=p=>({tap:async()=>{await p.locator('[data-mode=practice]').tap();await p.locator('[data-practice-mode=quiz]').tap();}});
 const prior=p=>p.locator('.panel .counter').last();
-const lesson=(p,i)=>p.locator('.lesson-bar button').nth(i);
+const lesson=(p,i)=>({tap:async()=>{const b=p.locator('[data-clock-lesson-id='+allLessons[i].id+']');if(await b.count()){const group=b.locator('..');if(!(await group.evaluate(n=>n.open)))await group.locator('summary').tap();await b.tap();}else await p.locator('.lesson-bar button').nth(i).tap();}});
 const choice=(p,time)=>p.getByRole('button',{name:time,exact:true});
 async function completeAudio(p,de,rate){
   const i=await p.evaluate(()=>window.probes.media.length);
@@ -94,7 +94,7 @@ test('mobile clock pilot: all 14 bilingual lessons, both rates, sound gating, ge
   p.on('pageerror',error=>errors.push(error.message));
   try {
     await p.goto(url);
-    await p.locator('.lesson-bar').waitFor();
+    await p.locator('.clock-packages').waitFor();
     await lesson(p,half).tap();
     assert.equal(await p.locator('.learn-grid .time').innerText(),'07:30');
     assert.equal(await p.locator('.learn-grid .phrase').innerText(),'halb acht morgens');

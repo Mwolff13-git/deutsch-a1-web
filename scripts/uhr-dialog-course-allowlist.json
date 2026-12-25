@@ -1,0 +1,219 @@
+{
+  "sourceCommit": "768ed7853032fb946724301e670c55c695473e71",
+  "excluded": [
+    "a1-alltag-o04",
+    "a1-alltag-v04",
+    "a1-alltag-x02",
+    "a1-alltag-j02"
+  ],
+  "allowed": {
+    "m03-l02-listen": {
+      "source": "a1-m03-l02/m03-l02-listen",
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/d009a6a9020551ad0160e20ea2559aac72e27e45fb41ec9ccb24ea13a4d238dd.wav",
+          "sha256": "d009a6a9020551ad0160e20ea2559aac72e27e45fb41ec9ccb24ea13a4d238dd",
+          "bytes": 461324
+        },
+        "slow": {
+          "url": "medien/lernen/5683d9cc21d4b96d94010d28f14ff6909c8f90f79e66bbcf7487e28546a3a423.wav",
+          "sha256": "5683d9cc21d4b96d94010d28f14ff6909c8f90f79e66bbcf7487e28546a3a423",
+          "bytes": 794924
+        }
+      },
+      "transcriptDe": "Fängst du heute um acht an, Ben?\nNein, heute arbeite ich erst ab neun. Ich stehe um sieben auf.\nFrühstücken wir um halb acht zusammen?\nGern, dann habe ich noch Zeit."
+    },
+    "m10-l03-listen": {
+      "source": "a1-m10-l03/m10-l03-listen",
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/f1fd8f19bcc2151be1dea71293473224daaf7d217bace7c6577d37c6a64f1006.wav",
+          "sha256": "f1fd8f19bcc2151be1dea71293473224daaf7d217bace7c6577d37c6a64f1006",
+          "bytes": 560204
+        },
+        "slow": {
+          "url": "medien/lernen/4341f9e1755f1cf553ea2ca61455eb4364b56dd2a8c4496e657f73bdedc80360.wav",
+          "sha256": "4341f9e1755f1cf553ea2ca61455eb4364b56dd2a8c4496e657f73bdedc80360",
+          "bytes": 889964
+        }
+      },
+      "transcriptDe": "Ich möchte meinen Termin verschieben. Donnerstag kann ich nicht.\nFreitag um elf ist noch frei.\nAm Vormittag arbeite ich. Geht es auch um drei?\nJa. Ihr neuer Termin ist Freitag um fünfzehn Uhr."
+    },
+    "m11-l03-listen": {
+      "source": "a1-m11-l03/m11-l03-listen",
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/2a1c365e10eec5fc11091076862ca485a83774c719d5a6b12b52a05c6f1077f2.wav",
+          "sha256": "2a1c365e10eec5fc11091076862ca485a83774c719d5a6b12b52a05c6f1077f2",
+          "bytes": 382604
+        },
+        "slow": {
+          "url": "medien/lernen/1b50f8b4f0138021207c034ae4b8c75ea4322f70a194ba29f8288ce70faf7ddb.wav",
+          "sha256": "1b50f8b4f0138021207c034ae4b8c75ea4322f70a194ba29f8288ce70faf7ddb",
+          "bytes": 586604
+        }
+      },
+      "transcriptDe": "Fängt der Film um halb acht an?\nJa, um neunzehn Uhr dreißig. Treffen wir uns um sieben an der Kasse?\nSuper, dann haben wir genug Zeit."
+    },
+    "m08-l04-listen": {
+      "source": "a1-m08-l04/m08-l04-listen",
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/5b95bc5493ace87983b3b161bb67a8f9d7114dd88f35e77e78b5a129aea07d6b.wav",
+          "sha256": "5b95bc5493ace87983b3b161bb67a8f9d7114dd88f35e77e78b5a129aea07d6b",
+          "bytes": 723884
+        },
+        "slow": {
+          "url": "medien/lernen/6f394164fe228bf1c630eecca901110cbf14c8a6e37405f57e345e72aa247c4f.wav",
+          "sha256": "6f394164fe228bf1c630eecca901110cbf14c8a6e37405f57e345e72aa247c4f",
+          "bytes": 1149644
+        }
+      },
+      "transcriptDe": "Hast du am Sonntag Zeit? Wir wollen eine Bootsfahrt machen.\nGern! Wann startet das Boot?\nUm elf Uhr. Treffen wir uns um halb elf am See vor dem Café?\nJa, das passt. Soll ich etwas mitbringen?\nBring bitte etwas zu trinken mit.\nGut, bis Sonntag!"
+    },
+    "m03-l04-listen": {
+      "source": "a1-m03-l04/m03-l04-listen",
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/b6e9300df57b343c6608ce993383c07fb507eedafab731772331c667fc1a4c57.wav",
+          "sha256": "b6e9300df57b343c6608ce993383c07fb507eedafab731772331c667fc1a4c57",
+          "bytes": 532844
+        },
+        "slow": {
+          "url": "medien/lernen/1effd45a251d435f0dffafb482486739caea7a46b4100fe1245952b7df77d872.wav",
+          "sha256": "1effd45a251d435f0dffafb482486739caea7a46b4100fe1245952b7df77d872",
+          "bytes": 815084
+        }
+      },
+      "transcriptDe": "Hast du am Samstag Lust aufs Kino?\nSamstag besuche ich meine Eltern. Geht Sonntag auch?\nJa. Der Film beginnt um vier. Treffen wir uns um halb vier vor dem Kino?\nGut, bis Sonntag!"
+    },
+    "m08-l02-listen": {
+      "source": "a1-m08-l02/m08-l02-listen",
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/31b57bc0cd988a3a86bb51ea1be135125c7f7e68ba5cb579a920c0952c7d9f72.wav",
+          "sha256": "31b57bc0cd988a3a86bb51ea1be135125c7f7e68ba5cb579a920c0952c7d9f72",
+          "bytes": 829964
+        },
+        "slow": {
+          "url": "medien/lernen/3c4bc676b820b79c9a5bee5fc87b7697c0c78d2ee50887b0a435228e100860cd.wav",
+          "sha256": "3c4bc676b820b79c9a5bee5fc87b7697c0c78d2ee50887b0a435228e100860cd",
+          "bytes": 1226924
+        }
+      },
+      "transcriptDe": "Guten Abend! Willkommen im Hotel Am Tor.\nGuten Abend, ich habe ein Doppelzimmer auf den Namen Li reserviert.\nJa, für zwei Nächte. Hier ist Ihre Zimmerkarte. Ihr Zimmer ist im zweiten Stock.\nDanke. Wann gibt es Frühstück?\nVon sieben bis zehn Uhr im Erdgeschoss.\nPrima, vielen Dank!"
+    },
+    "m11-l03-lh2": {
+      "source": "a1-m11-l03/m11-l03-lh2",
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/240eb9d82f2375875398e75445d0cf9f0f89c7e57aa928820e6e4d9ceaf07566.wav",
+          "sha256": "240eb9d82f2375875398e75445d0cf9f0f89c7e57aa928820e6e4d9ceaf07566",
+          "bytes": 249164
+        },
+        "slow": {
+          "url": "medien/lernen/4eef42205fdfcae06c2f470578cdd7df4bb43e50c2424116a77c4b45307500fe.wav",
+          "sha256": "4eef42205fdfcae06c2f470578cdd7df4bb43e50c2424116a77c4b45307500fe",
+          "bytes": 436844
+        }
+      },
+      "transcriptDe": "Ich komme um sieben mit dem Bus an. Treffen wir uns um halb acht vor der Kasse?\nJa, um halb acht ist gut."
+    },
+    "m02-l02-listen": {
+      "source": "a1-m02-l02/m02-l02-listen",
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/27df4e1abaac9b676a2aa46c59136bc1e9e39c40f3624c5c5f95b33c46b20bc6.wav",
+          "sha256": "27df4e1abaac9b676a2aa46c59136bc1e9e39c40f3624c5c5f95b33c46b20bc6",
+          "bytes": 349484
+        },
+        "slow": {
+          "url": "medien/lernen/1c35bc9aefe8d153fb3a3ea8d86577f220fcabadac299d98610628b85be4fa03.wav",
+          "sha256": "1c35bc9aefe8d153fb3a3ea8d86577f220fcabadac299d98610628b85be4fa03",
+          "bytes": 606284
+        }
+      },
+      "transcriptDe": "Guten Morgen! Der Kurs beginnt heute um halb zehn. Um elf Uhr machen wir eine Pause. Die Pause dauert zehn Minuten."
+    },
+    "m02-l03-listen": {
+      "source": "a1-m02-l03/m02-l03-listen",
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/eafc567a1d3876dc6680e02d48b014cc538dbbb6205e7e4a12c0db39fb7c9b37.wav",
+          "sha256": "eafc567a1d3876dc6680e02d48b014cc538dbbb6205e7e4a12c0db39fb7c9b37",
+          "bytes": 486284
+        },
+        "slow": {
+          "url": "medien/lernen/c77cae91e11bf348814c86777326b124a35aaa9739288b1b903b99356e993c78.wav",
+          "sha256": "c77cae91e11bf348814c86777326b124a35aaa9739288b1b903b99356e993c78",
+          "bytes": 668204
+        }
+      },
+      "transcriptDe": "Guten Tag, Frau Chen. Hier ist die Praxis am Markt. Ihr Termin am Dienstag um neun Uhr fällt aus. Wir haben am selben Dienstag um elf Uhr Zeit für Sie. Bitte rufen Sie uns zurück."
+    },
+    "m09-l02-listen": {
+      "source": "a1-m09-l02/m09-l02-listen",
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/bf6d830f4d2f2813cc9ff9bec01471370f3dc632917333bccab4e2bb0ced0bb4.wav",
+          "sha256": "bf6d830f4d2f2813cc9ff9bec01471370f3dc632917333bccab4e2bb0ced0bb4",
+          "bytes": 379724
+        },
+        "slow": {
+          "url": "medien/lernen/793e0c038ea01ebb47b8d518e62801abc63660fa094ee0e2a7be454d899c01e4.wav",
+          "sha256": "793e0c038ea01ebb47b8d518e62801abc63660fa094ee0e2a7be454d899c01e4",
+          "bytes": 624044
+        }
+      },
+      "transcriptDe": "Hallo Rita, hier ist Tom. Am Freitag fängst du doch erst um zehn an. Bitte komm nicht schon um acht. Deine Pause ist um zwölf. Bis dann!"
+    },
+    "m12-l01-listen": {
+      "source": "a1-m12-l01/m12-l01-listen",
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/2317719e3f314f61c750b6c0b4f33fd4cf118186f673523db6d12159ddb0ad00.wav",
+          "sha256": "2317719e3f314f61c750b6c0b4f33fd4cf118186f673523db6d12159ddb0ad00",
+          "bytes": 458924
+        },
+        "slow": {
+          "url": "medien/lernen/2c5878d11fb4f8db24b7b8f318d98602a218773056e7463d88b92e0b82f2222a.wav",
+          "sha256": "2c5878d11fb4f8db24b7b8f318d98602a218773056e7463d88b92e0b82f2222a",
+          "bytes": 599564
+        }
+      },
+      "transcriptDe": "Liebe Gäste im Stadtbad, das große Becken schließt heute um fünf. Das kleine Becken bleibt bis sechs offen. Ihre Sachen können Sie bis halb sieben abholen."
+    },
+    "m08-l04-lh1": {
+      "source": "a1-m08-l04/m08-l04-lh1",
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/ffa4aaffecb39df17f88bc4a84b3e4922764a7d59bbe24f8cc35c0c0150aa137.wav",
+          "sha256": "ffa4aaffecb39df17f88bc4a84b3e4922764a7d59bbe24f8cc35c0c0150aa137",
+          "bytes": 309644
+        },
+        "slow": {
+          "url": "medien/lernen/700c5a777676f415acdab73158998d9038c8126eeb7739762874e1f4366bd9c1.wav",
+          "sha256": "700c5a777676f415acdab73158998d9038c8126eeb7739762874e1f4366bd9c1",
+          "bytes": 502604
+        }
+      },
+      "transcriptDe": "Für den Ausflug treffen wir uns um halb zehn am Bahnhof. Der Bus fährt erst um zehn. Komm bitte um halb zehn."
+    },
+    "m10-l03-lh2": {
+      "source": "a1-m10-l03/m10-l03-lh2",
+      "audio": {
+        "normal": {
+          "url": "medien/lernen/6356a294236a05d2c2023ef15d06548d7f07d8b9df8bbbba80c5de63ce867b9d.wav",
+          "sha256": "6356a294236a05d2c2023ef15d06548d7f07d8b9df8bbbba80c5de63ce867b9d",
+          "bytes": 332684
+        },
+        "slow": {
+          "url": "medien/lernen/3378a9d93cc2d54d590fba6273417232780e00715f7fc55331fcecfa5780cdac.wav",
+          "sha256": "3378a9d93cc2d54d590fba6273417232780e00715f7fc55331fcecfa5780cdac",
+          "bytes": 490604
+        }
+      },
+      "transcriptDe": "Hier ist das Bürgerbüro. Sie hatten einen Termin am Montag um zehn. Kommen Sie stattdessen Dienstag um elf Uhr."
+    }
+  }
+}

@@ -35,7 +35,7 @@ const retryLessons=p=>p.getByRole('button',{name:/Lektionen erneut laden/});
 const retryAudio=p=>p.getByRole('button',{name:/Aufnahmen erneut laden/});
 const readTime=p=>p.locator('.dial-readout time').innerText();
 const chooseMode=(p,mode)=>p.locator('[data-mode='+mode+']').click();
-const readyLessons=p=>p.waitForFunction(()=>!document.querySelector('[data-mode=learn]').disabled&&!document.querySelector('[data-mode=quiz]').disabled);
+const readyLessons=p=>p.waitForFunction(()=>!document.querySelector('[data-mode=learn]').disabled&&!document.querySelector('[data-mode=practice]').disabled);
 const setTime=async(p,h,m)=>{
  const selects=p.locator('.free-clock-field select');
  await selects.nth(0).selectOption(String(h));await selects.nth(1).selectOption(String(m));
@@ -81,13 +81,13 @@ try{
     await p.evaluate(()=>{window.sameFreePanel=document.querySelector('.free-clock');});
     permit.resolve();await retryLessons(p).waitFor();
     assert.equal(await p.locator('[data-mode=learn]').isDisabled(),true);
-    assert.equal(await p.locator('[data-mode=quiz]').isDisabled(),true);
+    assert.equal(await p.locator('[data-mode=practice]').isDisabled(),true);
     assert.equal(await readTime(p),'07:59');
     await retryLessons(p).click();await readyLessons(p);
     assert.equal(requests,2);assert.equal(await readTime(p),'07:59');
     assert.equal(await p.evaluate(()=>window.sameFreePanel===document.querySelector('.free-clock')),true);
     assert.equal(await p.locator('[data-clock-catalogue-status]').count(),0);
-    await chooseMode(p,'learn');assert.equal(await p.locator('.lesson-bar button').count(),14);
+    await chooseMode(p,'learn');assert.equal(await p.locator('.clock-packages button').count(),14);
     await chooseMode(p,'free');assert.equal(await readTime(p),'07:59');
     console.log('PASS '+width+'px lesson request failure recoverable while free clock remains alive, retains time, then opens all 14 lessons.');
    }finally{permit.resolve();}

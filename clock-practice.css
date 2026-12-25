@@ -1,0 +1,19 @@
+.clock-practice-card{display:block;width:100%;text-align:left;margin:.7rem 0;padding:1rem}
+.clock-practice-card small{display:block;margin-top:.5rem;font-weight:normal}
+.clock-packages{display:grid;gap:.65rem;margin-block:1rem}
+.clock-packages details,.clock-dialogue-question{border:1px solid var(--line,#505864);border-radius:.75rem;padding:.65rem;min-width:0}
+.clock-packages summary{cursor:pointer;padding:.4rem;line-height:1.5}
+.clock-packages button{display:block;width:100%;text-align:left;margin:.45rem 0;white-space:normal}
+.clock-packages button[aria-current=true]{border-color:var(--accent,#adff68)}
+.clock-practice .clock-option-list{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;margin:.75rem 0}
+.clock-practice .clock-option-list button{text-align:left;white-space:normal;overflow-wrap:anywhere;min-height:44px}
+.clock-practice [aria-pressed=true]{border-color:var(--accent,#adff68);outline:2px solid var(--accent,#adff68);outline-offset:2px}
+.clock-practice .free-clock-field{display:block;margin:.75rem 0}
+.clock-practice select{display:block;max-width:100%;width:100%;min-height:44px}
+.clock-practice .free-clock-fields .free-clock-field{margin:0}
+.clock-practice .clock-dialogue-question{margin:1rem 0}
+.clock-practice .clock-dialogue-question h4{margin:.2rem 0}
+.clock-practice .clock-transcript{white-space:pre-wrap;overflow-wrap:anywhere}
+.clock-answer-device{margin:.75rem auto;width:100%;max-width:36rem}
+.clock-answer-device .time{text-align:center}
+.clock-practice .feedback section{border-bottom:1px solid #505864;margin-bottom:.7rem;padding-bottom:.7rem}
