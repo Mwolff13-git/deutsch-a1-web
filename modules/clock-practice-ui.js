@@ -1,9 +1,9 @@
-import {createListeningGate} from './clock-model.js?v=qa-clock-r1-20261226';
-import {readClockJSON} from './clock-fetch.js?v=qa-media-20261226';
-import {adjustTime} from './free-clock-model.js?v=app-clock-v2';
-import {makeClockDial} from './free-clock-dial.js?v=qa-clock-r1-20261226';
-import {loadClockAudio,voiceClip} from './free-clock-audio.js?v=qa-media-20261226';
-import {timeText,timeMatches,shuffled,makeTimePool,selectTimeRound,validateDialogueCatalogue,createPracticeRound} from './clock-practice-model.js?v=qa-clock-r1-20261226';
+import {createListeningGate} from './clock-model.js?v=qa-clock-r3-20261226';
+import {readClockJSON} from './clock-fetch.js?v=qa-clock-r3-20261226';
+import {adjustTime} from './free-clock-model.js?v=qa-clock-r3-20261226';
+import {makeClockDial} from './free-clock-dial.js?v=qa-clock-r3-20261226';
+import {loadClockAudio,voiceClip} from './free-clock-audio.js?v=qa-clock-r3-20261226';
+import {timeText,timeMatches,shuffled,makeTimePool,selectTimeRound,validateDialogueCatalogue,createPracticeRound} from './clock-practice-model.js?v=qa-clock-r3-20261226';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const dual=(tag,de,zh,cls)=>{const n=el(tag,de,cls),s=el('span',zh);s.lang='zh-Hans';n.append(' · ',s);return n;};
 const say=(n,de,zh)=>{const s=el('span',zh);s.lang='zh-Hans';n.replaceChildren(de+' · ',s);};
@@ -228,7 +228,16 @@ export function renderClockPractice({mode,allowed=()=>true,signal,base=new URL('
   },'primary');
   if(mode==='time-expression')body.append(controls);
   body.append(status,check,feedback,button('Runde abbrechen','结束本轮',()=>{if(active())showSetup(['Runde beendet; keine Ergebnisse gespeichert.','已结束本轮，未保存成绩。']);}));
-  onInterrupt=()=>{stop();stopButton.disabled=true;sync();if(!submitted&&gateRequired)say(status,'Audio unterbrochen; bitte erneut vollständig anhören.','录音中断，请重新完整听一遍。');};
+  onInterrupt=()=>{
+   const hadAudio=!!audio,interrupted=hadAudio&&!audio.ended;
+   // The visibility change still revokes every gated listening session.
+   // Do not call completed or never-started recordings interrupted.
+   stop();stopButton.disabled=true;sync();
+   if(!submitted&&gateRequired&&hadAudio){
+    if(interrupted)say(status,'Audio unterbrochen; bitte erneut vollständig anhören.','录音中断，请重新完整听一遍。');
+    else say(status,'Bitte die Aufnahme erneut vollständig anhören.','请重新完整听一遍录音。');
+   }else if(interrupted)say(status,'Wiedergabe unterbrochen. Bitte erneut starten.','播放已中断，请重新播放。');
+  };
   sync();focus(questionHeading);
  }
  showSetup();

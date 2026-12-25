@@ -1,6 +1,6 @@
-import {adjustTime,describeTime,clockExpressions} from './free-clock-model.js?v=app-clock-v2';
-import {makeClockDial} from './free-clock-dial.js?v=qa-clock-r2-20261226';
-import {loadClockAudio,voiceClip} from './free-clock-audio.js?v=qa-media-20261226';
+import {adjustTime,describeTime,clockExpressions} from './free-clock-model.js?v=qa-clock-r3-20261226';
+import {makeClockDial} from './free-clock-dial.js?v=qa-clock-r3-20261226';
+import {loadClockAudio,voiceClip} from './free-clock-audio.js?v=qa-clock-r3-20261226';
 function element(tag,text,cls){
  const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;
 }
@@ -126,5 +126,5 @@ export function renderFreeClock(state,{allowed=()=>true,signal}={}){
   }finally{pending=false;}
  }
  void requestAudio();
- return {panel,heading,dispose:()=>{disposed=true;cancelLoad();signal?.removeEventListener('abort',cancelLoad);stop();},interrupt:()=>stop()};
+ return {panel,heading,dispose:()=>{disposed=true;cancelLoad();signal?.removeEventListener('abort',cancelLoad);stop();},interrupt:()=>{if(player&&!player.ended){stop();say(status,'Wiedergabe unterbrochen. Bitte erneut starten.','播放已中断，请重新播放。');}}};
 }

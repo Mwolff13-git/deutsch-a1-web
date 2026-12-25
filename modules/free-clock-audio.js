@@ -1,5 +1,5 @@
-import {readClockJSON} from './clock-fetch.js?v=qa-media-20261226';
-import {clockExpressions} from './free-clock-model.js?v=app-clock-v2';
+import {readClockJSON} from './clock-fetch.js?v=qa-clock-r3-20261226';
+import {clockExpressions} from './free-clock-model.js?v=qa-clock-r3-20261226';
 const catalogueURL=new URL('../medien/freie-uhr/index.json?v=rc10-v1',import.meta.url);
 const mediaRoot=new URL('../medien/freie-uhr/',import.meta.url);
 let catalogue;

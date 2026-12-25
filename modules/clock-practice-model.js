@@ -1,4 +1,4 @@
-import {clockExpressions} from './free-clock-model.js?v=app-clock-v2';
+import {clockExpressions} from './free-clock-model.js?v=qa-clock-r3-20261226';
 export const timeText=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
 export const shuffled=(values,rng=Math.random)=>{
  const a=[...values];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;
