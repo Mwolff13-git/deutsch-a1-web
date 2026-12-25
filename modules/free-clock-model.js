@@ -56,11 +56,14 @@ export function clockExpressions(hour,minute){
  return [...new Map(entries.map(([text,register])=>[text,{text,register}])).values()];
 }
 
-export function setClockAngle(hour,minute,hand,degrees){
+export function setClockAngle(hour,minute,hand,degrees,{tap=false}={}){
  assertTime(hour,minute);
  if(!Number.isFinite(degrees)||!['hour','minute'].includes(hand))throw RangeError('invalid clock angle');
  const normalized=((degrees%360)+360)%360;
  if(hand==='minute')return {hour,minute:Math.round(normalized/6)%60};
  // The dial is 12-hour: retain the selected AM/PM half and existing minutes.
- return {hour:(hour>=12?12:0)+Math.round(normalized/30+12)%12,minute};
+ // A drag points at the rendered hour hand, including its minute offset.
+ // A deliberate numeral tap still selects that numeral while retaining minutes.
+ const index=Math.round(normalized/30-(tap?0:minute/60));
+ return {hour:(hour>=12?12:0)+(index+12)%12,minute};
 }

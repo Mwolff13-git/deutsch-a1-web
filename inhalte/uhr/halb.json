@@ -1,11 +1,11 @@
 {
   "id": "halb-acht",
   "time": "07:30",
-  "de": "halb acht",
+  "de": "halb acht morgens",
   "zh": "七点半（早上）",
   "rule": {
-    "de": "Bei „halb“ nennst du die nächste volle Stunde. 07:30 heißt deshalb „halb acht“.",
-    "zh": "德语的 halb 后面说的是下一个整点。07:30 是 halb acht，也就是七点半。"
+    "de": "Bei „halb“ nennst du die nächste volle Stunde. „Halb acht morgens“ heißt 07:30. Ohne Tageszeit kann „halb acht“ auch 19:30 bedeuten.",
+    "zh": "德语的 halb 后面说的是下一个整点。halb acht morgens 表示早上七点半（07:30）。不说明时段时，halb acht 也可能指晚上七点半（19:30）。"
   },
   "audio": {
     "normal": "uhr-0730-normal",

@@ -1,6 +1,6 @@
-import {adjustTime,describeTime,clockExpressions} from './free-clock-model.js';
-import {makeClockDial} from './free-clock-dial.js';
-import {loadClockAudio,voiceClip} from './free-clock-audio.js';
+import {adjustTime,describeTime,clockExpressions} from './free-clock-model.js?v=app-clock-v2';
+import {makeClockDial} from './free-clock-dial.js?v=app-clock-v2';
+import {loadClockAudio,voiceClip} from './free-clock-audio.js?v=app-clock-v2';
 function element(tag,text,cls){
  const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;
 }
@@ -22,7 +22,7 @@ function stepButton(text,meaning,fn){
 }
 const types={official:['24-Stunden-Form','24 小时制'],conversation:['Im Gespräch','日常说法'],contextual:['Mit Tageszeit','带时段'],regional:['Regional','地区说法'],dayEnd:['24:00 als Ende des Vortags','前一天结束时的 24:00']};
 const periods={nachts:'夜间',morgens:'早上',vormittags:'上午',mittags:'中午',nachmittags:'下午',abends:'晚上'};
-export function renderFreeClock(state){
+export function renderFreeClock(state,{allowed=()=>true,signal}={}){
  const panel=element('section',undefined,'panel free-clock');
  const heading=dual('h2','Uhr frei einstellen','自由设置时间');
  const help=dual('p','Tippe auf das Zifferblatt oder ziehe einen Zeiger.','点按钟面，或拖动指针。','hint');
@@ -37,10 +37,16 @@ export function renderFreeClock(state){
  const slowLabel=element('label',undefined,'free-slow');
  const slow=element('input');slow.type='checkbox';slowLabel.append(slow,dual('span','Langsam','慢速'));
  const audioTools=element('div',undefined,'free-audio-tools');audioTools.append(slowLabel,stopButton);
- let activeHand='minute',audioIndex=null,sourceFailed=false,disposed=false,player=null;
+ let activeHand='minute',audioIndex=null,sourceFailed=false,disposed=false,player=null,pending=false;
+ const loadAbort=new AbortController();
+ const cancelLoad=()=>loadAbort.abort();
+ if(signal?.aborted)cancelLoad(); else signal?.addEventListener('abort',cancelLoad,{once:true});
+ const retry=dual('button','Aufnahmen erneut laden','重新加载录音');retry.type='button';retry.hidden=true;
+ retry.addEventListener('click',()=>requestAudio());
  const handMap={hour:dual('button','Stundenzeiger','时针'),minute:dual('button','Minutenzeiger','分针')};
  for(const [id,b] of Object.entries(handMap)){b.type='button';b.addEventListener('click',()=>chooseHand(id));mode.append(b);}
  function chooseHand(hand){
+  if(!allowed()||disposed)return;
   activeHand=hand;
   for(const [k,b] of Object.entries(handMap))b.setAttribute('aria-pressed',String(k===hand));
   clock.render();
@@ -53,6 +59,7 @@ export function renderFreeClock(state){
  }
  stopButton.addEventListener('click',()=>stop(true));
  function play(src){
+  if(!allowed()||disposed)return;
   stop();const current=element('audio');player=current;
   current.setAttribute('playsinline','');current.preload='auto';current.hidden=true;panel.append(current);
   current.src=src;current.playbackRate=slow.checked ? .85 : 1;current.preservesPitch=true;
@@ -82,6 +89,7 @@ export function renderFreeClock(state){
   }
  }
  function update(h,m){
+  if(!allowed()||disposed)return;
   stop();
   const info=describeTime(h,m);
   state.hour=h;state.minute=m;
@@ -101,10 +109,22 @@ export function renderFreeClock(state){
  controls.append(stepButton('−1 h','Eine Stunde zurück · 减一小时',()=>step(-60)),stepButton('+1 h','Eine Stunde vor · 加一小时',()=>step(60)),
   stepButton('−1 min','Eine Minute zurück · 减一分钟',()=>step(-1)),stepButton('+1 min','Eine Minute vor · 加一分钟',()=>step(1)));
  const dial=element('div',undefined,'free-clock-dial');dial.append(clock.svg);
- panel.append(heading,help,readout,dial,mode,fields,controls,dual('h3','So kannst du es sagen','时间的不同说法'),audioTools,options,status);
+ panel.append(heading,help,readout,dial,mode,fields,controls,dual('h3','So kannst du es sagen','时间的不同说法'),audioTools,options,status,retry);
  chooseHand('minute');update(state.hour,state.minute);
- loadClockAudio().then(index=>{if(disposed)return;audioIndex=index;update(state.hour,state.minute);}).catch(()=>{
-  if(disposed)return;sourceFailed=true;say(status,'Die Aufnahmen sind gerade nicht verfügbar. Die Sprechweisen bleiben lesbar.','录音暂时无法加载，仍可查看各种说法。');
- });
- return {panel,heading,dispose:()=>{disposed=true;stop();},interrupt:()=>stop()};
+ async function requestAudio(){
+  if(disposed||!allowed()||pending||audioIndex)return;
+  pending=true;sourceFailed=false;retry.hidden=true;
+  say(status,'Aufnahmen werden geladen …','正在加载录音……');
+  try{
+   const index=await loadClockAudio(loadAbort.signal);
+   if(disposed||!allowed())return;
+   audioIndex=index;update(state.hour,state.minute);
+  }catch{
+   if(disposed||!allowed())return;
+   sourceFailed=true;say(status,'Die Aufnahmen sind gerade nicht verfügbar. Die Sprechweisen bleiben lesbar.','录音暂时无法加载，仍可查看各种说法。');
+   retry.hidden=false;
+  }finally{pending=false;}
+ }
+ void requestAudio();
+ return {panel,heading,dispose:()=>{disposed=true;cancelLoad();signal?.removeEventListener('abort',cancelLoad);stop();},interrupt:()=>stop()};
 }

@@ -43,8 +43,22 @@ test('matches the original app registers and the selected example',()=>{
  assert.ok(!clockExpressions(0,1).some(x=>x.register==='dayEnd'));
 });
 test('turning or tapping the dial preserves the other hand and keeps the day half',()=>{
- assert.deepEqual(setClockAngle(20,48,'hour',270),{hour:21,minute:48});
- assert.deepEqual(setClockAngle(20,48,'hour',0),{hour:12,minute:48});
+ assert.deepEqual(setClockAngle(20,48,'hour',270,{tap:true}),{hour:21,minute:48});
+ assert.deepEqual(setClockAngle(20,48,'hour',0,{tap:true}),{hour:12,minute:48});
  assert.deepEqual(setClockAngle(8,5,'minute',48),{hour:8,minute:8});
  assert.deepEqual(setClockAngle(8,5,'minute',-6),{hour:8,minute:59});
+});
+
+test('all rendered hand angles preserve their exact times; every numeral tap selects the intended hour',()=>{
+ let exact=0,taps=0;
+ for(let h=0;h<24;h++)for(let m=0;m<60;m++){
+  assert.deepEqual(setClockAngle(h,m,'hour',(h%12+m/60)*30),{hour:h,minute:m});
+  assert.deepEqual(setClockAngle(h,m,'minute',m*6),{hour:h,minute:m});
+  exact++;
+  for(let n=0;n<12;n++){assert.deepEqual(setClockAngle(h,m,'hour',n*30,{tap:true}),{hour:(h>=12?12:0)+n,minute:m});taps++;}
+ }
+ assert.equal(exact,1440);assert.equal(taps,17280);
+ assert.deepEqual(setClockAngle(7,59,'hour',239.5),{hour:7,minute:59});
+ assert.deepEqual(setClockAngle(11,45,'hour',352.5),{hour:11,minute:45});
+ assert.deepEqual(setClockAngle(23,59,'hour',359.5),{hour:23,minute:59});
 });

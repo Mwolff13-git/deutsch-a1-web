@@ -1,11 +1,11 @@
 {
   "id": "viertel-vor-acht",
   "time": "07:45",
-  "de": "Viertel vor acht",
+  "de": "Viertel vor acht morgens",
   "zh": "差一刻八点（早上）",
   "rule": {
-    "de": "Ein Viertel sind 15 Minuten. „Viertel vor acht“ heißt 15 Minuten vor 08:00.",
-    "zh": "一刻钟是十五分钟。Viertel vor acht 的意思是距离八点还有十五分钟，也就是七点四十五分。"
+    "de": "Ein Viertel sind 15 Minuten. „Viertel vor acht morgens“ heißt 15 Minuten vor 08:00, also 07:45. Ohne Tageszeit kann es auch 19:45 bedeuten.",
+    "zh": "一刻钟是十五分钟。Viertel vor acht morgens 表示早上八点前十五分钟，也就是07:45。不说明时段时，Viertel vor acht 也可能指晚上七点四十五分（19:45）。"
   },
   "audio": {
     "normal": "uhr-0745-normal",

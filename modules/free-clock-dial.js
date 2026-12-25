@@ -1,4 +1,4 @@
-import {setClockAngle} from './free-clock-model.js';
+import {setClockAngle} from './free-clock-model.js?v=app-clock-v2';
 
 const ns='http://www.w3.org/2000/svg';
 const point=(radius,degrees)=>{
@@ -42,27 +42,43 @@ export function makeClockDial({readTime,readHand,chooseHand,change}){
   }
   svg.dataset.activeHand=readHand();
  }
- let pointer=null,start=null;
- function onPosition(e){
+ let pointer=null,start=null,tapMode=false;
+ function onPosition(e,tap=false){
   const rect=svg.getBoundingClientRect();
   const dx=e.clientX-(rect.left+rect.width/2),dy=e.clientY-(rect.top+rect.height/2);
   if(Math.hypot(dx,dy)<rect.width*.075)return;
   const deg=Math.atan2(dx,-dy)*180/Math.PI;
-  const state=readTime(),next=setClockAngle(state.hour,state.minute,readHand(),deg);
+  const state=readTime(),next=setClockAngle(state.hour,state.minute,readHand(),deg,{tap});
   if(next.hour!==state.hour||next.minute!==state.minute)change(next.hour,next.minute);
  }
  svg.addEventListener('pointerdown',e=>{
   if(pointer!==null||e.button!==0)return;
   pointer=e.pointerId;
-  const hit=e.target.closest('[data-hand]')?.dataset.hand;
-  if(hit)chooseHand(hit);
+  let hit=e.target.closest('[data-hand]')?.dataset.hand;
+  if(hit){
+   // The thicker hit regions overlap near hour/minute coincidences. Pick
+   // the nearest painted segment, not SVG DOM paint order; equal segments
+   // honor the explicitly chosen hand.
+   const rect=svg.getBoundingClientRect();
+   const x=(e.clientX-rect.left)/rect.width*100-50,y=(e.clientY-rect.top)/rect.height*100-50;
+   const state=readTime();
+   const distance=(radius,degrees)=>{
+    const end=point(radius,degrees),dx=end.x-50,dy=end.y-50;
+    const t=Math.max(0,Math.min(1,(x*dx+y*dy)/(dx*dx+dy*dy)));
+    return Math.hypot(x-dx*t,y-dy*t);
+   };
+   const h=distance(21,(state.hour%12+state.minute/60)*30),m=distance(40,state.minute*6);
+   hit=Math.abs(h-m)<.25?readHand():h<m?'hour':'minute';
+   chooseHand(hit);
+  }
+  tapMode=!hit;
   start=hit?{x:e.clientX,y:e.clientY}:null;
   svg.setPointerCapture?.(pointer);
-  if(!hit)onPosition(e);
+  if(!hit)onPosition(e,true);
  });
  svg.addEventListener('pointermove',e=>{
   if(e.pointerId!==pointer||start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)<3)return;
-  start=null;onPosition(e);
+  start=null;onPosition(e,tapMode);
  });
  for(const event of ['pointerup','pointercancel','lostpointercapture'])
   svg.addEventListener(event,e=>{if(e.pointerId===pointer){pointer=null;start=null}});

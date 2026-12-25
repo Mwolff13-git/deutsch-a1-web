@@ -1,4 +1,5 @@
-import {renderFreeClock} from './free-clock-ui.js?v=app-clock-v1';
+import {readClockJSON} from './clock-fetch.js?v=app-clock-v2';
+import {renderFreeClock} from './free-clock-ui.js?v=app-clock-v2';
 
 import {validateContent,createListeningGate,readProgress,recordAnswer} from './clock-model.js?v=rebuffer1';
 
@@ -10,6 +11,8 @@ const mediaOK = /^medien\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:ogg|wav|mp3|m
 
 let catalogue = [], media, mode = 'learn', lessonIndex = 0, screen = null;
 const freeTime={hour:9,minute:0};
+let controller=new AbortController();
+let catalogueState='loading',cataloguePending=false;
 let storage;
 try { storage = window.localStorage; } catch { storage = null; }
 
@@ -31,12 +34,10 @@ function writeDual(e,de,zh) {
   e.replaceChildren(de+' · ',element('span',{text:zh,lang:'zh-Hans'}));
 }
 function focused(h) {h.tabIndex=-1; h.focus();}
-async function json(path) {
+async function json(path,signal) {
   const url = new URL(path,base);
   if (url.origin!==base.origin || !url.pathname.startsWith(base.pathname)) throw Error('unexpected path');
-  const response = await fetch(url,{credentials:'same-origin',redirect:'error'});
-  if (!response.ok) throw Error('could not load content');
-  return response.json();
+  return readClockJSON(url,{signal});
 }
 function safeAudio(asset) {
   if (typeof asset?.path!=='string' || !mediaOK.test(asset.path)) throw Error('invalid audio path');
@@ -67,7 +68,7 @@ function analog(time) {
   return svg;
 }
 function setMode(next) {
-  if ((next!=='free'&&!catalogue.length) || next===mode) return;
+  if (controller.signal.aborted || (next!=='free'&&!catalogue.length) || next===mode) return;
   mode=next; render();
 }
 function permute(options) {
@@ -76,6 +77,7 @@ function permute(options) {
   return a;
 }
 function render(move=true){
+  if(controller.signal.aborted)return;
   screen?.dispose();
   const current={dispose(){}}; screen=current;
   for(const item of modeButtons){
@@ -83,9 +85,9 @@ function render(move=true){
     else item.removeAttribute('aria-current');
   }
   if(mode==='free'){
-    const {panel,heading,dispose,interrupt}=renderFreeClock(freeTime);
+    const {panel,heading,dispose,interrupt}=renderFreeClock(freeTime,{signal:controller.signal});
     current.dispose=dispose;current.interrupt=interrupt;
-    page.replaceChildren(panel);
+    page.replaceChildren(panel);syncCatalogueStatus();
     if(move)focused(heading);
     return;
   }
@@ -223,26 +225,64 @@ function render(move=true){
 
 for(const item of modeButtons) {item.disabled=item.dataset.mode!=='free';item.addEventListener('click',()=>setMode(item.dataset.mode));}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)screen?.interrupt?.();});
-window.addEventListener('pagehide',()=>screen?.interrupt?.());
+// Catalogue status is independent of the free-clock recording index. A
+// lesson retry never rebuilds the current free clock or resets its time.
+const catalogueStatus=element('section',{className:'panel clock-catalogue-status'});
+catalogueStatus.dataset.clockCatalogueStatus='';
+const catalogueMessage=element('p',{className:'hint'});catalogueMessage.setAttribute('role','status');
+const catalogueRetry=button('Lektionen erneut laden','重新加载课程',()=>void start());
+catalogueStatus.append(catalogueMessage,catalogueRetry);
+function syncCatalogueStatus(){
+ if(controller.signal.aborted)return;
+ if(catalogueState==='ready'){catalogueStatus.remove();return;}
+ if(catalogueState==='loading')writeDual(catalogueMessage,'Lektionen werden geladen …','正在加载课程……');
+ else writeDual(catalogueMessage,'Die Lektionen konnten nicht geladen werden. Die frei einstellbare Uhr bleibt verfügbar.','课程暂时无法加载，仍可使用自由设置时间的时钟。');
+ catalogueRetry.hidden=catalogueState!=='failed';catalogueRetry.disabled=cataloguePending;
+ if(mode==='free'){if(catalogueStatus.parentNode!==page)page.append(catalogueStatus);}
+ else if(catalogueStatus.parentNode!==page)page.replaceChildren(catalogueStatus);
+}
+window.addEventListener('pagehide',()=>{
+  screen?.interrupt?.();
+  // Free panel's in-flight index request must not survive a page exit.
+  controller.abort();
+  if(mode==='free'){screen?.dispose();screen=null;}
+});
+window.addEventListener('pageshow',event=>{
+  if(!event.persisted)return;
+  controller=new AbortController();
+  cataloguePending=false;
+  if(mode==='free')render(false);
+  if(catalogueState!=='ready')void start();
+});
 async function start(){
+  if(controller.signal.aborted||cataloguePending||catalogueState==='ready')return;
+  cataloguePending=true;catalogueState='loading';syncCatalogueStatus();
+  const parent=controller;
+  const batch=new AbortController(),cancelBatch=()=>batch.abort();
+  parent.signal.addEventListener('abort',cancelBatch,{once:true});
   try{
-    const [registration,library]=await Promise.all([json('inhalte/module.json'),json('medien/manifest.json')]);
+    const [registration,library]=await Promise.all([json('inhalte/module.json',batch.signal),json('medien/manifest.json',batch.signal)]);
     if(registration?.version!==1||!Array.isArray(registration.modules))throw Error('invalid module directory');
     const clocks=registration.modules.filter(x=>x?.id==='uhr');
     if(clocks.length!==1||!Array.isArray(clocks[0].lessons)||!clocks[0].lessons.length||clocks[0].lessons.length>100||
       new Set(clocks[0].lessons).size!==clocks[0].lessons.length||
       !clocks[0].lessons.every(p=>typeof p==='string'&&pathOK.test(p)&&p.startsWith('uhr/')))throw Error('invalid clock lessons');
-    const lessons=await Promise.all(clocks[0].lessons.map(p=>json('inhalte/'+p)));
+    const lessons=await Promise.all(clocks[0].lessons.map(p=>json('inhalte/'+p,batch.signal)));
     const errors=validateContent({version:1,lessons},library);
     if(!Array.isArray(errors)||errors.length)throw Error('invalid clock content');
     for(const x of lessons){safeAudio(library.assets[x.audio.normal]);if(x.audio.slow)safeAudio(library.assets[x.audio.slow]);}
-    catalogue=lessons; media=library;
+    if(parent.signal.aborted||controller!==parent)return;
+    catalogue=lessons; media=library;catalogueState='ready';
     for(const item of modeButtons)item.disabled=false;
-    if(mode!=='free')render(false);
+    if(mode!=='free')render(false);else syncCatalogueStatus();
   }catch{
-    if(mode==='free')return;
-    const msg=dual('p','Die Uhr konnte nicht geladen werden. Lade die Seite bitte neu.','无法载入时间练习，请刷新页面。');
-    msg.setAttribute('role','alert');page.replaceChildren(msg);
+    if(!parent.signal.aborted&&controller===parent)catalogueState='failed';
+  }finally{
+    cancelBatch();parent.signal.removeEventListener('abort',cancelBatch);
+    if(controller===parent){
+      cataloguePending=false;
+      syncCatalogueStatus();
+    }
   }
 }
-start();
+void start();
