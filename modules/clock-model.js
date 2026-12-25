@@ -181,28 +181,38 @@ export function createListeningGate(audio, {
   });
 }
 
-const count = x => Number.isInteger(x) && x >= 0 && x <= MAX_COUNT;
+const count = x => Number.isSafeInteger(x) && x >= 0 && x <= MAX_COUNT;
+// Keep the existing fourteen persistent identities. An unknown/future/raw
+// malformed record is not an empty learning history and must never be saved over.
+const lessonIds = new Set(["uhr-volle-stunden","uhr-stunden-minuten","uhr-sieben-neunzehn","uhr-vor-nach","halb-acht","viertel-vor-acht","uhr-rund-um-halb","uhr-tageszeiten","uhr-zeit-im-satz","uhr-ungefaehr","uhr-zeitraeume","uhr-regional","uhr-unterwegs","uhr-wiederholung"]);
+const emptyProgress = () => ({version:VERSION,lessons:Object.create(null)});
+const exactKeys=(x,keys)=>record(x)&&Object.keys(x).sort().join(',')===keys;
 export function readProgress(storage) {
-  const clean = {version: VERSION, lessons: Object.create(null)};
   try {
-    const value = JSON.parse(storage?.getItem(PROGRESS_KEY));
-    if (value?.version !== VERSION || !record(value.lessons)) return clean;
-    for (const [id, x] of Object.entries(value.lessons)) if (validId(id) && count(x?.attempts) &&
-        count(x?.correct) && x.correct <= x.attempts) clean.lessons[id] = {attempts:x.attempts, correct:x.correct};
-  } catch {}
-  return clean;
+    const raw=storage.getItem(PROGRESS_KEY);
+    if(raw===null)return emptyProgress();
+    const value=JSON.parse(raw);
+    if(!exactKeys(value,'lessons,version')||value.version!==VERSION||!record(value.lessons))return null;
+    const clean=emptyProgress();
+    for(const [id,x] of Object.entries(value.lessons)){
+      if(!lessonIds.has(id)||!exactKeys(x,'attempts,correct')||!count(x.attempts)||!count(x.correct)||x.correct>x.attempts)return null;
+      clean.lessons[id]={attempts:x.attempts,correct:x.correct};
+    }
+    return clean;
+  }catch{return null;}
 }
 
-export function recordAnswer(storage, id, correct) {
-  const out = readProgress(storage);
-  if (!validId(id) || typeof correct !== 'boolean') return {progress:out, saved:false};
-  const prev = out.lessons[id] ?? {attempts: 0, correct: 0};
-  out.lessons[id] = prev.attempts === MAX_COUNT ? prev :
-    {attempts:prev.attempts + 1, correct:prev.correct + Number(correct)};
-  try {
-    if (!storage?.setItem) return {progress:out, saved:false};
-    storage.setItem(PROGRESS_KEY, JSON.stringify(out));
-    return {progress:out, saved:true};
-  } catch { return {progress:out, saved:false}; }
+// The browser caller must execute this synchronous read-modify-write inside
+// its single cross-tab coordinator. One authoritative read; no salvage path.
+export function recordAnswer(storage,id,correct) {
+  const current=readProgress(storage);
+  if(!current||!lessonIds.has(id)||typeof correct!=='boolean')return {progress:current,saved:false};
+  const prev=current.lessons[id]??{attempts:0,correct:0};
+  if(prev.attempts===MAX_COUNT)return {progress:current,saved:false};
+  const out={version:VERSION,lessons:Object.assign(Object.create(null),current.lessons)};
+  out.lessons[id]={attempts:prev.attempts+1,correct:prev.correct+Number(correct)};
+  try{
+    storage.setItem(PROGRESS_KEY,JSON.stringify(out));
+    return {progress:out,saved:true};
+  }catch{return {progress:current,saved:false};}
 }
-

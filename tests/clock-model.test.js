@@ -136,13 +136,15 @@ test('later seeking revokes unlocked answer',()=>{
 });
 test('progress is isolated, counted once per call, and resilient to unavailable storage',()=>{
   const data=new Map([['another.project','intact']]);
-  const storage={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
+  const storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
   assert.equal(recordAnswer(storage,'halb-acht',true).saved,true);
   assert.equal(recordAnswer(storage,'halb-acht',false).saved,true);
   assert.deepEqual(readProgress(storage).lessons['halb-acht'],{attempts:2,correct:1});
   assert.equal(data.get('another.project'),'intact');
   data.set(PROGRESS_KEY,'invalid JSON');
-  assert.equal(Object.keys(readProgress(storage).lessons).length,0);
+  assert.equal(readProgress(storage),null);
+  assert.equal(recordAnswer(storage,'halb-acht',true).saved,false);
+  assert.equal(data.get(PROGRESS_KEY),'invalid JSON');
   assert.equal(recordAnswer({getItem(){throw Error('blocked')},setItem(){throw Error('blocked')}},'halb-acht',true).saved,false);
   assert.equal(recordAnswer(storage,'constructor',true).saved,false);
 });

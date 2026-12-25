@@ -1,9 +1,9 @@
-import {createListeningGate} from './clock-model.js?v=rebuffer1';
+import {createListeningGate} from './clock-model.js?v=qa-clock-r1-20261226';
 import {readClockJSON} from './clock-fetch.js?v=qa-media-20261226';
 import {adjustTime} from './free-clock-model.js?v=app-clock-v2';
-import {makeClockDial} from './free-clock-dial.js?v=app-clock-v2';
+import {makeClockDial} from './free-clock-dial.js?v=qa-clock-r1-20261226';
 import {loadClockAudio,voiceClip} from './free-clock-audio.js?v=qa-media-20261226';
-import {timeText,timeMatches,shuffled,makeTimePool,selectTimeRound,validateDialogueCatalogue,createPracticeRound} from './clock-practice-model.js?v=dialog-practice-20261225';
+import {timeText,timeMatches,shuffled,makeTimePool,selectTimeRound,validateDialogueCatalogue,createPracticeRound} from './clock-practice-model.js?v=qa-clock-r1-20261226';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const dual=(tag,de,zh,cls)=>{const n=el(tag,de,cls),s=el('span',zh);s.lang='zh-Hans';n.append(' · ',s);return n;};
 const say=(n,de,zh)=>{const s=el('span',zh);s.lang='zh-Hans';n.replaceChildren(de+' · ',s);};
@@ -141,8 +141,9 @@ export function renderClockPractice({mode,allowed=()=>true,signal,base=new URL('
    say(status,'Aufgaben werden geladen …','正在加载练习……');
    try{
     if(mode==='dialogue'){
-     dialogues??=validateDialogueCatalogue(await readClockJSON(new URL('inhalte/uhr-dialog-quiz.json',base),{signal:request.signal}));
+     dialogues??=validateDialogueCatalogue(await readClockJSON(new URL('inhalte/uhr-dialog-quiz.json',base),{signal:request.signal,cache:'no-store'}));
      items=shuffled(dialogues.filter(x=>x.level===level)).slice(0,3);
+     if(items.length!==3)throw Error('incomplete dialogue round');
     }else{
      index??=await loadClockAudio(request.signal);items=selectTimeRound(makeTimePool(index,level,mode),countValue);
      if(items.length!==countValue)throw Error('incomplete clock practice round');

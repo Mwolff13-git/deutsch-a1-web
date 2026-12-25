@@ -42,7 +42,7 @@ export function makeClockDial({readTime,readHand,chooseHand,change}){
   }
   svg.dataset.activeHand=readHand();
  }
- let pointer=null,start=null,tapMode=false;
+ let pointer=null,start=null,dragHand=null,dragging=false;
  function onPosition(e,tap=false){
   const rect=svg.getBoundingClientRect();
   const dx=e.clientX-(rect.left+rect.width/2),dy=e.clientY-(rect.top+rect.height/2);
@@ -69,18 +69,37 @@ export function makeClockDial({readTime,readHand,chooseHand,change}){
    };
    const h=distance(21,(state.hour%12+state.minute/60)*30),m=distance(40,state.minute*6);
    hit=Math.abs(h-m)<.25?readHand():h<m?'hour':'minute';
-   chooseHand(hit);
   }
-  tapMode=!hit;
-  start=hit?{x:e.clientX,y:e.clientY}:null;
+  // Do not select an overlapping hand until a drag is actually established.
+  // The numeral ring is a face tap, even where the long minute hand crosses it.
+  dragHand=hit??null;
+  start={x:e.clientX,y:e.clientY};dragging=false;
   svg.setPointerCapture?.(pointer);
-  if(!hit)onPosition(e,true);
  });
+ function drag(e){
+  if(!dragging&&Math.hypot(e.clientX-start.x,e.clientY-start.y)<3)return false;
+  if(!dragging){dragging=true;if(dragHand)chooseHand(dragHand);}
+  onPosition(e,!dragHand);return true;
+ }
  svg.addEventListener('pointermove',e=>{
-  if(e.pointerId!==pointer||start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)<3)return;
-  start=null;onPosition(e,tapMode);
+  if(e.pointerId!==pointer||!start)return;
+  drag(e);
  });
- for(const event of ['pointerup','pointercancel','lostpointercapture'])
-  svg.addEventListener(event,e=>{if(e.pointerId===pointer){pointer=null;start=null}});
+ function clear(){pointer=null;start=null;dragHand=null;dragging=false;}
+ svg.addEventListener('pointerup',e=>{
+  if(e.pointerId!==pointer||!start)return;
+  if(!dragging&&!drag(e)){
+   const rect=svg.getBoundingClientRect();
+   const x=(e.clientX-(rect.left+rect.width/2))/rect.width;
+   const y=(e.clientY-(rect.top+rect.height/2))/rect.height;
+   // A stationary inner-hand click still selects the hand without moving it.
+   // Numerals are centered at radius 33; their entire hit zone is outside 28.
+   if(dragHand&&Math.hypot(x,y)<.28)chooseHand(dragHand);
+   else onPosition(e,true);
+  }
+  clear();
+ });
+ for(const event of ['pointercancel','lostpointercapture'])
+  svg.addEventListener(event,e=>{if(e.pointerId===pointer)clear();});
  return {svg,render};
 }

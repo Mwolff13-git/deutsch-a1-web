@@ -19,8 +19,8 @@ export function renderClockPackages({catalogue,lessonIndex,progress,onChoose}){
   const zhTitle=document.createElement('span');zhTitle.lang='zh-Hans';zhTitle.textContent=p.zh;
   const zhProgress=document.createElement('span');zhProgress.lang='zh-Hans';
   const attempted=results.filter(x=>x?.attempts>0).length,correct=results.filter(x=>x?.correct>0).length;
-  zhProgress.textContent=attempted+'/'+indices.length+' 已练习，'+correct+'/'+indices.length+' 至少答对一次';
-  title.append(p.de+' · ',zhTitle,' — '+attempted+'/'+indices.length+' versucht, '+correct+'/'+indices.length+' mindestens einmal richtig · ',zhProgress);
+  zhProgress.textContent=progress?attempted+'/'+indices.length+' 已练习，'+correct+'/'+indices.length+' 至少答对一次':'暂时无法读取学习进度';
+  title.append(p.de+' · ',zhTitle,progress?' — '+attempted+'/'+indices.length+' versucht, '+correct+'/'+indices.length+' mindestens einmal richtig · ':' — Lernstand nicht verfügbar · ',zhProgress);
   box.append(title);
   for(const i of indices){
    const lesson=catalogue[i],button=document.createElement('button');button.type='button';

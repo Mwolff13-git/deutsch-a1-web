@@ -59,11 +59,16 @@ export function selectTimeRound(pool,count=6,rng=Math.random){
 const bilingual=v=>v&&typeof v.de==='string'&&v.de.trim()&&typeof v.zh==='string'&&v.zh.trim();
 const safeID=x=>typeof x==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$/.test(x);
 const audioValid=a=>a&&typeof a.url==='string'&&/^medien\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(wav|mp3|ogg|m4a)$/i.test(a.url)&&/^[a-f0-9]{64}$/.test(a.sha256)&&Number.isSafeInteger(a.bytes)&&a.bytes>0;
+// Runtime completeness of the approved corpus. Editorial provenance and
+// exact audio hashes are additionally checked by the release validator.
+const dialogueRoster=new Map(Object.entries({"m03-l02-listen":[2,3],"m10-l03-listen":[3,2],"m11-l03-listen":[2,2],"m08-l04-listen":[2,2],"m03-l04-listen":[2,2],"m08-l02-listen":[1,2],"m11-l03-lh2":[1,2],"m02-l02-listen":[1,2],"m02-l03-listen":[3,2],"m09-l02-listen":[3,3],"m12-l01-listen":[2,3],"m08-l04-lh1":[1,2],"m10-l03-lh2":[3,2],"zugfahrt":[3,3],"baeckerei":[3,2],"arzttermin":[3,2],"arbeit":[3,3],"kino":[3,3],"restaurant":[3,2],"sprachkurs":[3,3],"lieferung":[3,3],"flughafen":[3,3],"hotel":[3,3]}));
 export function validateDialogueCatalogue(data){
- if(data?.schema!==1||!Array.isArray(data.stimuli))throw Error('invalid dialogue catalogue');
+ if(data?.schema!==1||!Array.isArray(data.stimuli)||data.stimuli.length!==dialogueRoster.size)throw Error('invalid dialogue catalogue');
  const ids=new Set(),audio=new Set();
  for(const s of data.stimuli){
   if(!safeID(s.id)||ids.has(s.id)||!['dialogue','notice'].includes(s.kind)||![1,2,3].includes(s.level)||!bilingual(s.title)||!bilingual(s.transcript)||!audioValid(s.audio?.normal)||audio.has(s.audio.normal.sha256)||(s.audio.slow&&!audioValid(s.audio.slow))||!Array.isArray(s.questions)||s.questions.length<2||s.questions.length>4)throw Error('invalid dialogue');
+  const expected=dialogueRoster.get(s.id);
+  if(!expected||s.level!==expected[0]||s.questions.length!==expected[1])throw Error('incomplete dialogue catalogue');
   ids.add(s.id);audio.add(s.audio.normal.sha256);
   const facts=new Set(),qids=new Set();
   for(const q of s.questions){
