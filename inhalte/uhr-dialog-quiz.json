@@ -55,7 +55,8 @@
             "de": "Ben sagt: „Ich stehe um sieben auf.“",
             "zh": "本说：“我七点起床。”"
           },
-          "factRole": "get-up"
+          "factRole": "get-up",
+          "evidenceDe": "Ich stehe um sieben auf."
         },
         {
           "id": "m03-l02-listen-breakfast",
@@ -82,7 +83,8 @@
             "de": "„Halb acht“ ist 7:30 Uhr. Ben stimmt zu.",
             "zh": "“halb acht” 是七点半，本同意了。"
           },
-          "factRole": "breakfast"
+          "factRole": "breakfast",
+          "evidenceDe": "Frühstücken wir um halb acht zusammen?\nGern, dann habe ich noch Zeit."
         },
         {
           "id": "m03-l02-listen-work",
@@ -109,7 +111,8 @@
             "de": "Ben lehnt acht Uhr ab; er arbeitet erst ab neun.",
             "zh": "本否定了八点，九点才开始工作。"
           },
-          "factRole": "work"
+          "factRole": "work",
+          "evidenceDe": "Fängst du heute um acht an, Ben?\nNein, heute arbeite ich erst ab neun."
         }
       ]
     },
@@ -167,7 +170,8 @@
             "de": "Zuerst wird Freitag um elf angeboten.",
             "zh": "最初提出星期五十一点。"
           },
-          "factRole": "offered"
+          "factRole": "offered",
+          "evidenceDe": "Freitag um elf ist noch frei."
         },
         {
           "id": "m10-l03-listen-confirmed",
@@ -194,7 +198,8 @@
             "de": "Am Ende wird ausdrücklich Freitag um fünfzehn Uhr bestätigt.",
             "zh": "最后明确确认了星期五十五点。"
           },
-          "factRole": "confirmed"
+          "factRole": "confirmed",
+          "evidenceDe": "Ja. Ihr neuer Termin ist Freitag um fünfzehn Uhr."
         }
       ]
     },
@@ -252,7 +257,8 @@
             "de": "Der Film beginnt um 19:30; sie treffen sich vorher um sieben, also 19:00.",
             "zh": "电影十九点半开始，他们之前七点（十九点）见面。"
           },
-          "factRole": "meet"
+          "factRole": "meet",
+          "evidenceDe": "Ja, um neunzehn Uhr dreißig. Treffen wir uns um sieben an der Kasse?\nSuper, dann haben wir genug Zeit."
         },
         {
           "id": "m11-l03-listen-film",
@@ -279,7 +285,8 @@
             "de": "„Neunzehn Uhr dreißig“ bestätigt halb acht am Abend.",
             "zh": "“neunzehn Uhr dreißig” 确认是晚上七点半。"
           },
-          "factRole": "film"
+          "factRole": "film",
+          "evidenceDe": "Fängt der Film um halb acht an?\nJa, um neunzehn Uhr dreißig."
         }
       ]
     },
@@ -337,7 +344,8 @@
             "de": "„Halb elf“ bedeutet zehn Uhr dreißig; der Tagesabschnitt wird nicht gesagt.",
             "zh": "“halb elf” 是十点半；对话没有说明上午或晚上。"
           },
-          "factRole": "meet"
+          "factRole": "meet",
+          "evidenceDe": "Treffen wir uns um halb elf am See vor dem Café?\nJa, das passt."
         },
         {
           "id": "m08-l04-listen-departure",
@@ -364,7 +372,8 @@
             "de": "Die Antwort auf die Frage nach dem Boot lautet „Um elf Uhr“.",
             "zh": "问船何时出发时，回答是十一点。"
           },
-          "factRole": "departure"
+          "factRole": "departure",
+          "evidenceDe": "Wann startet das Boot?\nUm elf Uhr."
         }
       ]
     },
@@ -422,7 +431,8 @@
             "de": "„Halb vier“ ist 3:30; die Tageshälfte bleibt offen.",
             "zh": "“halb vier” 是三点半；未说明是凌晨还是下午。"
           },
-          "factRole": "meet"
+          "factRole": "meet",
+          "evidenceDe": "Treffen wir uns um halb vier vor dem Kino?\nGut, bis Sonntag!"
         },
         {
           "id": "m03-l04-listen-film",
@@ -449,7 +459,8 @@
             "de": "Der Film beginnt um vier; das Treffen ist eine halbe Stunde früher.",
             "zh": "电影四点开始，见面提前半小时。"
           },
-          "factRole": "film"
+          "factRole": "film",
+          "evidenceDe": "Der Film beginnt um vier."
         }
       ]
     },
@@ -507,7 +518,8 @@
             "de": "Das Frühstück beginnt um sieben Uhr morgens; zwei Nächte ist keine Uhrzeit.",
             "zh": "早餐早上七点开始；住两晚不是钟点时间。"
           },
-          "factRole": "breakfast-start"
+          "factRole": "breakfast-start",
+          "evidenceDe": "Wann gibt es Frühstück?\nVon sieben bis zehn Uhr im Erdgeschoss."
         },
         {
           "id": "m08-l02-listen-breakfast-end",
@@ -534,7 +546,8 @@
             "de": "„Von sieben bis zehn“ bedeutet: bis 10 Uhr morgens.",
             "zh": "“von sieben bis zehn” 表示到上午十点。"
           },
-          "factRole": "breakfast-end"
+          "factRole": "breakfast-end",
+          "evidenceDe": "Wann gibt es Frühstück?\nVon sieben bis zehn Uhr im Erdgeschoss."
         }
       ]
     },
@@ -592,7 +605,8 @@
             "de": "Die Ankunft ist um sieben; halb acht ist das Treffen.",
             "zh": "七点到达；七点半是见面时间。"
           },
-          "factRole": "arrival"
+          "factRole": "arrival",
+          "evidenceDe": "Ich komme um sieben mit dem Bus an."
         },
         {
           "id": "m11-l03-lh2-meet",
@@ -619,7 +633,8 @@
             "de": "Beide einigen sich auf halb acht, also sieben Uhr dreißig.",
             "zh": "两人约定“halb acht”，即七点半。"
           },
-          "factRole": "meet"
+          "factRole": "meet",
+          "evidenceDe": "Treffen wir uns um halb acht vor der Kasse?\nJa, um halb acht ist gut."
         }
       ]
     },
@@ -677,7 +692,8 @@
             "de": "„Halb zehn“ ist neun Uhr dreißig.",
             "zh": "“halb zehn” 是九点半。"
           },
-          "factRole": "course"
+          "factRole": "course",
+          "evidenceDe": "Guten Morgen! Der Kurs beginnt heute um halb zehn."
         },
         {
           "id": "m02-l02-listen-break",
@@ -704,7 +720,8 @@
             "de": "Die Pause beginnt um elf Uhr und dauert zehn Minuten.",
             "zh": "十一点开始休息，持续十分钟。"
           },
-          "factRole": "break"
+          "factRole": "break",
+          "evidenceDe": "Um elf Uhr machen wir eine Pause."
         }
       ]
     },
@@ -762,7 +779,8 @@
             "de": "Der Termin um neun fällt aus.",
             "zh": "九点的预约取消了。"
           },
-          "factRole": "cancelled"
+          "factRole": "cancelled",
+          "evidenceDe": "Ihr Termin am Dienstag um neun Uhr fällt aus."
         },
         {
           "id": "m02-l03-listen-offered",
@@ -789,7 +807,8 @@
             "de": "Elf Uhr wird angeboten; die Bitte um Rückruf bestätigt noch keinen neuen Termin.",
             "zh": "提出十一点；要求回电意味着尚未确认新预约。"
           },
-          "factRole": "offered"
+          "factRole": "offered",
+          "evidenceDe": "Wir haben am selben Dienstag um elf Uhr Zeit für Sie. Bitte rufen Sie uns zurück."
         }
       ]
     },
@@ -847,7 +866,8 @@
             "de": "„Erst um zehn“ nennt den Arbeitsbeginn.",
             "zh": "“erst um zehn” 表示十点才开始上班。"
           },
-          "factRole": "shift"
+          "factRole": "shift",
+          "evidenceDe": "Am Freitag fängst du doch erst um zehn an."
         },
         {
           "id": "m09-l02-listen-too-early",
@@ -874,7 +894,8 @@
             "de": "„Bitte komm nicht schon um acht.“",
             "zh": "“请不要八点就来。”"
           },
-          "factRole": "too-early"
+          "factRole": "too-early",
+          "evidenceDe": "Bitte komm nicht schon um acht."
         },
         {
           "id": "m09-l02-listen-break",
@@ -901,7 +922,8 @@
             "de": "Die Pause ist um zwölf; Mittag oder Mitternacht ist nicht ausdrücklich genannt.",
             "zh": "十二点休息；未明确是中午还是午夜。"
           },
-          "factRole": "break"
+          "factRole": "break",
+          "evidenceDe": "Deine Pause ist um zwölf."
         }
       ]
     },
@@ -959,7 +981,8 @@
             "de": "Das große Becken schließt um fünf.",
             "zh": "大泳池五点关闭。"
           },
-          "factRole": "large"
+          "factRole": "large",
+          "evidenceDe": "das große Becken schließt heute um fünf."
         },
         {
           "id": "m12-l01-listen-small",
@@ -986,7 +1009,8 @@
             "de": "Das kleine Becken bleibt bis sechs offen.",
             "zh": "小泳池开放到六点。"
           },
-          "factRole": "small"
+          "factRole": "small",
+          "evidenceDe": "Das kleine Becken bleibt bis sechs offen."
         },
         {
           "id": "m12-l01-listen-pickup",
@@ -1013,7 +1037,8 @@
             "de": "„Bis halb sieben“ heißt bis sechs Uhr dreißig.",
             "zh": "“bis halb sieben” 表示到六点半。"
           },
-          "factRole": "pickup"
+          "factRole": "pickup",
+          "evidenceDe": "Ihre Sachen können Sie bis halb sieben abholen."
         }
       ]
     },
@@ -1071,7 +1096,8 @@
             "de": "Das Treffen ist um halb zehn, also 9:30.",
             "zh": "“halb zehn” 即九点半集合。"
           },
-          "factRole": "meet"
+          "factRole": "meet",
+          "evidenceDe": "Für den Ausflug treffen wir uns um halb zehn am Bahnhof."
         },
         {
           "id": "m08-l04-lh1-departure",
@@ -1098,7 +1124,8 @@
             "de": "Der Bus fährt erst um zehn.",
             "zh": "公交车十点才出发。"
           },
-          "factRole": "departure"
+          "factRole": "departure",
+          "evidenceDe": "Der Bus fährt erst um zehn."
         }
       ]
     },
@@ -1156,7 +1183,8 @@
             "de": "Ursprünglich war der Termin Montag um zehn.",
             "zh": "原预约是星期一十点。"
           },
-          "factRole": "previous"
+          "factRole": "previous",
+          "evidenceDe": "Sie hatten einen Termin am Montag um zehn."
         },
         {
           "id": "m10-l03-lh2-replacement",
@@ -1183,9 +1211,1379 @@
             "de": "„Stattdessen Dienstag um elf“ ersetzt Montag um zehn.",
             "zh": "改为星期二十一点来，替代原来的星期一十点。"
           },
-          "factRole": "replacement"
+          "factRole": "replacement",
+          "evidenceDe": "Kommen Sie stattdessen Dienstag um elf Uhr."
         }
       ]
+    },
+    {
+      "id": "zugfahrt",
+      "kind": "dialogue",
+      "level": 3,
+      "title": {
+        "de": "Zugfahrt",
+        "zh": "乘火车"
+      },
+      "source": {
+        "type": "google",
+        "reference": "uhr-dialog-zugfahrt"
+      },
+      "transcript": {
+        "de": "A: Entschuldigung, wann fährt der Zug nach Berlin? Ich habe hier acht Uhr zwanzig morgens auf meiner Fahrkarte.\nB: Die Abfahrt um acht Uhr zwanzig fällt aus. Der Zug fährt jetzt um zehn vor neun.\nA: Gut, ich fahre also mit dem späteren Zug. Wann bin ich dann in Berlin?\nB: Um Viertel nach zehn. Ihr Bus am Bahnhof fährt um halb elf. Sie haben genug Zeit.\nA: Danke, dann kann ich noch meinen Bus nehmen.",
+        "zh": "A：不好意思，去柏林的火车几点发车？我的车票上写的是早上八点二十。\nB：八点二十的班次取消了。火车现在是八点五十分发车。\nA：好的，那我就坐晚一点的火车。那我几点到柏林呢？\nB：十点一刻。您在火车站换乘的公交车十点半发车。时间够的。\nA：谢谢，那我还赶得上公交车。"
+      },
+      "facts": [
+        {
+          "id": "old-departure",
+          "role": "cancelled",
+          "kind": "time",
+          "value": "08:20",
+          "day": null,
+          "quoteDe": "Die Abfahrt um acht Uhr zwanzig fällt aus."
+        },
+        {
+          "id": "departure",
+          "role": "confirmed",
+          "kind": "time",
+          "value": "08:50",
+          "day": null,
+          "quoteDe": "Der Zug fährt jetzt um zehn vor neun."
+        },
+        {
+          "id": "arrival",
+          "role": "confirmed",
+          "kind": "time",
+          "value": "10:15",
+          "day": null,
+          "quoteDe": "Um Viertel nach zehn."
+        },
+        {
+          "id": "bus",
+          "role": "other-event",
+          "kind": "time",
+          "value": "10:30",
+          "day": null,
+          "quoteDe": "Ihr Bus am Bahnhof fährt um halb elf."
+        }
+      ],
+      "questions": [
+        {
+          "id": "zugfahrt-q1",
+          "prompt": {
+            "de": "Wann fährt der Zug tatsächlich ab?",
+            "zh": "火车实际几点发车？"
+          },
+          "options": [
+            {
+              "de": "08:20",
+              "zh": "08:20"
+            },
+            {
+              "de": "08:50",
+              "zh": "08:50"
+            },
+            {
+              "de": "10:15",
+              "zh": "10:15"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "de": "Die Abfahrt um 08:20 fällt aus. Zehn vor neun ist 08:50.",
+            "zh": "08:20 的班次取消了。“九点差十分”就是 08:50。"
+          },
+          "factRole": "confirmed",
+          "factId": "departure",
+          "evidenceDe": "Der Zug fährt jetzt um zehn vor neun."
+        },
+        {
+          "id": "zugfahrt-q2",
+          "prompt": {
+            "de": "Wann kommt der Zug in Berlin an?",
+            "zh": "火车几点到柏林？"
+          },
+          "options": [
+            {
+              "de": "10:15",
+              "zh": "10:15"
+            },
+            {
+              "de": "10:30",
+              "zh": "10:30"
+            },
+            {
+              "de": "08:50",
+              "zh": "08:50"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "de": "Viertel nach zehn bedeutet 10:15. Um 10:30 fährt der Bus.",
+            "zh": "十点过一刻就是 10:15。10:30 是公交车发车时间。"
+          },
+          "factRole": "confirmed",
+          "factId": "arrival",
+          "evidenceDe": "Um Viertel nach zehn."
+        },
+        {
+          "id": "zugfahrt-q3",
+          "prompt": {
+            "de": "Wann fährt der Anschlussbus?",
+            "zh": "换乘的公交车几点发车？"
+          },
+          "options": [
+            {
+              "de": "08:50",
+              "zh": "08:50"
+            },
+            {
+              "de": "10:15",
+              "zh": "10:15"
+            },
+            {
+              "de": "10:30",
+              "zh": "10:30"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "de": "Halb elf bedeutet 10:30, nicht 11:30.",
+            "zh": "德语的 halb elf 表示 10:30，而不是 11:30。"
+          },
+          "factRole": "other-event",
+          "factId": "bus",
+          "evidenceDe": "Ihr Bus am Bahnhof fährt um halb elf."
+        }
+      ],
+      "audio": {
+        "normal": {
+          "url": "medien/uhr-dialog/bdc61628845ac4038e5152a1d3b3ab3d679f393210cbf0edf70ec11f66d55565.wav",
+          "sha256": "bdc61628845ac4038e5152a1d3b3ab3d679f393210cbf0edf70ec11f66d55565",
+          "bytes": 1116044
+        }
+      }
+    },
+    {
+      "id": "baeckerei",
+      "kind": "dialogue",
+      "level": 3,
+      "title": {
+        "de": "Einkauf in der Bäckerei",
+        "zh": "在面包店购物"
+      },
+      "source": {
+        "type": "google",
+        "reference": "uhr-dialog-baeckerei"
+      },
+      "transcript": {
+        "de": "A: Guten Tag, hier ist Anna. Ich habe Brot bestellt. Ich wollte es heute um sechzehn Uhr abholen.\nB: Ja, Ihr Brot ist dann fertig. Möchten Sie später kommen?\nA: Ja, ich muss noch arbeiten. Kann ich um Viertel nach fünf am Nachmittag kommen?\nB: Natürlich. Dann halten wir Ihr Brot bis dahin für Sie bereit. Wir schließen heute um achtzehn Uhr.\nA: Prima, danke! Bis später.",
+        "zh": "A：您好，我是安娜。我订了面包，本来想今天十六点来取。\nB：好的，那时您的面包就准备好了。您想晚一点来吗？\nA：是的，我还得工作。下午五点一刻来可以吗？\nB：当然。那我们就把面包给您留到那个时候。我们今天十八点关门。\nA：太好了，谢谢！待会儿见。"
+      },
+      "facts": [
+        {
+          "id": "old-pickup",
+          "role": "original",
+          "kind": "time",
+          "value": "16:00",
+          "day": "today",
+          "quoteDe": "Ich wollte es heute um sechzehn Uhr abholen."
+        },
+        {
+          "id": "pickup",
+          "role": "confirmed",
+          "kind": "time",
+          "value": "17:15",
+          "day": "today",
+          "quoteDe": "Kann ich um Viertel nach fünf am Nachmittag kommen?\nNatürlich."
+        },
+        {
+          "id": "closing",
+          "role": "other-event",
+          "kind": "time",
+          "value": "18:00",
+          "day": "today",
+          "quoteDe": "Wir schließen heute um achtzehn Uhr."
+        }
+      ],
+      "questions": [
+        {
+          "id": "baeckerei-q1",
+          "prompt": {
+            "de": "Wann holt die Kundin das Brot ab?",
+            "zh": "顾客几点来取面包？"
+          },
+          "options": [
+            {
+              "de": "18:00",
+              "zh": "18:00"
+            },
+            {
+              "de": "16:00",
+              "zh": "16:00"
+            },
+            {
+              "de": "17:15",
+              "zh": "17:15"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "de": "16:00 war die alte Abholzeit. Viertel nach fünf am Nachmittag ist 17:15; die Bäckerei sagt zu.",
+            "zh": "16:00 是原定取货时间。下午五点一刻是 17:15，面包店同意了。"
+          },
+          "factRole": "confirmed",
+          "factId": "pickup",
+          "evidenceDe": "Kann ich um Viertel nach fünf am Nachmittag kommen?\nB: Natürlich."
+        },
+        {
+          "id": "baeckerei-q2",
+          "prompt": {
+            "de": "Bis wann ist die Bäckerei heute geöffnet?",
+            "zh": "面包店今天营业到几点？"
+          },
+          "options": [
+            {
+              "de": "18:00",
+              "zh": "18:00"
+            },
+            {
+              "de": "17:15",
+              "zh": "17:15"
+            },
+            {
+              "de": "16:00",
+              "zh": "16:00"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "de": "Die Bäckerei schließt um 18:00. Die Abholung ist schon um 17:15.",
+            "zh": "面包店 18:00 关门。取面包的时间是 17:15。"
+          },
+          "factRole": "other-event",
+          "factId": "closing",
+          "evidenceDe": "Wir schließen heute um achtzehn Uhr."
+        }
+      ],
+      "audio": {
+        "normal": {
+          "url": "medien/uhr-dialog/30c9b01c50a0a31fd939258e564cd516b825df1f44cdcb6f0aa8b55b1696ed62.wav",
+          "sha256": "30c9b01c50a0a31fd939258e564cd516b825df1f44cdcb6f0aa8b55b1696ed62",
+          "bytes": 1055564
+        }
+      }
+    },
+    {
+      "id": "arzttermin",
+      "kind": "dialogue",
+      "level": 3,
+      "title": {
+        "de": "Arzttermin ändern",
+        "zh": "更改看病预约"
+      },
+      "source": {
+        "type": "google",
+        "reference": "uhr-dialog-arzttermin"
+      },
+      "transcript": {
+        "de": "A: Guten Tag, Frau Becker. Ihr Termin am Montag um neun Uhr morgens fällt leider aus. Können Sie am Montag um halb zwölf vormittags kommen?\nB: Nein, da muss ich arbeiten. Haben Sie am Dienstag einen freien Termin am Nachmittag?\nA: Ja, am Dienstag um vierzehn Uhr. Ist das gut für Sie?\nB: Ja, das passt gut.\nA: Dann kommen Sie bitte am Dienstag schon um dreizehn Uhr fünfundvierzig zur Anmeldung. Bis Dienstag!",
+        "zh": "A：您好，贝克尔女士。您星期一早上九点的预约很遗憾取消了。您星期一上午十一点半能来吗？\nB：不行，那时我要工作。您星期二下午有空余的预约时间吗？\nA：有，星期二下午两点。您方便吗？\nB：好的，很合适。\nA：那么请您星期二下午一点四十五分就到前台登记。星期二见！"
+      },
+      "facts": [
+        {
+          "id": "old-appointment",
+          "role": "cancelled",
+          "kind": "time",
+          "value": "09:00",
+          "day": "monday",
+          "quoteDe": "Ihr Termin am Montag um neun Uhr morgens fällt leider aus."
+        },
+        {
+          "id": "proposal",
+          "role": "rejected",
+          "kind": "time",
+          "value": "11:30",
+          "day": "monday",
+          "quoteDe": "Können Sie am Montag um halb zwölf vormittags kommen?\nNein, da muss ich arbeiten."
+        },
+        {
+          "id": "appointment",
+          "role": "confirmed",
+          "kind": "time",
+          "value": "14:00",
+          "day": "tuesday",
+          "quoteDe": "Ja, am Dienstag um vierzehn Uhr. Ist das gut für Sie?\nJa, das passt gut."
+        },
+        {
+          "id": "reception",
+          "role": "other-event",
+          "kind": "time",
+          "value": "13:45",
+          "day": "tuesday",
+          "quoteDe": "Dann kommen Sie bitte am Dienstag schon um dreizehn Uhr fünfundvierzig zur Anmeldung."
+        }
+      ],
+      "questions": [
+        {
+          "id": "arzttermin-q1",
+          "prompt": {
+            "de": "Wann findet der neue Arzttermin statt?",
+            "zh": "新的看病预约安排在什么时候？"
+          },
+          "options": [
+            {
+              "de": "Montag, 09:00",
+              "zh": "星期一 09:00"
+            },
+            {
+              "de": "Dienstag, 14:00",
+              "zh": "星期二 14:00"
+            },
+            {
+              "de": "Montag, 11:30",
+              "zh": "星期一 11:30"
+            },
+            {
+              "de": "Dienstag, 13:45",
+              "zh": "星期二 13:45"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "de": "Montag um 09:00 fällt aus; Montag um 11:30 passt nicht. Dienstag um 14:00 wird vereinbart.",
+            "zh": "星期一 09:00 的预约取消了，星期一 11:30 不方便。最终约定星期二 14:00。"
+          },
+          "factRole": "confirmed",
+          "factId": "appointment",
+          "evidenceDe": "Ja, am Dienstag um vierzehn Uhr. Ist das gut für Sie?\nB: Ja, das passt gut."
+        },
+        {
+          "id": "arzttermin-q2",
+          "prompt": {
+            "de": "Wann soll Frau Becker an der Anmeldung sein?",
+            "zh": "贝克尔女士应什么时候到前台登记？"
+          },
+          "options": [
+            {
+              "de": "Dienstag, 13:45",
+              "zh": "星期二 13:45"
+            },
+            {
+              "de": "Dienstag, 14:00",
+              "zh": "星期二 14:00"
+            },
+            {
+              "de": "Montag, 11:30",
+              "zh": "星期一 11:30"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "de": "Am Dienstag soll Frau Becker um 13:45 zur Anmeldung kommen. Der Termin ist um 14:00.",
+            "zh": "贝克尔女士应星期二 13:45 到前台登记，预约看病时间是 14:00。"
+          },
+          "factRole": "other-event",
+          "factId": "reception",
+          "evidenceDe": "Dann kommen Sie bitte am Dienstag schon um dreizehn Uhr fünfundvierzig zur Anmeldung."
+        }
+      ],
+      "audio": {
+        "normal": {
+          "url": "medien/uhr-dialog/c9bb113b8b522f3b7dce822c7814343cb01823d307c2296bb6d311cfdaf5161d.wav",
+          "sha256": "c9bb113b8b522f3b7dce822c7814343cb01823d307c2296bb6d311cfdaf5161d",
+          "bytes": 1165004
+        }
+      }
+    },
+    {
+      "id": "arbeit",
+      "kind": "dialogue",
+      "level": 3,
+      "title": {
+        "de": "Ein anderer Arbeitstag",
+        "zh": "不同寻常的工作日"
+      },
+      "source": {
+        "type": "google",
+        "reference": "uhr-dialog-arbeit"
+      },
+      "transcript": {
+        "de": "A: Heute fange ich schon um halb acht morgens mit der Arbeit an.\nB: So früh? Du fängst doch normalerweise um acht Uhr morgens an.\nA: Ja, aber heute kommt ein neuer Kollege. Ich muss ihm alles zeigen.\nB: Hast du heute dann früher Pause?\nA: Nein, um zwölf Uhr mittags wie immer. Und ich habe heute um Viertel nach vier am Nachmittag Feierabend.",
+        "zh": "A：今天我早上七点半就开始工作了。\nB：这么早？你平时不是早上八点开始上班吗？\nA：是的，不过今天有一位新同事来。我得给他介绍一下。\nB：那你今天休息得更早吗？\nA：没有，和往常一样中午十二点休息。今天下午四点一刻下班。"
+      },
+      "facts": [
+        {
+          "id": "start",
+          "role": "confirmed",
+          "kind": "time",
+          "value": "07:30",
+          "day": "today",
+          "quoteDe": "Heute fange ich schon um halb acht morgens mit der Arbeit an."
+        },
+        {
+          "id": "normal-start",
+          "role": "original",
+          "kind": "time",
+          "value": "08:00",
+          "day": "usual",
+          "quoteDe": "Du fängst doch normalerweise um acht Uhr morgens an."
+        },
+        {
+          "id": "break",
+          "role": "other-event",
+          "kind": "time",
+          "value": "12:00",
+          "day": "today",
+          "quoteDe": "Nein, um zwölf Uhr mittags wie immer."
+        },
+        {
+          "id": "finish",
+          "role": "other-event",
+          "kind": "time",
+          "value": "16:15",
+          "day": "today",
+          "quoteDe": "Und ich habe heute um Viertel nach vier am Nachmittag Feierabend."
+        }
+      ],
+      "questions": [
+        {
+          "id": "arbeit-q1",
+          "prompt": {
+            "de": "Wann beginnt heute die Arbeit?",
+            "zh": "今天几点开始工作？"
+          },
+          "options": [
+            {
+              "de": "07:30",
+              "zh": "07:30"
+            },
+            {
+              "de": "08:00",
+              "zh": "08:00"
+            },
+            {
+              "de": "12:00",
+              "zh": "12:00"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "de": "Heute beginnt die Arbeit um halb acht morgens, also 07:30. 08:00 ist die normale Zeit.",
+            "zh": "今天早上七点半，也就是 07:30 开始工作。08:00 是平时上班的时间。"
+          },
+          "factRole": "confirmed",
+          "factId": "start",
+          "evidenceDe": "Heute fange ich schon um halb acht morgens mit der Arbeit an."
+        },
+        {
+          "id": "arbeit-q2",
+          "prompt": {
+            "de": "Wann ist heute Pause?",
+            "zh": "今天几点休息？"
+          },
+          "options": [
+            {
+              "de": "16:15",
+              "zh": "16:15"
+            },
+            {
+              "de": "07:30",
+              "zh": "07:30"
+            },
+            {
+              "de": "12:00",
+              "zh": "12:00"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "de": "Die Pause bleibt um zwölf Uhr mittags.",
+            "zh": "休息时间仍然是中午十二点。"
+          },
+          "factRole": "other-event",
+          "factId": "break",
+          "evidenceDe": "Nein, um zwölf Uhr mittags wie immer."
+        },
+        {
+          "id": "arbeit-q3",
+          "prompt": {
+            "de": "Wann ist heute Feierabend?",
+            "zh": "今天几点下班？"
+          },
+          "options": [
+            {
+              "de": "12:00",
+              "zh": "12:00"
+            },
+            {
+              "de": "16:15",
+              "zh": "16:15"
+            },
+            {
+              "de": "08:00",
+              "zh": "08:00"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "de": "Viertel nach vier am Nachmittag bedeutet 16:15.",
+            "zh": "下午四点一刻就是 16:15。"
+          },
+          "factRole": "other-event",
+          "factId": "finish",
+          "evidenceDe": "Und ich habe heute um Viertel nach vier am Nachmittag Feierabend."
+        }
+      ],
+      "audio": {
+        "normal": {
+          "url": "medien/uhr-dialog/828bab0cf02821058a46f1c81541d2d18a4485ba4f49a21d793644c1550bf2d0.wav",
+          "sha256": "828bab0cf02821058a46f1c81541d2d18a4485ba4f49a21d793644c1550bf2d0",
+          "bytes": 937964
+        }
+      }
+    },
+    {
+      "id": "kino",
+      "kind": "dialogue",
+      "level": 3,
+      "title": {
+        "de": "Verabredung im Kino",
+        "zh": "约好去电影院"
+      },
+      "source": {
+        "type": "google",
+        "reference": "uhr-dialog-kino"
+      },
+      "transcript": {
+        "de": "A: Der Film beginnt heute Abend um halb acht. Wollen wir uns um sieben Uhr abends vor dem Kino treffen?\nB: Um sieben kann ich noch nicht da sein. Ich muss noch kurz etwas einkaufen.\nA: Dann treffen wir uns um Viertel nach sieben am Abend. Geht das?\nB: Ja, das klappt. Und wann fährt unser letzter Bus nach Hause?\nA: Um zweiundzwanzig Uhr vierzig. Wir können nach dem Film direkt zur Haltestelle gehen.",
+        "zh": "A：电影今晚七点半开始。我们晚上七点在电影院门口见面好吗？\nB：七点我还到不了。我还得去买点东西。\nA：那我们晚上七点一刻见，行吗？\nB：可以。那我们回家的最后一班公交车几点发车？\nA：二十二点四十分。电影结束后我们可以直接去车站。"
+      },
+      "facts": [
+        {
+          "id": "film",
+          "role": "other-event",
+          "kind": "time",
+          "value": "19:30",
+          "day": "today",
+          "quoteDe": "Der Film beginnt heute Abend um halb acht."
+        },
+        {
+          "id": "proposal",
+          "role": "rejected",
+          "kind": "time",
+          "value": "19:00",
+          "day": "today",
+          "quoteDe": "Wollen wir uns um sieben Uhr abends vor dem Kino treffen?\nUm sieben kann ich noch nicht da sein."
+        },
+        {
+          "id": "meeting",
+          "role": "confirmed",
+          "kind": "time",
+          "value": "19:15",
+          "day": "today",
+          "quoteDe": "Dann treffen wir uns um Viertel nach sieben am Abend. Geht das?\nJa, das klappt."
+        },
+        {
+          "id": "bus",
+          "role": "other-event",
+          "kind": "time",
+          "value": "22:40",
+          "day": "today",
+          "quoteDe": "Um zweiundzwanzig Uhr vierzig."
+        }
+      ],
+      "questions": [
+        {
+          "id": "kino-q1",
+          "prompt": {
+            "de": "Wann treffen sich die beiden?",
+            "zh": "两人几点见面？"
+          },
+          "options": [
+            {
+              "de": "19:00",
+              "zh": "19:00"
+            },
+            {
+              "de": "19:30",
+              "zh": "19:30"
+            },
+            {
+              "de": "19:15",
+              "zh": "19:15"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "de": "Sie verwerfen 19:00. Viertel nach sieben am Abend ist 19:15; beide stimmen zu.",
+            "zh": "原先提议的 19:00 不合适。晚上七点一刻是 19:15，两人都同意。"
+          },
+          "factRole": "confirmed",
+          "factId": "meeting",
+          "evidenceDe": "Dann treffen wir uns um Viertel nach sieben am Abend. Geht das?\nB: Ja, das klappt."
+        },
+        {
+          "id": "kino-q2",
+          "prompt": {
+            "de": "Wann beginnt der Film?",
+            "zh": "电影几点开始？"
+          },
+          "options": [
+            {
+              "de": "19:15",
+              "zh": "19:15"
+            },
+            {
+              "de": "19:30",
+              "zh": "19:30"
+            },
+            {
+              "de": "22:40",
+              "zh": "22:40"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "de": "Halb acht am Abend bedeutet 19:30; 19:15 ist die Treffzeit.",
+            "zh": "晚上七点半就是 19:30；19:15 是见面的时间。"
+          },
+          "factRole": "other-event",
+          "factId": "film",
+          "evidenceDe": "Der Film beginnt heute Abend um halb acht."
+        },
+        {
+          "id": "kino-q3",
+          "prompt": {
+            "de": "Wann fährt der letzte Bus nach Hause?",
+            "zh": "回家的最后一班公交车几点发车？"
+          },
+          "options": [
+            {
+              "de": "22:40",
+              "zh": "22:40"
+            },
+            {
+              "de": "19:30",
+              "zh": "19:30"
+            },
+            {
+              "de": "19:15",
+              "zh": "19:15"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "de": "Der letzte Bus fährt um zweiundzwanzig Uhr vierzig.",
+            "zh": "最后一班公交车二十二点四十分发车。"
+          },
+          "factRole": "other-event",
+          "factId": "bus",
+          "evidenceDe": "Um zweiundzwanzig Uhr vierzig."
+        }
+      ],
+      "audio": {
+        "normal": {
+          "url": "medien/uhr-dialog/fae84c3fa56cc71cd055c39f5fd281efb8b7f150105560c41a41ca22528f2336.wav",
+          "sha256": "fae84c3fa56cc71cd055c39f5fd281efb8b7f150105560c41a41ca22528f2336",
+          "bytes": 977804
+        }
+      }
+    },
+    {
+      "id": "restaurant",
+      "kind": "dialogue",
+      "level": 3,
+      "title": {
+        "de": "Restaurant reservieren",
+        "zh": "预订餐位"
+      },
+      "source": {
+        "type": "google",
+        "reference": "uhr-dialog-restaurant"
+      },
+      "transcript": {
+        "de": "A: Guten Tag, ich möchte für heute einen Tisch für zwei Personen reservieren. Haben Sie um achtzehn Uhr noch einen Tisch frei?\nB: Leider nicht. Um neunzehn Uhr ist noch ein Tisch am Fenster frei. Möchten Sie den Tisch?\nA: Ja, sehr gerne. Schreiben Sie bitte den Namen Wang auf.\nB: In Ordnung. Der Tisch ist für Sie reserviert. Unsere Küche schließt um einundzwanzig Uhr.\nA: Vielen Dank und bis heute Abend.",
+        "zh": "A：您好，我想预订今天的双人桌。十八点还有空桌吗？\nB：很遗憾，没有。十九点还有一张靠窗的空桌。您想订那张吗？\nA：好的，非常愿意。请登记姓王。\nB：好的，已为您订好桌。我们厨房二十一点停止营业。\nA：非常感谢，今晚见。"
+      },
+      "facts": [
+        {
+          "id": "proposal",
+          "role": "rejected",
+          "kind": "time",
+          "value": "18:00",
+          "day": "today",
+          "quoteDe": "Haben Sie um achtzehn Uhr noch einen Tisch frei?\nLeider nicht."
+        },
+        {
+          "id": "reservation",
+          "role": "confirmed",
+          "kind": "time",
+          "value": "19:00",
+          "day": "today",
+          "quoteDe": "Um neunzehn Uhr ist noch ein Tisch am Fenster frei. Möchten Sie den Tisch?\nJa, sehr gerne."
+        },
+        {
+          "id": "kitchen",
+          "role": "other-event",
+          "kind": "time",
+          "value": "21:00",
+          "day": "today",
+          "quoteDe": "Unsere Küche schließt um einundzwanzig Uhr."
+        }
+      ],
+      "questions": [
+        {
+          "id": "restaurant-q1",
+          "prompt": {
+            "de": "Wann ist der Tisch reserviert?",
+            "zh": "预订的餐桌是几点的？"
+          },
+          "options": [
+            {
+              "de": "19:00",
+              "zh": "19:00"
+            },
+            {
+              "de": "18:00",
+              "zh": "18:00"
+            },
+            {
+              "de": "21:00",
+              "zh": "21:00"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "de": "Um 18:00 ist kein Tisch frei. Der Tisch am Fenster ist für 19:00 reserviert.",
+            "zh": "18:00 没有空桌。最终预订的是 19:00 的靠窗餐桌。"
+          },
+          "factRole": "confirmed",
+          "factId": "reservation",
+          "evidenceDe": "Um neunzehn Uhr ist noch ein Tisch am Fenster frei. Möchten Sie den Tisch?\nA: Ja, sehr gerne."
+        },
+        {
+          "id": "restaurant-q2",
+          "prompt": {
+            "de": "Wann schließt die Küche?",
+            "zh": "厨房几点停止营业？"
+          },
+          "options": [
+            {
+              "de": "19:00",
+              "zh": "19:00"
+            },
+            {
+              "de": "21:00",
+              "zh": "21:00"
+            },
+            {
+              "de": "18:00",
+              "zh": "18:00"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "de": "Die Küche schließt um 21:00. 19:00 ist die Reservierung.",
+            "zh": "厨房 21:00 停止营业，19:00 是预订餐桌的时间。"
+          },
+          "factRole": "other-event",
+          "factId": "kitchen",
+          "evidenceDe": "Unsere Küche schließt um einundzwanzig Uhr."
+        }
+      ],
+      "audio": {
+        "normal": {
+          "url": "medien/uhr-dialog/710093c075cd395595d497b6196af7b7bee07aeeab46456f2b49d505b2d8b4ce.wav",
+          "sha256": "710093c075cd395595d497b6196af7b7bee07aeeab46456f2b49d505b2d8b4ce",
+          "bytes": 1164524
+        }
+      }
+    },
+    {
+      "id": "sprachkurs",
+      "kind": "dialogue",
+      "level": 3,
+      "title": {
+        "de": "Ein Vormittag im Sprachkurs",
+        "zh": "上午的语言课"
+      },
+      "source": {
+        "type": "google",
+        "reference": "uhr-dialog-sprachkurs"
+      },
+      "transcript": {
+        "de": "A: Hallo, ich bin neu hier. Wann beginnt heute unser Deutschkurs?\nB: Der Unterricht beginnt um halb zehn morgens in Raum drei. Wir haben zuerst Grammatik.\nA: Gibt es am Vormittag auch eine Pause?\nB: Ja, um elf Uhr vormittags. Die Pause dauert zehn Minuten. Danach lesen wir zusammen einen Text.\nA: Und wann sind wir fertig?\nB: Um zwölf Uhr fünfzehn. Dann kannst du nach Hause gehen.",
+        "zh": "A：你好，我是新来的。今天我们的德语课几点开始？\nB：早上九点半在三号教室开始上课。我们先学语法。\nA：上午也有休息时间吗？\nB：有，上午十一点。休息十分钟。然后我们一起读一篇课文。\nA：那我们几点下课？\nB：十二点十五分。然后你就可以回家了。"
+      },
+      "facts": [
+        {
+          "id": "start",
+          "role": "confirmed",
+          "kind": "time",
+          "value": "09:30",
+          "day": "today",
+          "quoteDe": "Der Unterricht beginnt um halb zehn morgens in Raum drei."
+        },
+        {
+          "id": "break",
+          "role": "other-event",
+          "kind": "time",
+          "value": "11:00",
+          "day": "today",
+          "quoteDe": "Ja, um elf Uhr vormittags."
+        },
+        {
+          "id": "duration",
+          "role": "other-event",
+          "kind": "duration",
+          "value": 10,
+          "day": null,
+          "quoteDe": "Die Pause dauert zehn Minuten."
+        },
+        {
+          "id": "end",
+          "role": "other-event",
+          "kind": "time",
+          "value": "12:15",
+          "day": "today",
+          "quoteDe": "Um zwölf Uhr fünfzehn."
+        }
+      ],
+      "questions": [
+        {
+          "id": "sprachkurs-q1",
+          "prompt": {
+            "de": "Wann beginnt der Unterricht?",
+            "zh": "课程几点开始？"
+          },
+          "options": [
+            {
+              "de": "11:00",
+              "zh": "11:00"
+            },
+            {
+              "de": "09:30",
+              "zh": "09:30"
+            },
+            {
+              "de": "12:15",
+              "zh": "12:15"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "de": "Halb zehn morgens heißt 09:30. 11:00 ist der Beginn der Pause.",
+            "zh": "早上说 halb zehn 是指 09:30。11:00 是休息开始时间。"
+          },
+          "factRole": "confirmed",
+          "factId": "start",
+          "evidenceDe": "Der Unterricht beginnt um halb zehn morgens in Raum drei."
+        },
+        {
+          "id": "sprachkurs-q2",
+          "prompt": {
+            "de": "Wie lange dauert die Pause?",
+            "zh": "休息持续多久？"
+          },
+          "options": [
+            {
+              "de": "15 Minuten",
+              "zh": "15 分钟"
+            },
+            {
+              "de": "30 Minuten",
+              "zh": "30 分钟"
+            },
+            {
+              "de": "10 Minuten",
+              "zh": "10 分钟"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "de": "Die Pause dauert zehn Minuten. Die Uhrzeit 11:00 bezeichnet nur ihren Beginn.",
+            "zh": "休息持续十分钟。11:00 只是休息开始的时间。"
+          },
+          "factRole": "other-event",
+          "factId": "duration",
+          "evidenceDe": "Die Pause dauert zehn Minuten."
+        },
+        {
+          "id": "sprachkurs-q3",
+          "prompt": {
+            "de": "Wann ist der Kurs zu Ende?",
+            "zh": "课程几点结束？"
+          },
+          "options": [
+            {
+              "de": "12:15",
+              "zh": "12:15"
+            },
+            {
+              "de": "11:00",
+              "zh": "11:00"
+            },
+            {
+              "de": "09:30",
+              "zh": "09:30"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "de": "Der Kurs endet um zwölf Uhr fünfzehn.",
+            "zh": "课程十二点十五分结束。"
+          },
+          "factRole": "other-event",
+          "factId": "end",
+          "evidenceDe": "Um zwölf Uhr fünfzehn."
+        }
+      ],
+      "audio": {
+        "normal": {
+          "url": "medien/uhr-dialog/a7c751da99a34ed46f16ee3d50c5121fdbfe986ef4ece7cfe818d4a00a43c0eb.wav",
+          "sha256": "a7c751da99a34ed46f16ee3d50c5121fdbfe986ef4ece7cfe818d4a00a43c0eb",
+          "bytes": 1192364
+        }
+      }
+    },
+    {
+      "id": "lieferung",
+      "kind": "dialogue",
+      "level": 3,
+      "title": {
+        "de": "Auf eine Lieferung warten",
+        "zh": "等待送货"
+      },
+      "source": {
+        "type": "google",
+        "reference": "uhr-dialog-lieferung"
+      },
+      "transcript": {
+        "de": "A: Guten Tag, ich warte auf einen Tisch für meine Wohnung. Wann kommt die Lieferung heute?\nB: Wir kommen heute zwischen vierzehn und sechzehn Uhr. Der Fahrer ruft Sie gegen halb zwei am Nachmittag an.\nA: Kann ich erst um achtzehn Uhr zu Hause sein?\nB: Nein, so spät liefern wir heute nicht. Aber die genaue Zeit des Anrufs wissen wir noch nicht.\nA: Gut, dann warte ich am Nachmittag zu Hause.",
+        "zh": "A：您好，我正在等送来一张家用桌子。今天什么时候送到？\nB：我们今天十四点到十六点之间送到。司机大约下午一点半给您打电话。\nA：我可以十八点才回家吗？\nB：不行，我们今天不送到那么晚。但我们还不知道确切的来电时间。\nA：好的，那我下午在家等。"
+      },
+      "facts": [
+        {
+          "id": "delivery",
+          "role": "confirmed",
+          "kind": "window",
+          "value": [
+            "14:00",
+            "16:00"
+          ],
+          "day": "today",
+          "quoteDe": "Wir kommen heute zwischen vierzehn und sechzehn Uhr."
+        },
+        {
+          "id": "call",
+          "role": "approximate",
+          "kind": "approximate-time",
+          "value": "13:30",
+          "day": "today",
+          "quoteDe": "Der Fahrer ruft Sie gegen halb zwei am Nachmittag an."
+        },
+        {
+          "id": "proposal",
+          "role": "rejected",
+          "kind": "time",
+          "value": "18:00",
+          "day": "today",
+          "quoteDe": "Kann ich erst um achtzehn Uhr zu Hause sein?\nNein, so spät liefern wir heute nicht."
+        },
+        {
+          "id": "call-exact",
+          "role": "unconfirmed",
+          "kind": "boolean",
+          "value": false,
+          "day": "today",
+          "quoteDe": "Aber die genaue Zeit des Anrufs wissen wir noch nicht."
+        }
+      ],
+      "questions": [
+        {
+          "id": "lieferung-q1",
+          "prompt": {
+            "de": "In welchem Zeitfenster kommt die Lieferung?",
+            "zh": "送货安排在哪个时间段？"
+          },
+          "options": [
+            {
+              "de": "13:30–14:00",
+              "zh": "13:30–14:00"
+            },
+            {
+              "de": "16:00–18:00",
+              "zh": "16:00–18:00"
+            },
+            {
+              "de": "14:00–16:00",
+              "zh": "14:00–16:00"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "de": "Zwischen 14 und 16 Uhr ist das Lieferfenster. 18 Uhr ist ausgeschlossen; 13:30 ist nur die ungefähre Anrufzeit.",
+            "zh": "十四点到十六点之间是送货时间段。十八点不送货；13:30 只是大致来电时间。"
+          },
+          "factRole": "confirmed",
+          "factId": "delivery",
+          "evidenceDe": "Wir kommen heute zwischen vierzehn und sechzehn Uhr."
+        },
+        {
+          "id": "lieferung-q2",
+          "prompt": {
+            "de": "Wann ungefähr ruft der Fahrer an?",
+            "zh": "司机大约几点打电话？"
+          },
+          "options": [
+            {
+              "de": "gegen 13:30",
+              "zh": "大约 13:30"
+            },
+            {
+              "de": "gegen 14:00",
+              "zh": "大约 14:00"
+            },
+            {
+              "de": "gegen 16:00",
+              "zh": "大约 16:00"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "de": "Gegen halb zwei am Nachmittag bedeutet ungefähr 13:30, keine exakte Uhrzeit.",
+            "zh": "下午说 gegen halb zwei 表示大约 13:30，并不是准确时间。"
+          },
+          "factRole": "approximate",
+          "factId": "call",
+          "evidenceDe": "Der Fahrer ruft Sie gegen halb zwei am Nachmittag an."
+        },
+        {
+          "id": "lieferung-q3",
+          "prompt": {
+            "de": "Ist eine exakte Anrufzeit bestätigt?",
+            "zh": "来电时间已经精确确定了吗？"
+          },
+          "options": [
+            {
+              "de": "Ja, die genaue Uhrzeit steht fest.",
+              "zh": "是的，准确时间已经确定。"
+            },
+            {
+              "de": "Nein, die Uhrzeit ist nur ungefähr bekannt.",
+              "zh": "没有，只知道大概时间。"
+            },
+            {
+              "de": "Nein, der Anruf ist gar nicht geplant.",
+              "zh": "没有，根本没有安排打电话。"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "de": "Der Anruf ist nur ungefähr geplant. Die genaue Uhrzeit ist noch nicht bekannt.",
+            "zh": "只知道大概什么时候来电，准确时间尚未确定。"
+          },
+          "factRole": "unconfirmed",
+          "factId": "call-exact",
+          "evidenceDe": "Aber die genaue Zeit des Anrufs wissen wir noch nicht."
+        }
+      ],
+      "audio": {
+        "normal": {
+          "url": "medien/uhr-dialog/e1c930874395f8e2676e5f6c8b26f49a07047fb94120f128f0d58043265071ab.wav",
+          "sha256": "e1c930874395f8e2676e5f6c8b26f49a07047fb94120f128f0d58043265071ab",
+          "bytes": 1079084
+        }
+      }
+    },
+    {
+      "id": "flughafen",
+      "kind": "dialogue",
+      "level": 3,
+      "title": {
+        "de": "Früh zum Flughafen",
+        "zh": "清晨去机场"
+      },
+      "source": {
+        "type": "google",
+        "reference": "uhr-dialog-flughafen"
+      },
+      "transcript": {
+        "de": "A: Morgen fliegen wir nach München. Wann fährt unser Bus zum Flughafen?\nB: Um Viertel vor sechs morgens. Wir müssen bis sieben Uhr morgens einchecken.\nA: Unser Flug ist doch um halb neun morgens, oder?\nB: Das war die alte Abflugzeit. Der Flug geht jetzt um neun Uhr fünfzehn am Vormittag.\nA: Gut, wir nehmen trotzdem den frühen Bus. Dann haben wir am Flughafen genug Zeit.",
+        "zh": "A：我们明天飞去慕尼黑。去机场的公交车几点发车？\nB：早上六点差一刻。我们必须在早上七点前办好值机手续。\nA：我们的航班不是早上八点半吗？\nB：那是原先的起飞时间。航班现在上午九点十五分起飞。\nA：好的，我们还是坐早班公交车吧。那样在机场就有足够的时间。"
+      },
+      "facts": [
+        {
+          "id": "bus",
+          "role": "confirmed",
+          "kind": "time",
+          "value": "05:45",
+          "day": "tomorrow",
+          "quoteDe": "Um Viertel vor sechs morgens."
+        },
+        {
+          "id": "checkin",
+          "role": "other-event",
+          "kind": "deadline",
+          "value": "07:00",
+          "day": "tomorrow",
+          "quoteDe": "Wir müssen bis sieben Uhr morgens einchecken."
+        },
+        {
+          "id": "old-flight",
+          "role": "original",
+          "kind": "time",
+          "value": "08:30",
+          "day": "tomorrow",
+          "quoteDe": "Unser Flug ist doch um halb neun morgens, oder?\nDas war die alte Abflugzeit."
+        },
+        {
+          "id": "flight",
+          "role": "confirmed",
+          "kind": "time",
+          "value": "09:15",
+          "day": "tomorrow",
+          "quoteDe": "Der Flug geht jetzt um neun Uhr fünfzehn am Vormittag."
+        }
+      ],
+      "questions": [
+        {
+          "id": "flughafen-q1",
+          "prompt": {
+            "de": "Wann fährt morgen der Bus zum Flughafen?",
+            "zh": "明天去机场的公交车几点发车？"
+          },
+          "options": [
+            {
+              "de": "07:00",
+              "zh": "07:00"
+            },
+            {
+              "de": "05:45",
+              "zh": "05:45"
+            },
+            {
+              "de": "09:15",
+              "zh": "09:15"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "de": "Viertel vor sechs morgens bedeutet 05:45. Bis 07:00 muss man einchecken.",
+            "zh": "早上六点差一刻就是 05:45。需要在 07:00 前办好值机手续。"
+          },
+          "factRole": "confirmed",
+          "factId": "bus",
+          "evidenceDe": "Um Viertel vor sechs morgens."
+        },
+        {
+          "id": "flughafen-q2",
+          "prompt": {
+            "de": "Bis wann muss man einchecken?",
+            "zh": "最晚几点要办好值机手续？"
+          },
+          "options": [
+            {
+              "de": "07:00",
+              "zh": "07:00"
+            },
+            {
+              "de": "05:45",
+              "zh": "05:45"
+            },
+            {
+              "de": "08:30",
+              "zh": "08:30"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "de": "Check-in bis sieben Uhr morgens bedeutet spätestens 07:00.",
+            "zh": "早上七点前办好值机手续，也就是最晚 07:00。"
+          },
+          "factRole": "other-event",
+          "factId": "checkin",
+          "evidenceDe": "Wir müssen bis sieben Uhr morgens einchecken."
+        },
+        {
+          "id": "flughafen-q3",
+          "prompt": {
+            "de": "Wann ist der Abflug jetzt?",
+            "zh": "现在航班安排几点起飞？"
+          },
+          "options": [
+            {
+              "de": "08:30",
+              "zh": "08:30"
+            },
+            {
+              "de": "07:00",
+              "zh": "07:00"
+            },
+            {
+              "de": "09:15",
+              "zh": "09:15"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "de": "08:30 war die alte Abflugzeit. Jetzt fliegt das Flugzeug um 09:15.",
+            "zh": "08:30 是原定起飞时间。现在飞机 09:15 起飞。"
+          },
+          "factRole": "confirmed",
+          "factId": "flight",
+          "evidenceDe": "Der Flug geht jetzt um neun Uhr fünfzehn am Vormittag."
+        }
+      ],
+      "audio": {
+        "normal": {
+          "url": "medien/uhr-dialog/d34ba746f72aaa731d20f5c5ec791d77de8db03d5fcbef9498a2a54f4c773634.wav",
+          "sha256": "d34ba746f72aaa731d20f5c5ec791d77de8db03d5fcbef9498a2a54f4c773634",
+          "bytes": 937004
+        }
+      }
+    },
+    {
+      "id": "hotel",
+      "kind": "dialogue",
+      "level": 3,
+      "title": {
+        "de": "Spät im Hotel ankommen",
+        "zh": "深夜到达酒店"
+      },
+      "source": {
+        "type": "google",
+        "reference": "uhr-dialog-hotel"
+      },
+      "transcript": {
+        "de": "A: Guten Abend. Ich komme heute mit dem Zug und bin erst um dreiundzwanzig Uhr fünfundvierzig im Hotel. Kann ich dann noch mein Zimmer bekommen?\nB: Ja. Unsere Rezeption ist heute bis Mitternacht geöffnet, also bis zum Ende des heutigen Tages.\nA: Gut, ich brauche morgen früh noch Frühstück. Wann gibt es das?\nB: Morgen gibt es Frühstück von sieben bis zehn Uhr morgens. Wir wünschen Ihnen eine gute Fahrt.\nA: Vielen Dank. Bis später!",
+        "zh": "A：您好。我今天坐火车来，要到二十三点四十五分才到酒店。那时还能办理入住吗？\nB：可以。我们前台今天营业到午夜，也就是今天结束的时候。\nA：好的，我明天早上还需要吃早餐。什么时候供应早餐？\nB：明天早餐供应时间是早上七点到十点。祝您旅途愉快。\nA：非常感谢。待会儿见！"
+      },
+      "facts": [
+        {
+          "id": "arrival",
+          "role": "confirmed",
+          "kind": "time",
+          "value": "23:45",
+          "day": "today",
+          "quoteDe": "Ich komme heute mit dem Zug und bin erst um dreiundzwanzig Uhr fünfundvierzig im Hotel."
+        },
+        {
+          "id": "reception",
+          "role": "other-event",
+          "kind": "deadline",
+          "value": "24:00",
+          "day": "today",
+          "quoteDe": "Unsere Rezeption ist heute bis Mitternacht geöffnet, also bis zum Ende des heutigen Tages."
+        },
+        {
+          "id": "breakfast",
+          "role": "other-event",
+          "kind": "window",
+          "value": [
+            "07:00",
+            "10:00"
+          ],
+          "day": "tomorrow",
+          "quoteDe": "Morgen gibt es Frühstück von sieben bis zehn Uhr morgens."
+        }
+      ],
+      "questions": [
+        {
+          "id": "hotel-q1",
+          "prompt": {
+            "de": "Wann kommt der Gast heute im Hotel an?",
+            "zh": "客人今天几点到酒店？"
+          },
+          "options": [
+            {
+              "de": "23:45",
+              "zh": "23:45"
+            },
+            {
+              "de": "24:00",
+              "zh": "24:00"
+            },
+            {
+              "de": "07:00",
+              "zh": "07:00"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "de": "Der Gast sagt ausdrücklich, dass er heute um 23:45 im Hotel ist.",
+            "zh": "客人明确说今天 23:45 到达酒店。"
+          },
+          "factRole": "confirmed",
+          "factId": "arrival",
+          "evidenceDe": "Ich komme heute mit dem Zug und bin erst um dreiundzwanzig Uhr fünfundvierzig im Hotel."
+        },
+        {
+          "id": "hotel-q2",
+          "prompt": {
+            "de": "Bis wann ist die Rezeption heute geöffnet?",
+            "zh": "前台今天营业到几点？"
+          },
+          "options": [
+            {
+              "de": "Heute 23:45",
+              "zh": "今天 23:45"
+            },
+            {
+              "de": "Morgen 07:00",
+              "zh": "明天 07:00"
+            },
+            {
+              "de": "Heute 24:00",
+              "zh": "今天 24:00"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "de": "Mitternacht am Ende des heutigen Tages ist 24:00. Das ist derselbe Zeitpunkt wie 00:00 am nächsten Tag.",
+            "zh": "今天结束时的午夜表示为 24:00，与次日的 00:00 是同一时刻。"
+          },
+          "factRole": "other-event",
+          "factId": "reception",
+          "evidenceDe": "Unsere Rezeption ist heute bis Mitternacht geöffnet, also bis zum Ende des heutigen Tages."
+        },
+        {
+          "id": "hotel-q3",
+          "prompt": {
+            "de": "Wann gibt es morgen Frühstück?",
+            "zh": "明天早餐供应时间是什么时候？"
+          },
+          "options": [
+            {
+              "de": "10:00–12:00",
+              "zh": "10:00–12:00"
+            },
+            {
+              "de": "07:00–10:00",
+              "zh": "07:00–10:00"
+            },
+            {
+              "de": "06:00–07:00",
+              "zh": "06:00–07:00"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "de": "Das Frühstück ist morgen von sieben bis zehn Uhr morgens.",
+            "zh": "明天早餐供应时间是早上七点到十点。"
+          },
+          "factRole": "other-event",
+          "factId": "breakfast",
+          "evidenceDe": "Morgen gibt es Frühstück von sieben bis zehn Uhr morgens."
+        }
+      ],
+      "audio": {
+        "normal": {
+          "url": "medien/uhr-dialog/1d533c3d752fe3a7bbf24690ebf0ce0aa638348ed01b6ec4d161cf64d307a59a.wav",
+          "sha256": "1d533c3d752fe3a7bbf24690ebf0ce0aa638348ed01b6ec4d161cf64d307a59a",
+          "bytes": 1193804
+        }
+      }
     }
   ]
 }

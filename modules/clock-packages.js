@@ -16,11 +16,15 @@ export function renderClockPackages({catalogue,lessonIndex,progress,onChoose}){
   const box=document.createElement('details');box.open=indices.includes(lessonIndex);
   const title=document.createElement('summary');
   const results=indices.map(i=>progress?.lessons?.[catalogue[i].id]);
-  title.textContent=p.de+' · '+p.zh+' — '+results.filter(x=>x?.attempts>0).length+'/'+indices.length+' versucht · 已练习, '+results.filter(x=>x?.correct>0).length+' richtig · 至少答对一次';
+  const zhTitle=document.createElement('span');zhTitle.lang='zh-Hans';zhTitle.textContent=p.zh;
+  const zhProgress=document.createElement('span');zhProgress.lang='zh-Hans';
+  const attempted=results.filter(x=>x?.attempts>0).length,correct=results.filter(x=>x?.correct>0).length;
+  zhProgress.textContent=attempted+'/'+indices.length+' 已练习，'+correct+'/'+indices.length+' 至少答对一次';
+  title.append(p.de+' · ',zhTitle,' — '+attempted+'/'+indices.length+' versucht, '+correct+'/'+indices.length+' mindestens einmal richtig · ',zhProgress);
   box.append(title);
   for(const i of indices){
    const lesson=catalogue[i],button=document.createElement('button');button.type='button';
-   button.dataset.clockLessonId=lesson.id;button.textContent=(lesson.title?.de??lesson.id)+' · '+(lesson.title?.zh??'课程');
+   button.dataset.clockLessonId=lesson.id;const zh=document.createElement('span');zh.lang='zh-Hans';zh.textContent=lesson.title?.zh??'课程';button.append(lesson.title?.de??lesson.id,' · ',zh);
    if(i===lessonIndex)button.setAttribute('aria-current','true');
    button.addEventListener('click',()=>onChoose(i));box.append(button);
   }

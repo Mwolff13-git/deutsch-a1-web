@@ -103,7 +103,8 @@ function render(move=true){
   const panel=element('section',{className:'panel'});
   const heading=mode==='learn'?dual('h2','Uhrzeit lernen','学习时间表达'):dual('h2','Hörquiz','听力测验');
   panel.append(heading);
-  const counter=dual('p','Übung '+(lessonIndex+1)+' / '+catalogue.length,'第 '+(lessonIndex+1)+' / '+catalogue.length+' 课','counter');
+  const displayPosition=mode==='learn'?getLessonOrder(catalogue).indexOf(lessonIndex)+1:lessonIndex+1;
+  const counter=dual('p','Übung '+displayPosition+' / '+catalogue.length,'第 '+displayPosition+' / '+catalogue.length+' 课','counter');
   panel.append(counter);
   const controls=group('controls'), status=element('p',{className:'hint'});
   status.setAttribute('role','status'); status.setAttribute('aria-atomic','true');

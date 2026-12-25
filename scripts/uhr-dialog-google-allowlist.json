@@ -1,0 +1,118 @@
+{
+  "approvalSha": "e7530662d9c4563a07e5fa9d6d52b5b2c57b0729738ba6bf9f45854265aa582f",
+  "batch": "batches/aop56nfemr1slm95u1d4cgpomocooslblzfz",
+  "humanAudioReview": "pending",
+  "publicationAllowed": false,
+  "allowed": {
+    "zugfahrt": {
+      "source": "uhr-dialog-zugfahrt",
+      "transcriptDe": "A: Entschuldigung, wann fährt der Zug nach Berlin? Ich habe hier acht Uhr zwanzig morgens auf meiner Fahrkarte.\nB: Die Abfahrt um acht Uhr zwanzig fällt aus. Der Zug fährt jetzt um zehn vor neun.\nA: Gut, ich fahre also mit dem späteren Zug. Wann bin ich dann in Berlin?\nB: Um Viertel nach zehn. Ihr Bus am Bahnhof fährt um halb elf. Sie haben genug Zeit.\nA: Danke, dann kann ich noch meinen Bus nehmen.",
+      "audio": {
+        "normal": {
+          "url": "medien/uhr-dialog/bdc61628845ac4038e5152a1d3b3ab3d679f393210cbf0edf70ec11f66d55565.wav",
+          "sha256": "bdc61628845ac4038e5152a1d3b3ab3d679f393210cbf0edf70ec11f66d55565",
+          "bytes": 1116044
+        }
+      }
+    },
+    "baeckerei": {
+      "source": "uhr-dialog-baeckerei",
+      "transcriptDe": "A: Guten Tag, hier ist Anna. Ich habe Brot bestellt. Ich wollte es heute um sechzehn Uhr abholen.\nB: Ja, Ihr Brot ist dann fertig. Möchten Sie später kommen?\nA: Ja, ich muss noch arbeiten. Kann ich um Viertel nach fünf am Nachmittag kommen?\nB: Natürlich. Dann halten wir Ihr Brot bis dahin für Sie bereit. Wir schließen heute um achtzehn Uhr.\nA: Prima, danke! Bis später.",
+      "audio": {
+        "normal": {
+          "url": "medien/uhr-dialog/30c9b01c50a0a31fd939258e564cd516b825df1f44cdcb6f0aa8b55b1696ed62.wav",
+          "sha256": "30c9b01c50a0a31fd939258e564cd516b825df1f44cdcb6f0aa8b55b1696ed62",
+          "bytes": 1055564
+        }
+      }
+    },
+    "arzttermin": {
+      "source": "uhr-dialog-arzttermin",
+      "transcriptDe": "A: Guten Tag, Frau Becker. Ihr Termin am Montag um neun Uhr morgens fällt leider aus. Können Sie am Montag um halb zwölf vormittags kommen?\nB: Nein, da muss ich arbeiten. Haben Sie am Dienstag einen freien Termin am Nachmittag?\nA: Ja, am Dienstag um vierzehn Uhr. Ist das gut für Sie?\nB: Ja, das passt gut.\nA: Dann kommen Sie bitte am Dienstag schon um dreizehn Uhr fünfundvierzig zur Anmeldung. Bis Dienstag!",
+      "audio": {
+        "normal": {
+          "url": "medien/uhr-dialog/c9bb113b8b522f3b7dce822c7814343cb01823d307c2296bb6d311cfdaf5161d.wav",
+          "sha256": "c9bb113b8b522f3b7dce822c7814343cb01823d307c2296bb6d311cfdaf5161d",
+          "bytes": 1165004
+        }
+      }
+    },
+    "arbeit": {
+      "source": "uhr-dialog-arbeit",
+      "transcriptDe": "A: Heute fange ich schon um halb acht morgens mit der Arbeit an.\nB: So früh? Du fängst doch normalerweise um acht Uhr morgens an.\nA: Ja, aber heute kommt ein neuer Kollege. Ich muss ihm alles zeigen.\nB: Hast du heute dann früher Pause?\nA: Nein, um zwölf Uhr mittags wie immer. Und ich habe heute um Viertel nach vier am Nachmittag Feierabend.",
+      "audio": {
+        "normal": {
+          "url": "medien/uhr-dialog/828bab0cf02821058a46f1c81541d2d18a4485ba4f49a21d793644c1550bf2d0.wav",
+          "sha256": "828bab0cf02821058a46f1c81541d2d18a4485ba4f49a21d793644c1550bf2d0",
+          "bytes": 937964
+        }
+      }
+    },
+    "kino": {
+      "source": "uhr-dialog-kino",
+      "transcriptDe": "A: Der Film beginnt heute Abend um halb acht. Wollen wir uns um sieben Uhr abends vor dem Kino treffen?\nB: Um sieben kann ich noch nicht da sein. Ich muss noch kurz etwas einkaufen.\nA: Dann treffen wir uns um Viertel nach sieben am Abend. Geht das?\nB: Ja, das klappt. Und wann fährt unser letzter Bus nach Hause?\nA: Um zweiundzwanzig Uhr vierzig. Wir können nach dem Film direkt zur Haltestelle gehen.",
+      "audio": {
+        "normal": {
+          "url": "medien/uhr-dialog/fae84c3fa56cc71cd055c39f5fd281efb8b7f150105560c41a41ca22528f2336.wav",
+          "sha256": "fae84c3fa56cc71cd055c39f5fd281efb8b7f150105560c41a41ca22528f2336",
+          "bytes": 977804
+        }
+      }
+    },
+    "restaurant": {
+      "source": "uhr-dialog-restaurant",
+      "transcriptDe": "A: Guten Tag, ich möchte für heute einen Tisch für zwei Personen reservieren. Haben Sie um achtzehn Uhr noch einen Tisch frei?\nB: Leider nicht. Um neunzehn Uhr ist noch ein Tisch am Fenster frei. Möchten Sie den Tisch?\nA: Ja, sehr gerne. Schreiben Sie bitte den Namen Wang auf.\nB: In Ordnung. Der Tisch ist für Sie reserviert. Unsere Küche schließt um einundzwanzig Uhr.\nA: Vielen Dank und bis heute Abend.",
+      "audio": {
+        "normal": {
+          "url": "medien/uhr-dialog/710093c075cd395595d497b6196af7b7bee07aeeab46456f2b49d505b2d8b4ce.wav",
+          "sha256": "710093c075cd395595d497b6196af7b7bee07aeeab46456f2b49d505b2d8b4ce",
+          "bytes": 1164524
+        }
+      }
+    },
+    "sprachkurs": {
+      "source": "uhr-dialog-sprachkurs",
+      "transcriptDe": "A: Hallo, ich bin neu hier. Wann beginnt heute unser Deutschkurs?\nB: Der Unterricht beginnt um halb zehn morgens in Raum drei. Wir haben zuerst Grammatik.\nA: Gibt es am Vormittag auch eine Pause?\nB: Ja, um elf Uhr vormittags. Die Pause dauert zehn Minuten. Danach lesen wir zusammen einen Text.\nA: Und wann sind wir fertig?\nB: Um zwölf Uhr fünfzehn. Dann kannst du nach Hause gehen.",
+      "audio": {
+        "normal": {
+          "url": "medien/uhr-dialog/a7c751da99a34ed46f16ee3d50c5121fdbfe986ef4ece7cfe818d4a00a43c0eb.wav",
+          "sha256": "a7c751da99a34ed46f16ee3d50c5121fdbfe986ef4ece7cfe818d4a00a43c0eb",
+          "bytes": 1192364
+        }
+      }
+    },
+    "lieferung": {
+      "source": "uhr-dialog-lieferung",
+      "transcriptDe": "A: Guten Tag, ich warte auf einen Tisch für meine Wohnung. Wann kommt die Lieferung heute?\nB: Wir kommen heute zwischen vierzehn und sechzehn Uhr. Der Fahrer ruft Sie gegen halb zwei am Nachmittag an.\nA: Kann ich erst um achtzehn Uhr zu Hause sein?\nB: Nein, so spät liefern wir heute nicht. Aber die genaue Zeit des Anrufs wissen wir noch nicht.\nA: Gut, dann warte ich am Nachmittag zu Hause.",
+      "audio": {
+        "normal": {
+          "url": "medien/uhr-dialog/e1c930874395f8e2676e5f6c8b26f49a07047fb94120f128f0d58043265071ab.wav",
+          "sha256": "e1c930874395f8e2676e5f6c8b26f49a07047fb94120f128f0d58043265071ab",
+          "bytes": 1079084
+        }
+      }
+    },
+    "flughafen": {
+      "source": "uhr-dialog-flughafen",
+      "transcriptDe": "A: Morgen fliegen wir nach München. Wann fährt unser Bus zum Flughafen?\nB: Um Viertel vor sechs morgens. Wir müssen bis sieben Uhr morgens einchecken.\nA: Unser Flug ist doch um halb neun morgens, oder?\nB: Das war die alte Abflugzeit. Der Flug geht jetzt um neun Uhr fünfzehn am Vormittag.\nA: Gut, wir nehmen trotzdem den frühen Bus. Dann haben wir am Flughafen genug Zeit.",
+      "audio": {
+        "normal": {
+          "url": "medien/uhr-dialog/d34ba746f72aaa731d20f5c5ec791d77de8db03d5fcbef9498a2a54f4c773634.wav",
+          "sha256": "d34ba746f72aaa731d20f5c5ec791d77de8db03d5fcbef9498a2a54f4c773634",
+          "bytes": 937004
+        }
+      }
+    },
+    "hotel": {
+      "source": "uhr-dialog-hotel",
+      "transcriptDe": "A: Guten Abend. Ich komme heute mit dem Zug und bin erst um dreiundzwanzig Uhr fünfundvierzig im Hotel. Kann ich dann noch mein Zimmer bekommen?\nB: Ja. Unsere Rezeption ist heute bis Mitternacht geöffnet, also bis zum Ende des heutigen Tages.\nA: Gut, ich brauche morgen früh noch Frühstück. Wann gibt es das?\nB: Morgen gibt es Frühstück von sieben bis zehn Uhr morgens. Wir wünschen Ihnen eine gute Fahrt.\nA: Vielen Dank. Bis später!",
+      "audio": {
+        "normal": {
+          "url": "medien/uhr-dialog/1d533c3d752fe3a7bbf24690ebf0ce0aa638348ed01b6ec4d161cf64d307a59a.wav",
+          "sha256": "1d533c3d752fe3a7bbf24690ebf0ce0aa638348ed01b6ec4d161cf64d307a59a",
+          "bytes": 1193804
+        }
+      }
+    }
+  }
+}
