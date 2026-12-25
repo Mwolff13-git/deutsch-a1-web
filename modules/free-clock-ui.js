@@ -1,6 +1,6 @@
 import {adjustTime,describeTime,clockExpressions} from './free-clock-model.js?v=app-clock-v2';
 import {makeClockDial} from './free-clock-dial.js?v=app-clock-v2';
-import {loadClockAudio,voiceClip} from './free-clock-audio.js?v=app-clock-v2';
+import {loadClockAudio,voiceClip} from './free-clock-audio.js?v=qa-media-20261226';
 function element(tag,text,cls){
  const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;
 }

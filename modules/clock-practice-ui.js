@@ -1,8 +1,8 @@
 import {createListeningGate} from './clock-model.js?v=rebuffer1';
-import {readClockJSON} from './clock-fetch.js?v=app-clock-v2';
+import {readClockJSON} from './clock-fetch.js?v=qa-media-20261226';
 import {adjustTime} from './free-clock-model.js?v=app-clock-v2';
 import {makeClockDial} from './free-clock-dial.js?v=app-clock-v2';
-import {loadClockAudio,voiceClip} from './free-clock-audio.js?v=app-clock-v2';
+import {loadClockAudio,voiceClip} from './free-clock-audio.js?v=qa-media-20261226';
 import {timeText,timeMatches,shuffled,makeTimePool,selectTimeRound,validateDialogueCatalogue,createPracticeRound} from './clock-practice-model.js?v=dialog-practice-20261225';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const dual=(tag,de,zh,cls)=>{const n=el(tag,de,cls),s=el('span',zh);s.lang='zh-Hans';n.append(' · ',s);return n;};
@@ -145,6 +145,7 @@ export function renderClockPractice({mode,allowed=()=>true,signal,base=new URL('
      items=shuffled(dialogues.filter(x=>x.level===level)).slice(0,3);
     }else{
      index??=await loadClockAudio(request.signal);items=selectTimeRound(makeTimePool(index,level,mode),countValue);
+     if(items.length!==countValue)throw Error('incomplete clock practice round');
     }
     if(!active()||generation!==own||request.signal.aborted)return;
     if(!items.length){showSetup(['Für diese Stufe sind noch keine geprüften Aufgaben verfügbar.','这一难度暂无经过审核的练习。']);return;}

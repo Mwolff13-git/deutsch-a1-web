@@ -3,6 +3,6 @@
   "type": "module",
   "scripts": {
     "check": "node tools/validate-content.mjs && node tools/check-free-clock-audio.mjs && node tools/validate-clock-dialog-data.mjs",
-    "test": "node --test tests/clock-model.test.js tests/free-clock.test.js tests/clock-recovery.test.js tests/clock-practice-model.test.js tests/clock-dialog-data.test.js"
+    "test": "node --test tests/clock-model.test.js tests/free-clock.test.js tests/clock-recovery.test.js tests/clock-practice-model.test.js tests/clock-dialog-data.test.js tests/qa-20261226-clock.test.mjs"
   }
 }

@@ -60,6 +60,10 @@ export function validateClockDialogData(data,course,google={allowed:{}},opts={})
     ensure(approved,id+' source not approved');
     equal(item.source.reference,approved.source,id+' reference mismatch');
     equal(item.transcript.de,approved.transcriptDe,id+' transcript mismatch');
+    equal(item.transcript.zh,approved.transcriptZh,id+' reviewed Chinese transcript mismatch');
+    equal(item.title,approved.title,id+' reviewed title mismatch');
+    equal(item.kind,approved.kind,id+' reviewed kind mismatch');
+    equal(item.level,approved.level,id+' reviewed level mismatch');
     equal(item.audio,approved.audio,id+' audio not exact approved manifest');
     ensure(!course.excluded?.includes(id),id+' excluded by provenance');
     ensure(item.audio?.normal,id+' missing normal audio');

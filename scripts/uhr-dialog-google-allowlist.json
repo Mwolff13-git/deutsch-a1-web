@@ -15,7 +15,14 @@
         }
       },
       "questionsSha256": "48867830f0e9640f473c35adf869d15f1bbed36ff198274ba3b4157372b3574a",
-      "factsSha256": "54c944019f25f583f74dfb231b79520f704a4457a8f6b44f3e0786b8e9f129cc"
+      "factsSha256": "54c944019f25f583f74dfb231b79520f704a4457a8f6b44f3e0786b8e9f129cc",
+      "transcriptZh": "A：不好意思，去柏林的火车几点发车？我的车票上写的是早上八点二十。\nB：八点二十的班次取消了。火车现在是八点五十分发车。\nA：好的，那我就坐晚一点的火车。那我几点到柏林呢？\nB：十点一刻。您在火车站换乘的公交车十点半发车。时间够的。\nA：谢谢，那我还赶得上公交车。",
+      "title": {
+        "de": "Zugfahrt",
+        "zh": "乘火车"
+      },
+      "kind": "dialogue",
+      "level": 3
     },
     "baeckerei": {
       "source": "uhr-dialog-baeckerei",
@@ -28,7 +35,14 @@
         }
       },
       "questionsSha256": "fc69b901548965348553f4432b13b94093c68eaaf761b5f2c6240d20e867adbd",
-      "factsSha256": "3c161e3411a1e90900b37c556b607c94fb13a81a27b3b3fc5f47e791cb1690ed"
+      "factsSha256": "3c161e3411a1e90900b37c556b607c94fb13a81a27b3b3fc5f47e791cb1690ed",
+      "transcriptZh": "A：您好，我是安娜。我订了面包，本来想今天十六点来取。\nB：好的，那时您的面包就准备好了。您想晚一点来吗？\nA：是的，我还得工作。下午五点一刻来可以吗？\nB：当然。那我们就把面包给您留到那个时候。我们今天十八点关门。\nA：太好了，谢谢！待会儿见。",
+      "title": {
+        "de": "Einkauf in der Bäckerei",
+        "zh": "在面包店购物"
+      },
+      "kind": "dialogue",
+      "level": 3
     },
     "arzttermin": {
       "source": "uhr-dialog-arzttermin",
@@ -41,7 +55,14 @@
         }
       },
       "questionsSha256": "1b123a9e6b0a5b8cf577739029d8a524c0f90f734a81860956250fc7b47cf954",
-      "factsSha256": "a290dfb1bf6c969ede5a6775e6bec74d114f00ad2da33d6b64a1bf759f1321f6"
+      "factsSha256": "a290dfb1bf6c969ede5a6775e6bec74d114f00ad2da33d6b64a1bf759f1321f6",
+      "transcriptZh": "A：您好，贝克尔女士。您星期一早上九点的预约很遗憾取消了。您星期一上午十一点半能来吗？\nB：不行，那时我要工作。您星期二下午有空余的预约时间吗？\nA：有，星期二下午两点。您方便吗？\nB：好的，很合适。\nA：那么请您星期二下午一点四十五分就到前台登记。星期二见！",
+      "title": {
+        "de": "Arzttermin ändern",
+        "zh": "更改看病预约"
+      },
+      "kind": "dialogue",
+      "level": 3
     },
     "arbeit": {
       "source": "uhr-dialog-arbeit",
@@ -54,7 +75,14 @@
         }
       },
       "questionsSha256": "c388b23d9ec1836e6e44699bac11f9fd9547bd5fba0a0de051d78294dcfdd44b",
-      "factsSha256": "1ef44b4cd56532e8c8a32c57857bd91929185b83638d8cbc32af36d0cb3d69bb"
+      "factsSha256": "1ef44b4cd56532e8c8a32c57857bd91929185b83638d8cbc32af36d0cb3d69bb",
+      "transcriptZh": "A：今天我早上七点半就开始工作了。\nB：这么早？你平时不是早上八点开始上班吗？\nA：是的，不过今天有一位新同事来。我得给他介绍一下。\nB：那你今天休息得更早吗？\nA：没有，和往常一样中午十二点休息。今天下午四点一刻下班。",
+      "title": {
+        "de": "Ein anderer Arbeitstag",
+        "zh": "不同寻常的工作日"
+      },
+      "kind": "dialogue",
+      "level": 3
     },
     "kino": {
       "source": "uhr-dialog-kino",
@@ -67,7 +95,14 @@
         }
       },
       "questionsSha256": "4c28ff82c654e24a7e1f745d43cffdb1b12b5aa276d015e3067fd2a8ec920dcf",
-      "factsSha256": "d4a95492790780fdc81c62dff7aaf0d6e570cf01264aef87f9f58166264adbcf"
+      "factsSha256": "d4a95492790780fdc81c62dff7aaf0d6e570cf01264aef87f9f58166264adbcf",
+      "transcriptZh": "A：电影今晚七点半开始。我们晚上七点在电影院门口见面好吗？\nB：七点我还到不了。我还得去买点东西。\nA：那我们晚上七点一刻见，行吗？\nB：可以。那我们回家的最后一班公交车几点发车？\nA：二十二点四十分。电影结束后我们可以直接去车站。",
+      "title": {
+        "de": "Verabredung im Kino",
+        "zh": "约好去电影院"
+      },
+      "kind": "dialogue",
+      "level": 3
     },
     "restaurant": {
       "source": "uhr-dialog-restaurant",
@@ -80,7 +115,14 @@
         }
       },
       "questionsSha256": "a3519e45131a427e2ff1e7d97a5f981eb6695550fce0481137d91d51619c1159",
-      "factsSha256": "c227880152cec58dc8e14174bd0ef3d6b53f25437f30abe0c5b8b1f6051238a4"
+      "factsSha256": "c227880152cec58dc8e14174bd0ef3d6b53f25437f30abe0c5b8b1f6051238a4",
+      "transcriptZh": "A：您好，我想预订今天的双人桌。十八点还有空桌吗？\nB：很遗憾，没有。十九点还有一张靠窗的空桌。您想订那张吗？\nA：好的，非常愿意。请登记姓王。\nB：好的，已为您订好桌。我们厨房二十一点停止营业。\nA：非常感谢，今晚见。",
+      "title": {
+        "de": "Restaurant reservieren",
+        "zh": "预订餐位"
+      },
+      "kind": "dialogue",
+      "level": 3
     },
     "sprachkurs": {
       "source": "uhr-dialog-sprachkurs",
@@ -93,7 +135,14 @@
         }
       },
       "questionsSha256": "dc80289916ea61962486c85940d83b19e27811afbb1e98ae89c5d2a926699f87",
-      "factsSha256": "418ceca25e44ced07d358dfbf904d4aa0b24024158d9a06aa55a3e980c539391"
+      "factsSha256": "418ceca25e44ced07d358dfbf904d4aa0b24024158d9a06aa55a3e980c539391",
+      "transcriptZh": "A：你好，我是新来的。今天我们的德语课几点开始？\nB：早上九点半在三号教室开始上课。我们先学语法。\nA：上午也有休息时间吗？\nB：有，上午十一点。休息十分钟。然后我们一起读一篇课文。\nA：那我们几点下课？\nB：十二点十五分。然后你就可以回家了。",
+      "title": {
+        "de": "Ein Vormittag im Sprachkurs",
+        "zh": "上午的语言课"
+      },
+      "kind": "dialogue",
+      "level": 3
     },
     "lieferung": {
       "source": "uhr-dialog-lieferung",
@@ -106,7 +155,14 @@
         }
       },
       "questionsSha256": "797c3f06bb5eaf5315c00c1ea3ea44a82d53f48be371073eefd50f98e8d94cbf",
-      "factsSha256": "752f09d07b00243938623b7ba51f874ae0b84617ed518a8555201a63fcb91b78"
+      "factsSha256": "752f09d07b00243938623b7ba51f874ae0b84617ed518a8555201a63fcb91b78",
+      "transcriptZh": "A：您好，我正在等送来一张家用桌子。今天什么时候送到？\nB：我们今天十四点到十六点之间送到。司机大约下午一点半给您打电话。\nA：我可以十八点才回家吗？\nB：不行，我们今天不送到那么晚。但我们还不知道确切的来电时间。\nA：好的，那我下午在家等。",
+      "title": {
+        "de": "Auf eine Lieferung warten",
+        "zh": "等待送货"
+      },
+      "kind": "dialogue",
+      "level": 3
     },
     "flughafen": {
       "source": "uhr-dialog-flughafen",
@@ -119,7 +175,14 @@
         }
       },
       "questionsSha256": "ab9630ce66944bcff4cae5780439bf35774622b7787786bd5d08e584c685d393",
-      "factsSha256": "9ce007fab925eb59d9d01a281c4fcca4d1c949647d45c09424bcab5a408e2506"
+      "factsSha256": "9ce007fab925eb59d9d01a281c4fcca4d1c949647d45c09424bcab5a408e2506",
+      "transcriptZh": "A：我们明天飞去慕尼黑。去机场的公交车几点发车？\nB：早上六点差一刻。我们必须在早上七点前办好值机手续。\nA：我们的航班不是早上八点半吗？\nB：那是原先的起飞时间。航班现在上午九点十五分起飞。\nA：好的，我们还是坐早班公交车吧。那样在机场就有足够的时间。",
+      "title": {
+        "de": "Früh zum Flughafen",
+        "zh": "清晨去机场"
+      },
+      "kind": "dialogue",
+      "level": 3
     },
     "hotel": {
       "source": "uhr-dialog-hotel",
@@ -132,7 +195,14 @@
         }
       },
       "questionsSha256": "51d35a7f2bab6b6ba0ea137e936a88c124ac8dd2af74ea18052bdf3afb53cfdb",
-      "factsSha256": "2e6cfe77887fe743d015358479049bb35828d1070cf0719905284fd99053ee3e"
+      "factsSha256": "2e6cfe77887fe743d015358479049bb35828d1070cf0719905284fd99053ee3e",
+      "transcriptZh": "A：您好。我今天坐火车来，要到二十三点四十五分才到酒店。那时还能办理入住吗？\nB：可以。我们前台今天营业到午夜，也就是今天结束的时候。\nA：好的，我明天早上还需要吃早餐。什么时候供应早餐？\nB：明天早餐供应时间是早上七点到十点。祝您旅途愉快。\nA：非常感谢。待会儿见！",
+      "title": {
+        "de": "Spät im Hotel ankommen",
+        "zh": "深夜到达酒店"
+      },
+      "kind": "dialogue",
+      "level": 3
     }
   }
 }

@@ -1,7 +1,7 @@
-import {readClockJSON} from './clock-fetch.js?v=app-clock-v2';
-import {renderClockPractice,renderClockPracticeMenu} from './clock-practice-ui.js?v=dialog-practice-20261225';
+import {readClockJSON} from './clock-fetch.js?v=qa-media-20261226';
+import {renderClockPractice,renderClockPracticeMenu} from './clock-practice-ui.js?v=qa-media-20261226';
 import {renderClockPackages,getLessonOrder} from './clock-packages.js?v=dialog-practice-20261225';
-import {renderFreeClock} from './free-clock-ui.js?v=app-clock-v2';
+import {renderFreeClock} from './free-clock-ui.js?v=qa-media-20261226';
 
 import {validateContent,createListeningGate,readProgress,recordAnswer} from './clock-model.js?v=rebuffer1';
 

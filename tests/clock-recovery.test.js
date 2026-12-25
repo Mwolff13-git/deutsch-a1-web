@@ -26,7 +26,7 @@ test('audio index does not reuse a cancelled or failed pending promise and cache
  try{
   const {loadClockAudio}=await import('../modules/free-clock-audio.js?test=cache-retry');
   let calls=0,firstSignal,lateBody;
-  const data={version:1,byText:{acht:'clock-1.mp3'}};
+  const data=JSON.parse(await readFile(new URL('../medien/freie-uhr/index.json',import.meta.url)));
   globalThis.fetch=async(_,{signal})=>{
    calls++;
    if(calls===1){firstSignal=signal;return {ok:true,json:()=>new Promise(resolve=>lateBody=resolve)};}
@@ -39,8 +39,8 @@ test('audio index does not reuse a cancelled or failed pending promise and cache
   parent.abort();await assert.rejects(first,/cancelled/);assert.equal(firstSignal.aborted,true);
   await assert.rejects(loadClockAudio(),/could not load/);
   await assert.rejects(loadClockAudio(),/invalid clock audio/);
-  assert.equal(await loadClockAudio(),data);lateBody({version:1,byText:{bad:'late'}});
-  await Promise.resolve();assert.equal(await loadClockAudio(),data);assert.equal(calls,4);
+  assert.deepEqual(await loadClockAudio(),data);lateBody({version:1,byText:{bad:'late'}});
+  await Promise.resolve();assert.deepEqual(await loadClockAudio(),data);assert.equal(calls,4);
   await assert.rejects(loadClockAudio(parent.signal),/cancelled/);
  }finally{globalThis.fetch=original;}
 });

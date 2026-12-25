@@ -22,7 +22,14 @@
         }
       },
       "transcriptDe": "Fängst du heute um acht an, Ben?\nNein, heute arbeite ich erst ab neun. Ich stehe um sieben auf.\nFrühstücken wir um halb acht zusammen?\nGern, dann habe ich noch Zeit.",
-      "questionsSha256": "bbb1d3a3de13cde03047bfc49d5ad3efa1bac8a933af52e08da9683e237f773b"
+      "questionsSha256": "bbb1d3a3de13cde03047bfc49d5ad3efa1bac8a933af52e08da9683e237f773b",
+      "transcriptZh": "本，你今天八点开始上班吗？\n不，今天我九点才开始工作。我七点起床。\n我们七点半一起吃早饭好吗？\n好呀，那我还有时间。",
+      "title": {
+        "de": "Ein Gespräch vor der Arbeit",
+        "zh": "上班前的对话"
+      },
+      "kind": "dialogue",
+      "level": 2
     },
     "m10-l03-listen": {
       "source": "a1-m10-l03/m10-l03-listen",
@@ -39,7 +46,14 @@
         }
       },
       "transcriptDe": "Ich möchte meinen Termin verschieben. Donnerstag kann ich nicht.\nFreitag um elf ist noch frei.\nAm Vormittag arbeite ich. Geht es auch um drei?\nJa. Ihr neuer Termin ist Freitag um fünfzehn Uhr.",
-      "questionsSha256": "5351eea5741bac84609aae8104ff382cd474b8edf70ba47555d9fa47619b3ef1"
+      "questionsSha256": "5351eea5741bac84609aae8104ff382cd474b8edf70ba47555d9fa47619b3ef1",
+      "transcriptZh": "我想改一下预约时间。星期四我没空。\n星期五十一点还有空位。\n我上午上班。三点也可以吗？\n可以。您的新预约是星期五十五点。",
+      "title": {
+        "de": "Ein Gespräch im Bürgerbüro",
+        "zh": "市民服务中心的对话"
+      },
+      "kind": "dialogue",
+      "level": 3
     },
     "m11-l03-listen": {
       "source": "a1-m11-l03/m11-l03-listen",
@@ -56,7 +70,14 @@
         }
       },
       "transcriptDe": "Fängt der Film um halb acht an?\nJa, um neunzehn Uhr dreißig. Treffen wir uns um sieben an der Kasse?\nSuper, dann haben wir genug Zeit.",
-      "questionsSha256": "91c299a3a42f8052fd76d381646b7bdf2c5c2d4684b37c1b02fc3a0a2777de58"
+      "questionsSha256": "91c299a3a42f8052fd76d381646b7bdf2c5c2d4684b37c1b02fc3a0a2777de58",
+      "transcriptZh": "电影七点半开始吗？\n是的，十九点三十分。我们七点在售票处见面好吗？\n太好了，这样时间就够了。",
+      "title": {
+        "de": "Ein Gespräch am Kino",
+        "zh": "电影院的对话"
+      },
+      "kind": "dialogue",
+      "level": 2
     },
     "m08-l04-listen": {
       "source": "a1-m08-l04/m08-l04-listen",
@@ -73,7 +94,14 @@
         }
       },
       "transcriptDe": "Hast du am Sonntag Zeit? Wir wollen eine Bootsfahrt machen.\nGern! Wann startet das Boot?\nUm elf Uhr. Treffen wir uns um halb elf am See vor dem Café?\nJa, das passt. Soll ich etwas mitbringen?\nBring bitte etwas zu trinken mit.\nGut, bis Sonntag!",
-      "questionsSha256": "fa044049af7d3e8748c3103c155021b93e66a13754cafe75a63366b44142f9a1"
+      "questionsSha256": "fa044049af7d3e8748c3103c155021b93e66a13754cafe75a63366b44142f9a1",
+      "transcriptZh": "你星期天有空吗？我们想坐船出游。\n好呀！船几点出发？\n十一点。我们十点半在湖边咖啡馆前见面好吗？\n好，没问题。我需要带什么吗？\n请带点喝的。\n好，星期天见！",
+      "title": {
+        "de": "Ein Ausflug",
+        "zh": "一次出游"
+      },
+      "kind": "dialogue",
+      "level": 2
     },
     "m03-l04-listen": {
       "source": "a1-m03-l04/m03-l04-listen",
@@ -90,7 +118,14 @@
         }
       },
       "transcriptDe": "Hast du am Samstag Lust aufs Kino?\nSamstag besuche ich meine Eltern. Geht Sonntag auch?\nJa. Der Film beginnt um vier. Treffen wir uns um halb vier vor dem Kino?\nGut, bis Sonntag!",
-      "questionsSha256": "b45ad599981a9a91d291106020af9a5022dd829c182d26b3f3cc60cf50dc4741"
+      "questionsSha256": "b45ad599981a9a91d291106020af9a5022dd829c182d26b3f3cc60cf50dc4741",
+      "transcriptZh": "星期六想去看电影吗？\n星期六我要去看父母。星期天也行吗？\n行。电影四点开始。我们三点半在电影院前见面好吗？\n好，星期天见！",
+      "title": {
+        "de": "Ein Wochenendplan",
+        "zh": "周末安排"
+      },
+      "kind": "dialogue",
+      "level": 2
     },
     "m08-l02-listen": {
       "source": "a1-m08-l02/m08-l02-listen",
@@ -107,7 +142,14 @@
         }
       },
       "transcriptDe": "Guten Abend! Willkommen im Hotel Am Tor.\nGuten Abend, ich habe ein Doppelzimmer auf den Namen Li reserviert.\nJa, für zwei Nächte. Hier ist Ihre Zimmerkarte. Ihr Zimmer ist im zweiten Stock.\nDanke. Wann gibt es Frühstück?\nVon sieben bis zehn Uhr im Erdgeschoss.\nPrima, vielen Dank!",
-      "questionsSha256": "be6c6871b095b108ffb5fccefde94b4bcaf9a6ff645c6f764b76b1aa91f3748d"
+      "questionsSha256": "be6c6871b095b108ffb5fccefde94b4bcaf9a6ff645c6f764b76b1aa91f3748d",
+      "transcriptZh": "晚上好！欢迎来到 Am Tor 酒店。\n晚上好，我用李的名字预订了一间双人房。\n是的，住两晚。这是您的房卡。您的房间在德国楼层编号的二楼（地面层以上两层）。\n谢谢。早餐几点供应？\n早上七点到十点，在底层。\n太好了，谢谢！",
+      "title": {
+        "de": "An der Hotelrezeption",
+        "zh": "酒店前台"
+      },
+      "kind": "dialogue",
+      "level": 1
     },
     "m11-l03-lh2": {
       "source": "a1-m11-l03/m11-l03-lh2",
@@ -124,7 +166,14 @@
         }
       },
       "transcriptDe": "Ich komme um sieben mit dem Bus an. Treffen wir uns um halb acht vor der Kasse?\nJa, um halb acht ist gut.",
-      "questionsSha256": "c4da616f0c9ac24733d488fe03d0806dd43e9ce6d16f118a9dd559bed05bc846"
+      "questionsSha256": "c4da616f0c9ac24733d488fe03d0806dd43e9ce6d16f118a9dd559bed05bc846",
+      "transcriptZh": "我七点坐公交车到。我们七点半在售票处前见面好吗？\n好，七点半可以。",
+      "title": {
+        "de": "Ein kurzer Treffpunkt-Dialog",
+        "zh": "简短见面对话"
+      },
+      "kind": "dialogue",
+      "level": 1
     },
     "m02-l02-listen": {
       "source": "a1-m02-l02/m02-l02-listen",
@@ -141,7 +190,14 @@
         }
       },
       "transcriptDe": "Guten Morgen! Der Kurs beginnt heute um halb zehn. Um elf Uhr machen wir eine Pause. Die Pause dauert zehn Minuten.",
-      "questionsSha256": "e186d56aa9faac2b4362b8fe7c40cb4d73fa5ceae80e103cb096da829a9b7647"
+      "questionsSha256": "e186d56aa9faac2b4362b8fe7c40cb4d73fa5ceae80e103cb096da829a9b7647",
+      "transcriptZh": "早上好！今天课程九点半开始。十一点我们休息。休息十分钟。",
+      "title": {
+        "de": "Eine Kursansage",
+        "zh": "课程通知"
+      },
+      "kind": "notice",
+      "level": 1
     },
     "m02-l03-listen": {
       "source": "a1-m02-l03/m02-l03-listen",
@@ -158,7 +214,14 @@
         }
       },
       "transcriptDe": "Guten Tag, Frau Chen. Hier ist die Praxis am Markt. Ihr Termin am Dienstag um neun Uhr fällt aus. Wir haben am selben Dienstag um elf Uhr Zeit für Sie. Bitte rufen Sie uns zurück.",
-      "questionsSha256": "ede27337cf238add1af179576dc743a8c5fbe85a502e4bf546a137f0d8dcbebd"
+      "questionsSha256": "ede27337cf238add1af179576dc743a8c5fbe85a502e4bf546a137f0d8dcbebd",
+      "transcriptZh": "陈女士，您好。这里是市场旁的诊所。您星期二九点的预约取消了。我们同一天十一点有时间为您服务。请给我们回电话。",
+      "title": {
+        "de": "Eine Nachricht aus der Praxis",
+        "zh": "诊所留言"
+      },
+      "kind": "notice",
+      "level": 3
     },
     "m09-l02-listen": {
       "source": "a1-m09-l02/m09-l02-listen",
@@ -175,7 +238,14 @@
         }
       },
       "transcriptDe": "Hallo Rita, hier ist Tom. Am Freitag fängst du doch erst um zehn an. Bitte komm nicht schon um acht. Deine Pause ist um zwölf. Bis dann!",
-      "questionsSha256": "18a93e9f148018d83cf06727a9212a07de1206200344b1fa8152be9f2203ad83"
+      "questionsSha256": "18a93e9f148018d83cf06727a9212a07de1206200344b1fa8152be9f2203ad83",
+      "transcriptZh": "丽塔你好，我是汤姆。星期五你十点才开始上班。请不要八点就来。你十二点休息。回头见！",
+      "title": {
+        "de": "Eine Nachricht zur Arbeit",
+        "zh": "工作留言"
+      },
+      "kind": "notice",
+      "level": 3
     },
     "m12-l01-listen": {
       "source": "a1-m12-l01/m12-l01-listen",
@@ -192,7 +262,14 @@
         }
       },
       "transcriptDe": "Liebe Gäste im Stadtbad, das große Becken schließt heute um fünf. Das kleine Becken bleibt bis sechs offen. Ihre Sachen können Sie bis halb sieben abholen.",
-      "questionsSha256": "802bc4b4c6f3b20d0926f99292188dc1ff7b2fe2760d8f1b3340952524ce5e83"
+      "questionsSha256": "802bc4b4c6f3b20d0926f99292188dc1ff7b2fe2760d8f1b3340952524ce5e83",
+      "transcriptZh": "各位市立游泳馆的客人，大泳池今天五点关闭。小泳池开放到六点。您的物品可以在六点半前领取。",
+      "title": {
+        "de": "Eine Ansage im Schwimmbad",
+        "zh": "游泳馆广播"
+      },
+      "kind": "notice",
+      "level": 2
     },
     "m08-l04-lh1": {
       "source": "a1-m08-l04/m08-l04-lh1",
@@ -209,7 +286,14 @@
         }
       },
       "transcriptDe": "Für den Ausflug treffen wir uns um halb zehn am Bahnhof. Der Bus fährt erst um zehn. Komm bitte um halb zehn.",
-      "questionsSha256": "6ba85a4f134519cca8313a6ccfe7bc09c9879ddbd7499869124459db7ec5de8e"
+      "questionsSha256": "6ba85a4f134519cca8313a6ccfe7bc09c9879ddbd7499869124459db7ec5de8e",
+      "transcriptZh": "这次出游我们九点半在火车站见面。公交车十点才出发。请九点半来。",
+      "title": {
+        "de": "Eine Ausflugsansage",
+        "zh": "出游通知"
+      },
+      "kind": "notice",
+      "level": 1
     },
     "m10-l03-lh2": {
       "source": "a1-m10-l03/m10-l03-lh2",
@@ -226,7 +310,14 @@
         }
       },
       "transcriptDe": "Hier ist das Bürgerbüro. Sie hatten einen Termin am Montag um zehn. Kommen Sie stattdessen Dienstag um elf Uhr.",
-      "questionsSha256": "2f4892a75d5112c5407214e1f77364149573177aa10860c02f5602e6fb55388e"
+      "questionsSha256": "2f4892a75d5112c5407214e1f77364149573177aa10860c02f5602e6fb55388e",
+      "transcriptZh": "这里是市民服务中心。您原本星期一十点有预约。请改为星期二十一点来。",
+      "title": {
+        "de": "Eine Nachricht vom Bürgerbüro",
+        "zh": "市民服务中心留言"
+      },
+      "kind": "notice",
+      "level": 3
     }
   }
 }
