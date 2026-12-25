@@ -11,6 +11,5 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: node tools/validate-content.mjs
-      - run: node --test tests/clock-model.test.js tests/free-clock.test.js
-
+      - run: npm run check
+      - run: npm test

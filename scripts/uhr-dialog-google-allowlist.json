@@ -13,7 +13,9 @@
           "sha256": "bdc61628845ac4038e5152a1d3b3ab3d679f393210cbf0edf70ec11f66d55565",
           "bytes": 1116044
         }
-      }
+      },
+      "questionsSha256": "48867830f0e9640f473c35adf869d15f1bbed36ff198274ba3b4157372b3574a",
+      "factsSha256": "54c944019f25f583f74dfb231b79520f704a4457a8f6b44f3e0786b8e9f129cc"
     },
     "baeckerei": {
       "source": "uhr-dialog-baeckerei",
@@ -24,7 +26,9 @@
           "sha256": "30c9b01c50a0a31fd939258e564cd516b825df1f44cdcb6f0aa8b55b1696ed62",
           "bytes": 1055564
         }
-      }
+      },
+      "questionsSha256": "fc69b901548965348553f4432b13b94093c68eaaf761b5f2c6240d20e867adbd",
+      "factsSha256": "3c161e3411a1e90900b37c556b607c94fb13a81a27b3b3fc5f47e791cb1690ed"
     },
     "arzttermin": {
       "source": "uhr-dialog-arzttermin",
@@ -35,7 +39,9 @@
           "sha256": "c9bb113b8b522f3b7dce822c7814343cb01823d307c2296bb6d311cfdaf5161d",
           "bytes": 1165004
         }
-      }
+      },
+      "questionsSha256": "1b123a9e6b0a5b8cf577739029d8a524c0f90f734a81860956250fc7b47cf954",
+      "factsSha256": "a290dfb1bf6c969ede5a6775e6bec74d114f00ad2da33d6b64a1bf759f1321f6"
     },
     "arbeit": {
       "source": "uhr-dialog-arbeit",
@@ -46,7 +52,9 @@
           "sha256": "828bab0cf02821058a46f1c81541d2d18a4485ba4f49a21d793644c1550bf2d0",
           "bytes": 937964
         }
-      }
+      },
+      "questionsSha256": "c388b23d9ec1836e6e44699bac11f9fd9547bd5fba0a0de051d78294dcfdd44b",
+      "factsSha256": "1ef44b4cd56532e8c8a32c57857bd91929185b83638d8cbc32af36d0cb3d69bb"
     },
     "kino": {
       "source": "uhr-dialog-kino",
@@ -57,7 +65,9 @@
           "sha256": "fae84c3fa56cc71cd055c39f5fd281efb8b7f150105560c41a41ca22528f2336",
           "bytes": 977804
         }
-      }
+      },
+      "questionsSha256": "4c28ff82c654e24a7e1f745d43cffdb1b12b5aa276d015e3067fd2a8ec920dcf",
+      "factsSha256": "d4a95492790780fdc81c62dff7aaf0d6e570cf01264aef87f9f58166264adbcf"
     },
     "restaurant": {
       "source": "uhr-dialog-restaurant",
@@ -68,7 +78,9 @@
           "sha256": "710093c075cd395595d497b6196af7b7bee07aeeab46456f2b49d505b2d8b4ce",
           "bytes": 1164524
         }
-      }
+      },
+      "questionsSha256": "a3519e45131a427e2ff1e7d97a5f981eb6695550fce0481137d91d51619c1159",
+      "factsSha256": "c227880152cec58dc8e14174bd0ef3d6b53f25437f30abe0c5b8b1f6051238a4"
     },
     "sprachkurs": {
       "source": "uhr-dialog-sprachkurs",
@@ -79,7 +91,9 @@
           "sha256": "a7c751da99a34ed46f16ee3d50c5121fdbfe986ef4ece7cfe818d4a00a43c0eb",
           "bytes": 1192364
         }
-      }
+      },
+      "questionsSha256": "dc80289916ea61962486c85940d83b19e27811afbb1e98ae89c5d2a926699f87",
+      "factsSha256": "418ceca25e44ced07d358dfbf904d4aa0b24024158d9a06aa55a3e980c539391"
     },
     "lieferung": {
       "source": "uhr-dialog-lieferung",
@@ -90,7 +104,9 @@
           "sha256": "e1c930874395f8e2676e5f6c8b26f49a07047fb94120f128f0d58043265071ab",
           "bytes": 1079084
         }
-      }
+      },
+      "questionsSha256": "797c3f06bb5eaf5315c00c1ea3ea44a82d53f48be371073eefd50f98e8d94cbf",
+      "factsSha256": "752f09d07b00243938623b7ba51f874ae0b84617ed518a8555201a63fcb91b78"
     },
     "flughafen": {
       "source": "uhr-dialog-flughafen",
@@ -101,7 +117,9 @@
           "sha256": "d34ba746f72aaa731d20f5c5ec791d77de8db03d5fcbef9498a2a54f4c773634",
           "bytes": 937004
         }
-      }
+      },
+      "questionsSha256": "ab9630ce66944bcff4cae5780439bf35774622b7787786bd5d08e584c685d393",
+      "factsSha256": "9ce007fab925eb59d9d01a281c4fcca4d1c949647d45c09424bcab5a408e2506"
     },
     "hotel": {
       "source": "uhr-dialog-hotel",
@@ -112,7 +130,9 @@
           "sha256": "1d533c3d752fe3a7bbf24690ebf0ce0aa638348ed01b6ec4d161cf64d307a59a",
           "bytes": 1193804
         }
-      }
+      },
+      "questionsSha256": "51d35a7f2bab6b6ba0ea137e936a88c124ac8dd2af74ea18052bdf3afb53cfdb",
+      "factsSha256": "2e6cfe77887fe743d015358479049bb35828d1070cf0719905284fd99053ee3e"
     }
   }
 }

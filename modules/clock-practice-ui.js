@@ -3,7 +3,7 @@ import {readClockJSON} from './clock-fetch.js?v=app-clock-v2';
 import {adjustTime} from './free-clock-model.js?v=app-clock-v2';
 import {makeClockDial} from './free-clock-dial.js?v=app-clock-v2';
 import {loadClockAudio,voiceClip} from './free-clock-audio.js?v=app-clock-v2';
-import {timeText,timeMatches,shuffled,makeTimePool,selectTimeRound,validateDialogueCatalogue,createPracticeRound} from './clock-practice-model.js';
+import {timeText,timeMatches,shuffled,makeTimePool,selectTimeRound,validateDialogueCatalogue,createPracticeRound} from './clock-practice-model.js?v=dialog-practice-20261225';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const dual=(tag,de,zh,cls)=>{const n=el(tag,de,cls),s=el('span',zh);s.lang='zh-Hans';n.append(' · ',s);return n;};
 const say=(n,de,zh)=>{const s=el('span',zh);s.lang='zh-Hans';n.replaceChildren(de+' · ',s);};
@@ -66,7 +66,7 @@ function answerClock(format,change,enabled,displayOnly=null){
  const readout=el('p',undefined,'time');
  const h=selectTimeField('Stunde','小时',format==='12h'?12:24,format==='12h'?1:0);
  const m=selectTimeField('Minute','分钟',60);
- const tools=el('div',undefined,'dial-hand-mode'),fields=el('div',undefined,'free-clock-fields'),steps=el('div',undefined,'free-clock-steps');
+ const tools=el('div',undefined,'dial-hand-mode'),fields=el('div',undefined,'free-clock-fields'),steps=el('div',undefined,'free-clock-steps');fields.append(h.label,m.label);
  const hands={hour:button('Stundenzeiger','时针',()=>choose('hour')),minute:button('Minutenzeiger','分针',()=>choose('minute'))};
  function choose(hand){if(!enabled())return;chosenHand=hand;paint();}
  for(const [k,b] of Object.entries(hands)){tools.append(b);b.setAttribute('aria-pressed',String(k===chosenHand));}

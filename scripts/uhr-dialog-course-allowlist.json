@@ -21,7 +21,8 @@
           "bytes": 794924
         }
       },
-      "transcriptDe": "Fängst du heute um acht an, Ben?\nNein, heute arbeite ich erst ab neun. Ich stehe um sieben auf.\nFrühstücken wir um halb acht zusammen?\nGern, dann habe ich noch Zeit."
+      "transcriptDe": "Fängst du heute um acht an, Ben?\nNein, heute arbeite ich erst ab neun. Ich stehe um sieben auf.\nFrühstücken wir um halb acht zusammen?\nGern, dann habe ich noch Zeit.",
+      "questionsSha256": "bbb1d3a3de13cde03047bfc49d5ad3efa1bac8a933af52e08da9683e237f773b"
     },
     "m10-l03-listen": {
       "source": "a1-m10-l03/m10-l03-listen",
@@ -37,7 +38,8 @@
           "bytes": 889964
         }
       },
-      "transcriptDe": "Ich möchte meinen Termin verschieben. Donnerstag kann ich nicht.\nFreitag um elf ist noch frei.\nAm Vormittag arbeite ich. Geht es auch um drei?\nJa. Ihr neuer Termin ist Freitag um fünfzehn Uhr."
+      "transcriptDe": "Ich möchte meinen Termin verschieben. Donnerstag kann ich nicht.\nFreitag um elf ist noch frei.\nAm Vormittag arbeite ich. Geht es auch um drei?\nJa. Ihr neuer Termin ist Freitag um fünfzehn Uhr.",
+      "questionsSha256": "5351eea5741bac84609aae8104ff382cd474b8edf70ba47555d9fa47619b3ef1"
     },
     "m11-l03-listen": {
       "source": "a1-m11-l03/m11-l03-listen",
@@ -53,7 +55,8 @@
           "bytes": 586604
         }
       },
-      "transcriptDe": "Fängt der Film um halb acht an?\nJa, um neunzehn Uhr dreißig. Treffen wir uns um sieben an der Kasse?\nSuper, dann haben wir genug Zeit."
+      "transcriptDe": "Fängt der Film um halb acht an?\nJa, um neunzehn Uhr dreißig. Treffen wir uns um sieben an der Kasse?\nSuper, dann haben wir genug Zeit.",
+      "questionsSha256": "91c299a3a42f8052fd76d381646b7bdf2c5c2d4684b37c1b02fc3a0a2777de58"
     },
     "m08-l04-listen": {
       "source": "a1-m08-l04/m08-l04-listen",
@@ -69,7 +72,8 @@
           "bytes": 1149644
         }
       },
-      "transcriptDe": "Hast du am Sonntag Zeit? Wir wollen eine Bootsfahrt machen.\nGern! Wann startet das Boot?\nUm elf Uhr. Treffen wir uns um halb elf am See vor dem Café?\nJa, das passt. Soll ich etwas mitbringen?\nBring bitte etwas zu trinken mit.\nGut, bis Sonntag!"
+      "transcriptDe": "Hast du am Sonntag Zeit? Wir wollen eine Bootsfahrt machen.\nGern! Wann startet das Boot?\nUm elf Uhr. Treffen wir uns um halb elf am See vor dem Café?\nJa, das passt. Soll ich etwas mitbringen?\nBring bitte etwas zu trinken mit.\nGut, bis Sonntag!",
+      "questionsSha256": "fa044049af7d3e8748c3103c155021b93e66a13754cafe75a63366b44142f9a1"
     },
     "m03-l04-listen": {
       "source": "a1-m03-l04/m03-l04-listen",
@@ -85,7 +89,8 @@
           "bytes": 815084
         }
       },
-      "transcriptDe": "Hast du am Samstag Lust aufs Kino?\nSamstag besuche ich meine Eltern. Geht Sonntag auch?\nJa. Der Film beginnt um vier. Treffen wir uns um halb vier vor dem Kino?\nGut, bis Sonntag!"
+      "transcriptDe": "Hast du am Samstag Lust aufs Kino?\nSamstag besuche ich meine Eltern. Geht Sonntag auch?\nJa. Der Film beginnt um vier. Treffen wir uns um halb vier vor dem Kino?\nGut, bis Sonntag!",
+      "questionsSha256": "b45ad599981a9a91d291106020af9a5022dd829c182d26b3f3cc60cf50dc4741"
     },
     "m08-l02-listen": {
       "source": "a1-m08-l02/m08-l02-listen",
@@ -101,7 +106,8 @@
           "bytes": 1226924
         }
       },
-      "transcriptDe": "Guten Abend! Willkommen im Hotel Am Tor.\nGuten Abend, ich habe ein Doppelzimmer auf den Namen Li reserviert.\nJa, für zwei Nächte. Hier ist Ihre Zimmerkarte. Ihr Zimmer ist im zweiten Stock.\nDanke. Wann gibt es Frühstück?\nVon sieben bis zehn Uhr im Erdgeschoss.\nPrima, vielen Dank!"
+      "transcriptDe": "Guten Abend! Willkommen im Hotel Am Tor.\nGuten Abend, ich habe ein Doppelzimmer auf den Namen Li reserviert.\nJa, für zwei Nächte. Hier ist Ihre Zimmerkarte. Ihr Zimmer ist im zweiten Stock.\nDanke. Wann gibt es Frühstück?\nVon sieben bis zehn Uhr im Erdgeschoss.\nPrima, vielen Dank!",
+      "questionsSha256": "be6c6871b095b108ffb5fccefde94b4bcaf9a6ff645c6f764b76b1aa91f3748d"
     },
     "m11-l03-lh2": {
       "source": "a1-m11-l03/m11-l03-lh2",
@@ -117,7 +123,8 @@
           "bytes": 436844
         }
       },
-      "transcriptDe": "Ich komme um sieben mit dem Bus an. Treffen wir uns um halb acht vor der Kasse?\nJa, um halb acht ist gut."
+      "transcriptDe": "Ich komme um sieben mit dem Bus an. Treffen wir uns um halb acht vor der Kasse?\nJa, um halb acht ist gut.",
+      "questionsSha256": "c4da616f0c9ac24733d488fe03d0806dd43e9ce6d16f118a9dd559bed05bc846"
     },
     "m02-l02-listen": {
       "source": "a1-m02-l02/m02-l02-listen",
@@ -133,7 +140,8 @@
           "bytes": 606284
         }
       },
-      "transcriptDe": "Guten Morgen! Der Kurs beginnt heute um halb zehn. Um elf Uhr machen wir eine Pause. Die Pause dauert zehn Minuten."
+      "transcriptDe": "Guten Morgen! Der Kurs beginnt heute um halb zehn. Um elf Uhr machen wir eine Pause. Die Pause dauert zehn Minuten.",
+      "questionsSha256": "e186d56aa9faac2b4362b8fe7c40cb4d73fa5ceae80e103cb096da829a9b7647"
     },
     "m02-l03-listen": {
       "source": "a1-m02-l03/m02-l03-listen",
@@ -149,7 +157,8 @@
           "bytes": 668204
         }
       },
-      "transcriptDe": "Guten Tag, Frau Chen. Hier ist die Praxis am Markt. Ihr Termin am Dienstag um neun Uhr fällt aus. Wir haben am selben Dienstag um elf Uhr Zeit für Sie. Bitte rufen Sie uns zurück."
+      "transcriptDe": "Guten Tag, Frau Chen. Hier ist die Praxis am Markt. Ihr Termin am Dienstag um neun Uhr fällt aus. Wir haben am selben Dienstag um elf Uhr Zeit für Sie. Bitte rufen Sie uns zurück.",
+      "questionsSha256": "ede27337cf238add1af179576dc743a8c5fbe85a502e4bf546a137f0d8dcbebd"
     },
     "m09-l02-listen": {
       "source": "a1-m09-l02/m09-l02-listen",
@@ -165,7 +174,8 @@
           "bytes": 624044
         }
       },
-      "transcriptDe": "Hallo Rita, hier ist Tom. Am Freitag fängst du doch erst um zehn an. Bitte komm nicht schon um acht. Deine Pause ist um zwölf. Bis dann!"
+      "transcriptDe": "Hallo Rita, hier ist Tom. Am Freitag fängst du doch erst um zehn an. Bitte komm nicht schon um acht. Deine Pause ist um zwölf. Bis dann!",
+      "questionsSha256": "18a93e9f148018d83cf06727a9212a07de1206200344b1fa8152be9f2203ad83"
     },
     "m12-l01-listen": {
       "source": "a1-m12-l01/m12-l01-listen",
@@ -181,7 +191,8 @@
           "bytes": 599564
         }
       },
-      "transcriptDe": "Liebe Gäste im Stadtbad, das große Becken schließt heute um fünf. Das kleine Becken bleibt bis sechs offen. Ihre Sachen können Sie bis halb sieben abholen."
+      "transcriptDe": "Liebe Gäste im Stadtbad, das große Becken schließt heute um fünf. Das kleine Becken bleibt bis sechs offen. Ihre Sachen können Sie bis halb sieben abholen.",
+      "questionsSha256": "802bc4b4c6f3b20d0926f99292188dc1ff7b2fe2760d8f1b3340952524ce5e83"
     },
     "m08-l04-lh1": {
       "source": "a1-m08-l04/m08-l04-lh1",
@@ -197,7 +208,8 @@
           "bytes": 502604
         }
       },
-      "transcriptDe": "Für den Ausflug treffen wir uns um halb zehn am Bahnhof. Der Bus fährt erst um zehn. Komm bitte um halb zehn."
+      "transcriptDe": "Für den Ausflug treffen wir uns um halb zehn am Bahnhof. Der Bus fährt erst um zehn. Komm bitte um halb zehn.",
+      "questionsSha256": "6ba85a4f134519cca8313a6ccfe7bc09c9879ddbd7499869124459db7ec5de8e"
     },
     "m10-l03-lh2": {
       "source": "a1-m10-l03/m10-l03-lh2",
@@ -213,7 +225,8 @@
           "bytes": 490604
         }
       },
-      "transcriptDe": "Hier ist das Bürgerbüro. Sie hatten einen Termin am Montag um zehn. Kommen Sie stattdessen Dienstag um elf Uhr."
+      "transcriptDe": "Hier ist das Bürgerbüro. Sie hatten einen Termin am Montag um zehn. Kommen Sie stattdessen Dienstag um elf Uhr.",
+      "questionsSha256": "2f4892a75d5112c5407214e1f77364149573177aa10860c02f5602e6fb55388e"
     }
   }
 }
