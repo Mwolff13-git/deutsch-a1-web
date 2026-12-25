@@ -1,0 +1,33 @@
+name: Uhr Fehlerkorrektur – Chrome-Abnahme
+on:
+  push:
+    branches: ['dot/uhr-fehlerkorrektur-ci-20261225']
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with: {node-version: 22}
+    - run: npm test && npm run check
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [recovery, lessons]
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with: {node-version: 22}
+    - run: |
+        PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-save --no-package-lock playwright
+        export CHROMIUM=$(command -v google-chrome)
+        case "${{ matrix.test }}" in
+          recovery) node tests/clock-recovery-browser.mjs . ;;
+          lessons) node --test tests/clock-browser.test.js ;;
+        esac
