@@ -1,4 +1,4 @@
-import {setClockAngle} from './free-clock-model.js?v=qa-clock-r3-20261226';
+import {setClockAngle} from './free-clock-model.js?v=qa-clock-content-p1-20261226';
 
 const ns='http://www.w3.org/2000/svg';
 const point=(radius,degrees)=>{

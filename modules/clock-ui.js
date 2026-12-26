@@ -1,10 +1,10 @@
-import {clockStorageCoordinator} from './clock-storage-coordination.js?v=qa-clock-r3-20261226';
-import {readClockJSON} from './clock-fetch.js?v=qa-clock-r3-20261226';
-import {renderClockPractice,renderClockPracticeMenu} from './clock-practice-ui.js?v=qa-clock-r3-20261226';
-import {renderClockPackages,getLessonOrder,refreshClockPackages,PRIMARY_CLOCK_LESSON_COUNT} from './clock-packages.js?v=qa-clock-r3-20261226';
-import {renderFreeClock} from './free-clock-ui.js?v=qa-clock-r3-20261226';
+import {clockStorageCoordinator} from './clock-storage-coordination.js?v=qa-clock-content-p1-20261226';
+import {readClockJSON} from './clock-fetch.js?v=qa-clock-content-p1-20261226';
+import {renderClockPractice,renderClockPracticeMenu} from './clock-practice-ui.js?v=qa-clock-content-p1-20261226';
+import {renderClockPackages,getLessonOrder,refreshClockPackages,PRIMARY_CLOCK_LESSON_COUNT} from './clock-packages.js?v=qa-clock-content-p1-20261226';
+import {renderFreeClock} from './free-clock-ui.js?v=qa-clock-content-p1-20261226';
 
-import {validateContent,createListeningGate,readProgress,recordAnswer,PROGRESS_KEY} from './clock-model.js?v=qa-clock-r3-20261226';
+import {validateContent,createListeningGate,readProgress,recordAnswer,PROGRESS_KEY} from './clock-model.js?v=qa-clock-content-p1-20261226';
 
 const base = new URL('../', import.meta.url);
 const page = document.querySelector('#inhalt');
@@ -39,6 +39,7 @@ function writeDual(e,de,zh) {
 function focused(h) {h.tabIndex=-1; h.focus();}
 async function json(path,signal,cache) {
   const url = new URL(path,base);
+  if (path.startsWith('inhalte/uhr/')) url.searchParams.set('v','qa-clock-content-p1-20261226');
   if (url.origin!==base.origin || !url.pathname.startsWith(base.pathname)) throw Error('unexpected path');
   return readClockJSON(url,{signal,cache});
 }

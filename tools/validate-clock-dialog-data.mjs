@@ -78,6 +78,7 @@ export function validateClockDialogData(data,course,google={allowed:{}},opts={})
       ensure(Array.isArray(item.facts)&&item.facts.length>=item.questions.length,id+' missing Google fact map');
       for(const f of item.facts) {
         ensure(f && nonempty(f.id)&&nonempty(f.role)&&nonempty(f.quoteDe)&&!factMap.has(f.id),id+' invalid or duplicate Google fact');
+        ensure(item.transcript.de.includes(f.quoteDe),id+'/'+f.id+' missing or nonliteral fact quote');
         factMap.set(f.id,f);
       }
       equal(reviewedHash(item.facts),approved.factsSha256,id+' reviewed Google facts mismatch');

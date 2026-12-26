@@ -8,8 +8,8 @@
   "de": "acht Uhr morgens",
   "zh": "早上八点",
   "rule": {
-    "de": "Bei vollen Stunden steht „Uhr“ nach der Stundenzahl; „morgens“ unterscheidet 08:00 von 20:00.",
-    "zh": "整点说法是在小时数后加 Uhr；morgens 表示早上，这里是 08:00，不是 20:00。"
+    "de": "Bei „acht Uhr“ steht „Uhr“ nach der Zahl. Im Gespräch geht auch „Es ist acht“. „Morgens“ macht hier klar: 08:00, nicht 20:00.",
+    "zh": "说 acht Uhr 时，Uhr 放在数字后面。口语里也可以只说 Es ist acht。这里 morgens 表示早上八点，而不是晚上八点。"
   },
   "audio": {
     "normal": "uhr-volle-stunden-normal",

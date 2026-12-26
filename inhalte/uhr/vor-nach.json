@@ -6,7 +6,7 @@
   },
   "time": "08:55",
   "de": "fünf vor neun morgens",
-  "zh": "早上差五分九点",
+  "zh": "早上八点五十五分（离九点还差五分钟）",
   "rule": {
     "de": "„Fünf vor neun“ ist fünf Minuten vor neun; „fünf nach neun“ ist fünf Minuten danach.",
     "zh": "fünf vor neun 指九点前五分钟；fünf nach neun 指九点过五分钟。"

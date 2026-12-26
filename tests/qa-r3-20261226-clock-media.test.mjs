@@ -112,9 +112,9 @@ test('R3M01: post-answer practice interrupted/replayed without score change; an 
  f.btn(/^Weiter/).click();assert.match(f.page.textContent,/Aufgabe 2 \/ 6/);assert.equal(f.progress(),null);
 });
 
-test('R3 standalone release closure: every reachable local module shares the fresh R3 cache key', {skip:course}, ()=>{
+test('R3 standalone release closure: every reachable local module shares the current content package 1 cache key', {skip:course}, ()=>{
  const html=readFileSync(new URL('index.html',root),'utf8');
- const token='qa-clock-r3-20261226';
+ const token='qa-clock-content-p1-20261226';
  const entry=/<script type="module" src="\.\/modules\/([\w-]+\.js)\?v=([^"]+)"/.exec(html);
  assert.equal(entry?.[2],token);
  const visited=new Set();

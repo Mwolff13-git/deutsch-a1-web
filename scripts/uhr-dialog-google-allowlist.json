@@ -35,7 +35,7 @@
         }
       },
       "questionsSha256": "fc69b901548965348553f4432b13b94093c68eaaf761b5f2c6240d20e867adbd",
-      "factsSha256": "3c161e3411a1e90900b37c556b607c94fb13a81a27b3b3fc5f47e791cb1690ed",
+      "factsSha256": "0782bddb001f1c2bd1ef141ec3e7b9976e497444579b12b8e42b74451933b185",
       "transcriptZh": "A：您好，我是安娜。我订了面包，本来想今天十六点来取。\nB：好的，那时您的面包就准备好了。您想晚一点来吗？\nA：是的，我还得工作。下午五点一刻来可以吗？\nB：当然。那我们就把面包给您留到那个时候。我们今天十八点关门。\nA：太好了，谢谢！待会儿见。",
       "title": {
         "de": "Einkauf in der Bäckerei",
@@ -55,7 +55,7 @@
         }
       },
       "questionsSha256": "1b123a9e6b0a5b8cf577739029d8a524c0f90f734a81860956250fc7b47cf954",
-      "factsSha256": "a290dfb1bf6c969ede5a6775e6bec74d114f00ad2da33d6b64a1bf759f1321f6",
+      "factsSha256": "f2953347347593296f1c5266220a5ca9c4743bbd04ee7d9fe62e50e72406d669",
       "transcriptZh": "A：您好，贝克尔女士。您星期一早上九点的预约很遗憾取消了。您星期一上午十一点半能来吗？\nB：不行，那时我要工作。您星期二下午有空余的预约时间吗？\nA：有，星期二下午两点。您方便吗？\nB：好的，很合适。\nA：那么请您星期二下午一点四十五分就到前台登记。星期二见！",
       "title": {
         "de": "Arzttermin ändern",
@@ -95,7 +95,7 @@
         }
       },
       "questionsSha256": "4c28ff82c654e24a7e1f745d43cffdb1b12b5aa276d015e3067fd2a8ec920dcf",
-      "factsSha256": "d4a95492790780fdc81c62dff7aaf0d6e570cf01264aef87f9f58166264adbcf",
+      "factsSha256": "62d87bf7e8c6b2a54fc2a4944be54c208f7b7b0b22cffd4cc1376c9bd2c4f7a3",
       "transcriptZh": "A：电影今晚七点半开始。我们晚上七点在电影院门口见面好吗？\nB：七点我还到不了。我还得去买点东西。\nA：那我们晚上七点一刻见，行吗？\nB：可以。那我们回家的最后一班公交车几点发车？\nA：二十二点四十分。电影结束后我们可以直接去车站。",
       "title": {
         "de": "Verabredung im Kino",
@@ -115,7 +115,7 @@
         }
       },
       "questionsSha256": "a3519e45131a427e2ff1e7d97a5f981eb6695550fce0481137d91d51619c1159",
-      "factsSha256": "c227880152cec58dc8e14174bd0ef3d6b53f25437f30abe0c5b8b1f6051238a4",
+      "factsSha256": "491afa8b20918f4f28d8f3c1b2f1b0b0805e643cb283e05eb3064c218beed442",
       "transcriptZh": "A：您好，我想预订今天的双人桌。十八点还有空桌吗？\nB：很遗憾，没有。十九点还有一张靠窗的空桌。您想订那张吗？\nA：好的，非常愿意。请登记姓王。\nB：好的，已为您订好桌。我们厨房二十一点停止营业。\nA：非常感谢，今晚见。",
       "title": {
         "de": "Restaurant reservieren",
@@ -155,7 +155,7 @@
         }
       },
       "questionsSha256": "797c3f06bb5eaf5315c00c1ea3ea44a82d53f48be371073eefd50f98e8d94cbf",
-      "factsSha256": "752f09d07b00243938623b7ba51f874ae0b84617ed518a8555201a63fcb91b78",
+      "factsSha256": "3ed2ce5fc792e78be4cfcbc6fc8a8d08ca3719b27fca790e78a703dc20e1caf8",
       "transcriptZh": "A：您好，我正在等送来一张家用桌子。今天什么时候送到？\nB：我们今天十四点到十六点之间送到。司机大约下午一点半给您打电话。\nA：我可以十八点才回家吗？\nB：不行，我们今天不送到那么晚。但我们还不知道确切的来电时间。\nA：好的，那我下午在家等。",
       "title": {
         "de": "Auf eine Lieferung warten",
@@ -175,7 +175,7 @@
         }
       },
       "questionsSha256": "ab9630ce66944bcff4cae5780439bf35774622b7787786bd5d08e584c685d393",
-      "factsSha256": "9ce007fab925eb59d9d01a281c4fcca4d1c949647d45c09424bcab5a408e2506",
+      "factsSha256": "485c10eadb63620249f551f8eacacdb6688eb2a30bd9296217147f41e8863ff7",
       "transcriptZh": "A：我们明天飞去慕尼黑。去机场的公交车几点发车？\nB：早上六点差一刻。我们必须在早上七点前办好值机手续。\nA：我们的航班不是早上八点半吗？\nB：那是原先的起飞时间。航班现在上午九点十五分起飞。\nA：好的，我们还是坐早班公交车吧。那样在机场就有足够的时间。",
       "title": {
         "de": "Früh zum Flughafen",

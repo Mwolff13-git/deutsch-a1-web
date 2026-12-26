@@ -1394,7 +1394,7 @@
           "kind": "time",
           "value": "17:15",
           "day": "today",
-          "quoteDe": "Kann ich um Viertel nach fünf am Nachmittag kommen?\nNatürlich."
+          "quoteDe": "Kann ich um Viertel nach fünf am Nachmittag kommen?\nB: Natürlich."
         },
         {
           "id": "closing",
@@ -1504,7 +1504,7 @@
           "kind": "time",
           "value": "11:30",
           "day": "monday",
-          "quoteDe": "Können Sie am Montag um halb zwölf vormittags kommen?\nNein, da muss ich arbeiten."
+          "quoteDe": "Können Sie am Montag um halb zwölf vormittags kommen?\nB: Nein, da muss ich arbeiten."
         },
         {
           "id": "appointment",
@@ -1512,7 +1512,7 @@
           "kind": "time",
           "value": "14:00",
           "day": "tuesday",
-          "quoteDe": "Ja, am Dienstag um vierzehn Uhr. Ist das gut für Sie?\nJa, das passt gut."
+          "quoteDe": "Ja, am Dienstag um vierzehn Uhr. Ist das gut für Sie?\nB: Ja, das passt gut."
         },
         {
           "id": "reception",
@@ -1773,7 +1773,7 @@
           "kind": "time",
           "value": "19:00",
           "day": "today",
-          "quoteDe": "Wollen wir uns um sieben Uhr abends vor dem Kino treffen?\nUm sieben kann ich noch nicht da sein."
+          "quoteDe": "Wollen wir uns um sieben Uhr abends vor dem Kino treffen?\nB: Um sieben kann ich noch nicht da sein."
         },
         {
           "id": "meeting",
@@ -1781,7 +1781,7 @@
           "kind": "time",
           "value": "19:15",
           "day": "today",
-          "quoteDe": "Dann treffen wir uns um Viertel nach sieben am Abend. Geht das?\nJa, das klappt."
+          "quoteDe": "Dann treffen wir uns um Viertel nach sieben am Abend. Geht das?\nB: Ja, das klappt."
         },
         {
           "id": "bus",
@@ -1912,7 +1912,7 @@
           "kind": "time",
           "value": "18:00",
           "day": "today",
-          "quoteDe": "Haben Sie um achtzehn Uhr noch einen Tisch frei?\nLeider nicht."
+          "quoteDe": "Haben Sie um achtzehn Uhr noch einen Tisch frei?\nB: Leider nicht."
         },
         {
           "id": "reservation",
@@ -1920,7 +1920,7 @@
           "kind": "time",
           "value": "19:00",
           "day": "today",
-          "quoteDe": "Um neunzehn Uhr ist noch ein Tisch am Fenster frei. Möchten Sie den Tisch?\nJa, sehr gerne."
+          "quoteDe": "Um neunzehn Uhr ist noch ein Tisch am Fenster frei. Möchten Sie den Tisch?\nA: Ja, sehr gerne."
         },
         {
           "id": "kitchen",
@@ -2188,7 +2188,7 @@
           "kind": "time",
           "value": "18:00",
           "day": "today",
-          "quoteDe": "Kann ich erst um achtzehn Uhr zu Hause sein?\nNein, so spät liefern wir heute nicht."
+          "quoteDe": "Kann ich erst um achtzehn Uhr zu Hause sein?\nB: Nein, so spät liefern wir heute nicht."
         },
         {
           "id": "call-exact",
@@ -2335,7 +2335,7 @@
           "kind": "time",
           "value": "08:30",
           "day": "tomorrow",
-          "quoteDe": "Unser Flug ist doch um halb neun morgens, oder?\nDas war die alte Abflugzeit."
+          "quoteDe": "Unser Flug ist doch um halb neun morgens, oder?\nB: Das war die alte Abflugzeit."
         },
         {
           "id": "flight",

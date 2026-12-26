@@ -1,6 +1,6 @@
-import {adjustTime,describeTime,clockExpressions} from './free-clock-model.js?v=qa-clock-r3-20261226';
-import {makeClockDial} from './free-clock-dial.js?v=qa-clock-r3-20261226';
-import {loadClockAudio,voiceClip} from './free-clock-audio.js?v=qa-clock-r3-20261226';
+import {adjustTime,describeTime,clockExpressions} from './free-clock-model.js?v=qa-clock-content-p1-20261226';
+import {makeClockDial} from './free-clock-dial.js?v=qa-clock-content-p1-20261226';
+import {loadClockAudio,voiceClip} from './free-clock-audio.js?v=qa-clock-content-p1-20261226';
 function element(tag,text,cls){
  const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;
 }

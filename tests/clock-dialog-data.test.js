@@ -55,6 +55,7 @@ if(Object.keys(google.allowed).length) {
  for(const [name,mutate,expected] of [
   ['omitted approved Google item',x=>x.stimuli=x.stimuli.filter(i=>i.id!==googleItem(x).id),/approved Google item missing/],
   ['missing Google fact map',x=>delete googleItem(x).facts,/missing Google fact map/],
+  ['nonliteral Google fact quote',x=>googleItem(x).facts[0].quoteDe='Kein Originalzitat.',/missing or nonliteral fact quote/],
   ['changed Google fact',x=>googleItem(x).facts[0].value='00:00',/reviewed Google facts mismatch/],
   ['missing Google question fact id',x=>delete googleItem(x).questions[0].factId,/missing Google fact mapping/],
   ['unknown Google question fact id',x=>googleItem(x).questions[0].factId='no-fact',/missing Google fact mapping/],
